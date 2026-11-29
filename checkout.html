@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Checkout — Asritha Fashion Mall, Guntur</title>
+<meta name="description" content="Complete your Asritha Fashion Mall order for free store pickup in Lakshmipuram, Guntur or home delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.ck-steps{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ck-steps span{padding:7px 16px;border-radius:99px;background:#fff;opacity:.6}
+.ck-steps span.on{background:var(--k);color:#fff;opacity:1}
+.ck-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:4vw;align-items:start}
+.ck-form{display:grid;gap:22px}
+.ck-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.seg-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg-btn{padding:16px;border-radius:20px;border:1.5px solid #18163d24;background:var(--bg);text-align:left;transition:.2s}
+.seg-btn strong{display:block;font-size:15px}
+.seg-btn small{opacity:.7;font-size:12.5px}
+.seg-btn.on{border-color:var(--m);background:#fff;box-shadow:0 8px 24px #a62f951f}
+.pay-opts{display:grid;gap:10px}
+.pay-opt{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:18px;border:1.5px solid #18163d24;background:var(--bg);cursor:pointer}
+.pay-opt input{accent-color:var(--m);width:18px;height:18px}
+.pay-opt.on{border-color:var(--m);background:#fff}
+.sum-item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #18163d12;font-size:14.5px}
+.sum-thumb{width:52px;aspect-ratio:3/4;border-radius:999px 999px 8px 8px;overflow:hidden}
+.sum-thumb .ph{width:100%;height:100%}
+.sum-line{display:flex;justify-content:space-between;padding:8px 0;font-size:15px}
+.sum-line.tot{border-top:1.5px solid #18163d22;margin-top:8px;padding-top:14px;font-size:22px;font-weight:800}
+.ck-conf{max-width:740px;margin:0 auto;text-align:center}
+.ck-badge{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#eef9f0;color:#1b7a3d;font-size:34px;margin-bottom:18px}
+.empty-ck{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;padding:clamp(28px,5vw,64px)}
+.empty-arches{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.empty-arches .ph{aspect-ratio:3/4;border-radius:999px 999px 18px 18px}
+@media(max-width:860px){
+  .ck-grid,.ck-row,.seg-toggle,.empty-ck{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body id="top">
+<div class="cu"><i></i></div><div id="sb"></div>
+<nav class="site-nav"></nav>
+
+<header class="page-hero">
+  <div class="crumb"><a href="index.html">Home</a><span>/</span><a href="cart.html">Bag</a><span>/</span><span>Checkout</span></div>
+  <p class="k">Almost Yours · Asritha Fashion Mall</p>
+  <h1 class="sp hi">Complete <em>Checkout</em></h1>
+  <div class="ck-steps" id="ckSteps">
+    <span>1. Shopping Bag</span>
+    <span class="on">2. Details &amp; Payment</span>
+    <span id="stepDone">3. Confirmed</span>
+  </div>
+</header>
+
+<section class="wrap" style="padding-top:6vh">
+  <div id="ckRoot"></div>
+</section>
+
+<footer class="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/logos.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+Asritha.initSubpage('cart');
+
+var root = document.getElementById('ckRoot');
+var items = Asritha.Cart.get();
+var fulfillment = 'pickup';
+var payment = 'Pay at Store / Cash on Delivery';
+
+function renderEmpty(){
+  root.innerHTML =
+    '<div class="panel empty-ck fu">' +
+      '<div>' +
+        '<p class="k" style="color:var(--m);margin-bottom:10px">Nothing to check out yet</p>' +
+        '<h2 style="font-size:clamp(30px,4vw,48px);margin-bottom:14px">Your bag is <em>empty</em></h2>' +
+        '<p style="opacity:.75;margin-bottom:24px">Add outfits from our catalog before checking out.</p>' +
+        '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
+          '<a class="btn" href="shop.html">Explore Shop</a>' +
+          '<a class="btn g" href="cart.html">View Bag</a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="empty-arches">' +
+        '<div class="ph has" style="--a:#a62f95;--b:#f4978a"><img src="assets/img/wedding.jpg" alt="Bridal Lehenga"></div>' +
+        '<div class="ph has" style="--a:#383e8f;--b:#fde68a"><img src="assets/img/festive.jpg" alt="Festive Sarees"></div>' +
+      '</div>' +
+    '</div>';
+}
+
+function renderCheckout(){
+  if(!items.length){ renderEmpty(); return; }
+  var sub = Asritha.Cart.subtotal();
+  var promo = Asritha.Cart.getPromo();
+  var disc = Asritha.Cart.discount(sub);
+  var grand = Math.max(0, sub - disc);
+
+  root.innerHTML =
+    '<div class="ck-grid">' +
+      '<form class="panel ck-form" id="ckForm">' +
+        '<div>' +
+          '<p class="k" style="color:var(--m);margin-bottom:12px">1. Choose Fulfillment</p>' +
+          '<div class="seg-toggle">' +
+            '<button type="button" class="seg-btn ' + (fulfillment==='pickup'?'on':'') + '" data-mode="pickup"><strong>Free Store Pickup</strong><small>Ready at Lakshmipuram Main Rd, Guntur</small></button>' +
+            '<button type="button" class="seg-btn ' + (fulfillment==='delivery'?'on':'') + '" data-mode="delivery"><strong>Home Delivery</strong><small>Guntur &amp; Andhra Pradesh shipping</small></button>' +
+          '</div>' +
+        '</div>' +
+
+        '<div>' +
+          '<p class="k" style="color:var(--m);margin-bottom:12px">2. Contact Details</p>' +
+          '<div class="ck-row">' +
+            '<div class="fld"><label for="fName">Full Name *</label><input id="fName" required placeholder="e.g. Sravani Reddy"></div>' +
+            '<div class="fld"><label for="fPhone">Mobile / WhatsApp *</label><input id="fPhone" type="tel" required placeholder="+91 98667 55488"></div>' +
+          '</div>' +
+          '<div class="fld" style="margin-top:14px"><label for="fEmail">Email (Optional)</label><input id="fEmail" type="email" placeholder="you@example.com"></div>' +
+        '</div>' +
+
+        '<div id="fulfillFields">' +
+          (fulfillment === 'pickup'
+            ? '<p class="k" style="color:var(--m);margin-bottom:12px">3. Preferred Pickup Slot</p>' +
+              '<div class="ck-row">' +
+                '<div class="fld"><label for="fSlot">Store Visit Window</label><select id="fSlot"><option>Today (10:00 AM – 9:30 PM)</option><option>Tomorrow Morning (10:00 AM – 2:00 PM)</option><option>Tomorrow Evening (4:00 PM – 9:30 PM)</option><option>This Weekend</option></select></div>' +
+                '<div class="fld"><label for="fNote">Trial / Alteration Note</label><input id="fNote" placeholder="e.g. Blouse stitching / size check"></div>' +
+              '</div>'
+            : '<p class="k" style="color:var(--m);margin-bottom:12px">3. Delivery Address</p>' +
+              '<div class="fld"><label for="fAddr">Street Address &amp; Landmark *</label><input id="fAddr" required placeholder="House No, Street, Opp. Landmark"></div>' +
+              '<div class="ck-row" style="margin-top:14px">' +
+                '<div class="fld"><label for="fCity">City / Town *</label><input id="fCity" required value="Guntur"></div>' +
+                '<div class="fld"><label for="fPin">Pincode *</label><input id="fPin" required pattern="[0-9]{6}" placeholder="522007"></div>' +
+              '</div>'
+          ) +
+        '</div>' +
+
+        '<div>' +
+          '<p class="k" style="color:var(--m);margin-bottom:12px">4. Payment Method</p>' +
+          '<div class="pay-opts">' +
+            ['Pay at Store / Cash on Delivery', 'UPI (GPay / PhonePe / Paytm)', 'Card / NetBanking'].map(function(m){
+              return '<label class="pay-opt ' + (payment===m?'on':'') + '"><input type="radio" name="pay" value="' + m + '" ' + (payment===m?'checked':'') + '><span><b>' + m + '</b></span></label>';
+            }).join('') +
+          '</div>' +
+        '</div>' +
+
+        '<button type="submit" class="btn" style="padding:18px 30px;font-size:16px">Place Order · ' + Asritha.formatINR(grand) + '</button>' +
+      '</form>' +
+
+      '<aside class="panel" style="position:sticky;top:102px">' +
+        '<p class="k" style="color:var(--m)">Order Summary</p>' +
+        '<h3 style="font-size:30px;margin:6px 0 16px">Your <em>Items</em></h3>' +
+        '<div>' +
+          items.map(function(x){
+            return '<div class="sum-item">' +
+              '<div class="sum-thumb">' + Asritha.phHtml(x.img, x.name, 0) + '</div>' +
+              '<div><b>' + x.name + '</b><div style="font-size:12.5px;opacity:.65">' + x.size + ' · ' + x.color + ' × ' + x.qty + '</div></div>' +
+              '<b>' + Asritha.formatINR(x.price * x.qty) + '</b>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+        '<div style="margin-top:14px">' +
+          '<div class="sum-line"><span>Subtotal</span><b>' + Asritha.formatINR(sub) + '</b></div>' +
+          (disc > 0 ? '<div class="sum-line" style="color:#1b7a3d"><span>Promo (' + promo + ')</span><b>− ' + Asritha.formatINR(disc) + '</b></div>' : '') +
+          '<div class="sum-line"><span>' + (fulfillment==='pickup'?'Store Pickup':'Shipping') + '</span><b>FREE</b></div>' +
+          '<div class="sum-line tot"><span>Total</span><span style="color:var(--m)">' + Asritha.formatINR(grand) + '</span></div>' +
+        '</div>' +
+      '</aside>' +
+    '</div>';
+
+  root.querySelectorAll('.seg-btn').forEach(function(b){
+    b.onclick = function(){ fulfillment = b.dataset.mode; renderCheckout(); };
+  });
+  root.querySelectorAll('input[name="pay"]').forEach(function(r){
+    r.onchange = function(){
+      payment = r.value;
+      root.querySelectorAll('.pay-opt').forEach(function(lbl){
+        lbl.classList.toggle('on', lbl.querySelector('input').checked);
+      });
+    };
+  });
+
+  document.getElementById('ckForm').onsubmit = function(e){
+    e.preventDefault();
+    var orderId = 'AFM-' + Math.floor(100000 + Math.random() * 900000);
+    var name = document.getElementById('fName').value.trim();
+    var phone = document.getElementById('fPhone').value.trim();
+    var orderData = {
+      id: orderId,
+      name: name,
+      phone: phone,
+      fulfillment: fulfillment === 'pickup' ? 'Free Store Pickup (Lakshmipuram Main Road)' : 'Home Delivery (' + document.getElementById('fCity').value.trim() + ')',
+      payment: payment,
+      items: items.slice(),
+      total: grand
+    };
+    Asritha.writeStorage(Asritha.ORDER_KEY, orderData);
+    Asritha.Cart.clear();
+    items = [];
+    renderConfirmation(orderData);
+  };
+}
+
+function renderConfirmation(order){
+  document.querySelectorAll('#ckSteps span').forEach(function(s){ s.classList.remove('on'); });
+  document.getElementById('stepDone').classList.add('on');
+  var waLines = [
+    'Hi Asritha Fashion Mall, I just placed an order:',
+    'Order ID: ' + order.id,
+    'Name: ' + order.name,
+    'Phone: ' + order.phone,
+    'Mode: ' + order.fulfillment,
+    'Payment: ' + order.payment
+  ];
+  order.items.forEach(function(x, i){
+    waLines.push((i+1) + '. ' + x.name + ' (' + x.size + ', ' + x.color + ') x ' + x.qty + ' — ' + Asritha.formatINR(x.price * x.qty));
+  });
+  waLines.push('Total: ' + Asritha.formatINR(order.total));
+  var waUrl = Asritha.WA + '?text=' + encodeURIComponent(waLines.join('\n'));
+
+  root.innerHTML =
+    '<div class="panel ck-conf">' +
+      '<div class="ck-badge">✓</div>' +
+      '<p class="k" style="color:var(--m)">Order Confirmed</p>' +
+      '<h2 style="font-size:clamp(34px,4.5vw,56px);margin:8px 0 12px">Thank you, <em>' + order.name + '!</em></h2>' +
+      '<p style="opacity:.78;margin-bottom:24px">Your order reference is <b>' + order.id + '</b>. Mode: <b>' + order.fulfillment + '</b> · Payment: <b>' + order.payment + '</b>.</p>' +
+      '<div style="text-align:left;background:var(--bg);border-radius:22px;padding:20px;margin-bottom:26px">' +
+        order.items.map(function(x){
+          return '<div class="sum-item"><div class="sum-thumb">' + Asritha.phHtml(x.img, x.name, 0) + '</div><span>' + x.name + ' (' + x.size + ', ' + x.color + ') × ' + x.qty + '</span><b>' + Asritha.formatINR(x.price * x.qty) + '</b></div>';
+        }).join('') +
+        '<div class="sum-line tot" style="border-top:1.5px solid #18163d1f;margin-top:8px"><span>Total</span><span style="color:var(--m)">' + Asritha.formatINR(order.total) + '</span></div>' +
+      '</div>' +
+      '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">' +
+        '<a class="btn" href="' + waUrl + '" target="_blank" rel="noopener">Confirm on WhatsApp ↗</a>' +
+        '<a class="btn g" href="shop.html">Continue Shopping</a>' +
+      '</div>' +
+    '</div>';
+}
+
+renderCheckout();
+</script>
+</body>
+</html>

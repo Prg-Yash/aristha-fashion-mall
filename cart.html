@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shopping Bag — Asritha Fashion Mall, Guntur</title>
+<meta name="description" content="Review your selected sarees, lehengas, kurtas, and kids’ wear at Asritha Fashion Mall, Guntur.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.cart-layout{display:grid;grid-template-columns:1.3fr .85fr;gap:4vw;align-items:start}
+.cart-items{display:grid;gap:16px}
+.c-row{display:grid;grid-template-columns:108px 1fr auto;gap:20px;align-items:center;background:#fff;border-radius:28px;padding:18px;box-shadow:0 12px 32px #18163d0d}
+.c-thumb{width:108px;aspect-ratio:3/4;border-radius:999px 999px 14px 14px;overflow:hidden;display:block}
+.c-thumb .ph{width:100%;height:100%}
+.c-meta h3{font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.c-meta h3 a:hover{color:var(--m)}
+.c-meta p{font-size:13.5px;opacity:.68}
+.c-qty{display:inline-flex;align-items:center;background:var(--bg);border-radius:99px;padding:3px;margin-top:12px}
+.c-qty button{width:32px;height:32px;border-radius:50%;font-weight:700;font-size:16px}
+.c-qty button:hover{background:#fff}
+.c-qty span{min-width:28px;text-align:center;font-weight:700;font-size:14px}
+.c-right{text-align:right;display:grid;gap:12px;justify-items:end}
+.c-total{font-size:20px;font-weight:800}
+.c-rem{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--m);font-weight:700;border-bottom:1.5px solid}
+.sum-panel{position:sticky;top:102px}
+.sum-line{display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-size:15px}
+.sum-line.tot{border-top:1.5px solid #18163d1f;margin-top:8px;padding-top:16px;font-size:22px;font-weight:800}
+.promo-box{display:flex;gap:8px;margin:16px 0}
+.promo-box input{flex:1;padding:11px 16px;border-radius:99px;border:1.5px solid #18163d24;background:var(--bg);outline:none;font-size:13.5px}
+.promo-box input:focus{border-color:var(--m);background:#fff}
+.promo-hint{font-size:12.5px;opacity:.68;margin-bottom:14px}
+.empty-bag{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;padding:clamp(28px,5vw,64px);background:#fff;border-radius:36px;box-shadow:0 18px 48px #18163d0e}
+.empty-bag h2{font-size:clamp(34px,4.5vw,58px);margin-bottom:12px}
+.empty-arches{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.empty-arches .ph{aspect-ratio:3/4;border-radius:999px 999px 18px 18px}
+@media(max-width:860px){
+  .cart-layout,.empty-bag{grid-template-columns:1fr}
+  .c-row{grid-template-columns:84px 1fr;gap:14px}
+  .c-thumb{width:84px}
+  .c-right{grid-column:1/-1;grid-auto-flow:column;justify-content:space-between;width:100%;border-top:1px solid #18163d12;padding-top:12px}
+  .sum-panel{position:static}
+}
+</style>
+</head>
+<body id="top">
+<div class="cu"><i></i></div><div id="sb"></div>
+<nav class="site-nav"></nav>
+
+<header class="page-hero">
+  <div class="crumb"><a href="index.html">Home</a><span>/</span><a href="shop.html">Shop</a><span>/</span><span>Bag</span></div>
+  <p class="k">Your Selection · Asritha Fashion Mall</p>
+  <h1 class="sp hi">Shopping <em>Bag</em></h1>
+  <p class="lead">Review your outfits, apply a festive store code, and check out for free Lakshmipuram pickup or home delivery.</p>
+</header>
+
+<section class="wrap" style="padding-top:6vh">
+  <div id="cartRoot"></div>
+</section>
+
+<div class="tkw"><div class="tk"><div><span>Free Guntur Store Pickup ✦</span><span>Festive Code: ASRITHA10 ✦</span><span>WhatsApp Checkout Available ✦</span><span>Free Guntur Store Pickup ✦</span><span>Festive Code: ASRITHA10 ✦</span><span>WhatsApp Checkout Available ✦</span></div></div></div>
+
+<section class="wrap" id="pickWrap" style="padding-top:2vh">
+  <p class="k">Picked for your celebration</p>
+  <h2 class="sp" style="margin:10px 0 4vh">Trending in <em>store</em></h2>
+  <div class="gr" id="cartRecs"></div>
+</section>
+
+<footer class="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/logos.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+Asritha.initSubpage('cart');
+
+function renderCart(){
+  var root = document.getElementById('cartRoot');
+  var items = Asritha.Cart.get();
+  if(!items.length){
+    root.innerHTML =
+      '<div class="empty-bag fu">' +
+        '<div>' +
+          '<p class="k" style="color:var(--m);margin-bottom:10px">Bag is empty</p>' +
+          '<h2>Ready for a <em>celebration?</em></h2>' +
+          '<p style="max-width:440px;margin:0 0 26px;opacity:.75">Add sarees, lehengas, kurtas, or kids’ wear from our collections to reserve them for store pickup or doorstep delivery.</p>' +
+          '<div style="display:flex;gap:12px;flex-wrap:wrap">' +
+            '<a class="btn" href="shop.html">Browse Shop</a>' +
+            '<a class="btn g" href="shop.html?mood=Wedding">Explore Bridal</a>' +
+          '</div>' +
+        '</div>' +
+        '<div class="empty-arches">' +
+          '<div class="ph has" style="--a:#a62f95;--b:#f4978a"><img src="assets/img/designer-lehenga-sarees.jpg" alt="Bridal Lehenga Sarees"></div>' +
+          '<div class="ph has" style="--a:#383e8f;--b:#fde68a"><img src="assets/img/3-piece-suit-sets.jpg" alt="3-Piece Suit Sets"></div>' +
+        '</div>' +
+      '</div>';
+    return;
+  }
+
+  var sub = Asritha.Cart.subtotal();
+  var promo = Asritha.Cart.getPromo();
+  var disc = Asritha.Cart.discount(sub);
+  var grand = Math.max(0, sub - disc);
+
+  root.innerHTML =
+    '<div class="cart-layout">' +
+      '<div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">' +
+          '<span style="font-weight:700">' + Asritha.Cart.count() + ' item(s) in your bag</span>' +
+          '<button class="c-rem" id="clearBagBtn">Clear Bag</button>' +
+        '</div>' +
+        '<div class="cart-items">' +
+          items.map(function(x){
+            return '<div class="c-row">' +
+              '<a class="c-thumb" href="product.html?slug=' + encodeURIComponent(x.slug) + '">' + Asritha.phHtml(x.img, x.name, 0) + '</a>' +
+              '<div class="c-meta">' +
+                '<h3><a href="product.html?slug=' + encodeURIComponent(x.slug) + '">' + x.name + '</a></h3>' +
+                '<p>Size: <b>' + x.size + '</b> · Colour: <b>' + x.color + '</b></p>' +
+                '<p style="margin-top:4px">' + Asritha.formatINR(x.price) + ' each</p>' +
+                '<div class="c-qty">' +
+                  '<button class="q-dec" data-key="' + encodeURIComponent(x.key) + '" aria-label="Decrease">−</button>' +
+                  '<span>' + x.qty + '</span>' +
+                  '<button class="q-inc" data-key="' + encodeURIComponent(x.key) + '" aria-label="Increase">+</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="c-right">' +
+                '<span class="c-total">' + Asritha.formatINR(x.price * x.qty) + '</span>' +
+                '<button class="c-rem q-rem" data-key="' + encodeURIComponent(x.key) + '">Remove</button>' +
+              '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+      '</div>' +
+
+      '<aside class="panel sum-panel">' +
+        '<p class="k" style="color:var(--m)">Order Summary</p>' +
+        '<h3 style="font-size:32px;margin:6px 0 18px">Bag <em>Total</em></h3>' +
+        '<div class="promo-box">' +
+          '<input id="promoInput" type="text" value="' + promo + '" placeholder="Promo code (e.g. ASRITHA10)">' +
+          '<button class="btn sm dk" id="applyPromo">Apply</button>' +
+        '</div>' +
+        '<p class="promo-hint">Try <b>ASRITHA10</b> for 10% festive savings or <b>GUNTUR200</b> on orders ₹1,500+.</p>' +
+        '<div class="sum-line"><span>Subtotal</span><b>' + Asritha.formatINR(sub) + '</b></div>' +
+        (disc > 0 ? '<div class="sum-line" style="color:#1b7a3d"><span>Promo (' + promo + ')</span><b>− ' + Asritha.formatINR(disc) + '</b></div>' : '') +
+        '<div class="sum-line"><span>Store Pickup / Delivery</span><b>FREE</b></div>' +
+        '<div class="sum-line tot"><span>Total</span><span style="color:var(--m)">' + Asritha.formatINR(grand) + '</span></div>' +
+        '<div style="display:grid;gap:10px;margin-top:22px">' +
+          '<a class="btn" href="checkout.html">Proceed to Checkout →</a>' +
+          '<a class="btn g" href="' + Asritha.Cart.whatsappText() + '" target="_blank" rel="noopener">Order via WhatsApp</a>' +
+          '<a class="btn g" href="shop.html" style="border:0;box-shadow:none;opacity:.75">← Continue Shopping</a>' +
+        '</div>' +
+      '</aside>' +
+    '</div>';
+
+  root.querySelectorAll('.q-dec').forEach(function(b){
+    b.onclick = function(){
+      var key = decodeURIComponent(b.dataset.key);
+      var item = Asritha.Cart.get().find(function(x){ return x.key === key; });
+      if(item) Asritha.Cart.updateQty(key, item.qty - 1);
+      renderCart();
+    };
+  });
+  root.querySelectorAll('.q-inc').forEach(function(b){
+    b.onclick = function(){
+      var key = decodeURIComponent(b.dataset.key);
+      var item = Asritha.Cart.get().find(function(x){ return x.key === key; });
+      if(item) Asritha.Cart.updateQty(key, item.qty + 1);
+      renderCart();
+    };
+  });
+  root.querySelectorAll('.q-rem').forEach(function(b){
+    b.onclick = function(){
+      Asritha.Cart.remove(decodeURIComponent(b.dataset.key));
+      renderCart();
+    };
+  });
+  document.getElementById('clearBagBtn').onclick = function(){
+    Asritha.Cart.clear();
+    renderCart();
+  };
+  document.getElementById('applyPromo').onclick = function(){
+    var code = document.getElementById('promoInput').value.trim().toUpperCase();
+    Asritha.Cart.setPromo(code);
+    var d = Asritha.Cart.discount(Asritha.Cart.subtotal());
+    if(d > 0) Asritha.toast('Promo ' + code + ' applied!');
+    else if(code) Asritha.toast('Code not eligible — try ASRITHA10');
+    renderCart();
+  };
+}
+
+renderCart();
+document.getElementById('cartRecs').innerHTML = Asritha.CATALOG.filter(function(p){ return p.bestseller; }).slice(0,4).map(function(p, i){
+  return Asritha.productCardHTML(p, i);
+}).join('');
+</script>
+</body>
+</html>

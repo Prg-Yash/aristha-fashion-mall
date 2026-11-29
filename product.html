@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product Details — Asritha Fashion Mall, Guntur</title>
+<meta name="description" content="Explore fabric details, sizing, colours, and instant WhatsApp or bag checkout at Asritha Fashion Mall, Guntur.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+.pd-wrap{padding:calc(108px + 4vh) var(--pad) 8vh}
+.pd-grid{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:start;margin-top:16px}
+.pd-main{position:relative;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 24px 60px #18163d1f}
+.pd-main .ph{position:absolute;inset:0}
+.pd-main:hover img{transform:scale(1.05)}
+.pd-thumbs{display:flex;gap:12px;margin-top:16px}
+.pd-thumb{width:84px;aspect-ratio:3/4;border-radius:999px 999px 12px 12px;overflow:hidden;opacity:.55;box-shadow:0 0 0 2px transparent;transition:.25s;cursor:pointer}
+.pd-thumb.on,.pd-thumb:hover{opacity:1;box-shadow:0 0 0 2.5px var(--m)}
+.pd-thumb .ph{width:100%;height:100%}
+.pd-info h1{font-size:clamp(36px,4.8vw,68px);line-height:.98;margin:10px 0 14px}
+.pd-price-box{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin:14px 0 22px}
+.pd-price{font-size:clamp(28px,3vw,38px);font-weight:800;color:var(--m)}
+.pd-old{font-size:18px;opacity:.45;text-decoration:line-through}
+.pd-save{background:var(--y);color:var(--k);padding:4px 12px;border-radius:99px;font-size:12px;font-weight:700}
+.pd-desc{font-size:17px;opacity:.85;max-width:520px;margin-bottom:26px}
+.pd-blk{margin-bottom:24px}
+.pd-blk .lbl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.7;margin-bottom:10px;display:block}
+.swatches{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sw-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #18163d26;font-size:13px;font-weight:600;transition:.2s}
+.sw-btn i{width:18px;height:18px;border-radius:50%;border:1px solid #0002;display:inline-block}
+.sw-btn.on{box-shadow:inset 0 0 0 2px var(--m);background:#fff}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.sz-btn{padding:10px 18px;border-radius:99px;background:#fff;box-shadow:inset 0 0 0 1.5px #18163d26;font-size:13px;font-weight:600;transition:.2s}
+.sz-btn.on{background:var(--k);color:#fff;box-shadow:inset 0 0 0 1.5px var(--k)}
+.qty-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0}
+.qty-box{display:inline-flex;align-items:center;background:#fff;border-radius:99px;box-shadow:inset 0 0 0 1.5px #18163d26;padding:4px}
+.qty-box button{width:38px;height:38px;border-radius:50%;font-size:18px;font-weight:700}
+.qty-box button:hover{background:var(--bg)}
+.qty-box span{min-width:32px;text-align:center;font-weight:700}
+.pd-details{display:grid;gap:12px;margin-top:28px;border-top:1.5px solid #18163d18;padding-top:24px}
+.pd-det{background:#fff;border-radius:20px;padding:18px 22px}
+.pd-det strong{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--m);margin-bottom:6px}
+.pd-det ul{padding-left:18px;font-size:14.5px;opacity:.82;display:grid;gap:4px}
+@media(max-width:860px){
+  .pd-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body id="top">
+<div class="cu"><i></i></div><div id="sb"></div>
+<nav class="site-nav"></nav>
+
+<main class="pd-wrap">
+  <div class="crumb" id="pdCrumb"></div>
+  <div class="pd-grid">
+    <div class="fu">
+      <div class="pd-main" id="pdMain"></div>
+      <div class="pd-thumbs" id="pdThumbs"></div>
+    </div>
+    <div class="pd-info fu" id="pdInfo"></div>
+  </div>
+</main>
+
+<div class="tkw"><div class="tk"><div><span>Handpicked Fabrics ✦</span><span>Plus Sizes Available ✦</span><span>Free Lakshmipuram Store Pickup ✦</span><span>Easy Exchange ✦</span><span>Handpicked Fabrics ✦</span><span>Plus Sizes Available ✦</span><span>Free Lakshmipuram Store Pickup ✦</span><span>Easy Exchange ✦</span></div></div></div>
+
+<section class="wrap" style="background:#fff;border-radius:48px 48px 0 0">
+  <p class="k">Curated pairings</p>
+  <h2 class="sp" style="margin:10px 0 5vh">You may also <em>love</em></h2>
+  <div class="gr" id="relGrid"></div>
+</section>
+
+<footer class="site-footer"></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/logos.js"></script>
+<script src="assets/js/store.js"></script>
+<script>
+var params = new URLSearchParams(location.search);
+var p = Asritha.getProduct(params.get('slug'));
+document.title = p.name + ' — Asritha Fashion Mall, Guntur';
+
+var selectedColor = (p.colors && p.colors[0] && p.colors[0].name) || 'Default';
+var selectedSize = (p.sizes && p.sizes[0]) || 'Standard';
+var qty = 1;
+var activeImg = p.img;
+
+document.getElementById('pdCrumb').innerHTML =
+  '<a href="index.html">Home</a><span>/</span>' +
+  '<a href="shop.html">Shop</a><span>/</span>' +
+  '<a href="shop.html?cat=' + encodeURIComponent(p.category) + '">' + p.category + '</a><span>/</span>' +
+  '<span>' + p.name + '</span>';
+
+function renderGallery(animate){
+  var mainEl = document.getElementById('pdMain');
+  mainEl.innerHTML =
+    Asritha.phHtml(activeImg, p.name, 0) +
+    (p.badge ? '<b class="bd" style="top:28px">' + p.badge + '</b>' : '');
+  if(animate && window.gsap){
+    gsap.fromTo(mainEl.querySelector('img'), { opacity:0.35, scale:1.05 }, { opacity:1, scale:1, duration:0.45, ease:'power2.out', clearProps:'transform' });
+  }
+  var imgs = p.gallery && p.gallery.length ? p.gallery : [p.img];
+  document.getElementById('pdThumbs').innerHTML = imgs.map(function(src, i){
+    return '<button type="button" class="pd-thumb ' + (src === activeImg ? 'on' : '') + '" data-src="' + src + '">' +
+      Asritha.phHtml(src, p.name, i) +
+    '</button>';
+  }).join('');
+  document.querySelectorAll('.pd-thumb').forEach(function(b){
+    b.onclick = function(){ activeImg = b.dataset.src; renderGallery(true); };
+  });
+}
+
+var pct = p.oldPrice && p.oldPrice > p.price ? Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100) : 0;
+
+document.getElementById('pdInfo').innerHTML =
+  '<p class="k" style="color:var(--m)">' + p.subtitle + ' · ' + p.mood + '</p>' +
+  '<h1>' + p.name + '</h1>' +
+  '<div class="pd-price-box">' +
+    '<span class="pd-price">' + Asritha.formatINR(p.price) + '</span>' +
+    (p.oldPrice > p.price ? '<span class="pd-old">' + Asritha.formatINR(p.oldPrice) + '</span>' : '') +
+    (pct > 0 ? '<span class="pd-save">Save ' + pct + '%</span>' : '') +
+  '</div>' +
+  '<p class="pd-desc">' + p.description + '</p>' +
+  '<div class="pd-blk">' +
+    '<span class="lbl">Colour: <b id="lblColor">' + selectedColor + '</b></span>' +
+    '<div class="swatches">' + (p.colors || []).map(function(c, i){
+      return '<button type="button" class="sw-btn ' + (i===0?'on':'') + '" data-color="' + c.name + '"><i style="background:' + c.hex + '"></i>' + c.name + '</button>';
+    }).join('') + '</div>' +
+  '</div>' +
+  '<div class="pd-blk">' +
+    '<span class="lbl">Size: <b id="lblSize">' + selectedSize + '</b></span>' +
+    '<div class="sizes">' + (p.sizes || []).map(function(s, i){
+      return '<button type="button" class="sz-btn ' + (i===0?'on':'') + '" data-size="' + s + '">' + s + '</button>';
+    }).join('') + '</div>' +
+  '</div>' +
+  '<div class="qty-row">' +
+    '<div class="qty-box">' +
+      '<button type="button" id="qMinus" aria-label="Decrease quantity">−</button>' +
+      '<span id="qVal">1</span>' +
+      '<button type="button" id="qPlus" aria-label="Increase quantity">+</button>' +
+    '</div>' +
+    '<button type="button" class="btn" id="addBagBtn">Add to Bag</button>' +
+    '<button type="button" class="btn dk" id="buyNowBtn">Buy Now</button>' +
+    '<a class="btn g" id="waEnqBtn" target="_blank" rel="noopener">WhatsApp</a>' +
+  '</div>' +
+  '<div class="pd-details">' +
+    '<div class="pd-det"><strong>Fabric &amp; Craft</strong><p style="font-size:14.5px;opacity:.82">' + p.fabric + '</p></div>' +
+    '<div class="pd-det"><strong>Highlights</strong><ul>' + (p.highlights || []).map(function(h){ return '<li>' + h + '</li>'; }).join('') + '</ul></div>' +
+    '<div class="pd-det"><strong>Store Pickup &amp; Delivery</strong><p style="font-size:14.5px;opacity:.82">Free same-day pickup at our Lakshmipuram Main Road showroom, Guntur, or home delivery across Andhra Pradesh.</p></div>' +
+  '</div>';
+
+function updateWA(){
+  var msg = 'Hi Asritha Fashion Mall, I would like to enquire about "' + p.name + '" (Size: ' + selectedSize + ', Colour: ' + selectedColor + ', Qty: ' + qty + ').';
+  document.getElementById('waEnqBtn').href = Asritha.WA + '?text=' + encodeURIComponent(msg);
+}
+
+document.querySelectorAll('.sw-btn').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('.sw-btn').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    selectedColor = b.dataset.color;
+    document.getElementById('lblColor').textContent = selectedColor;
+    updateWA();
+  };
+});
+document.querySelectorAll('.sz-btn').forEach(function(b){
+  b.onclick = function(){
+    document.querySelectorAll('.sz-btn').forEach(function(x){ x.classList.remove('on'); });
+    b.classList.add('on');
+    selectedSize = b.dataset.size;
+    document.getElementById('lblSize').textContent = selectedSize;
+    updateWA();
+  };
+});
+document.getElementById('qMinus').onclick = function(){
+  qty = Math.max(1, qty - 1);
+  document.getElementById('qVal').textContent = qty;
+  updateWA();
+};
+document.getElementById('qPlus').onclick = function(){
+  qty += 1;
+  document.getElementById('qVal').textContent = qty;
+  updateWA();
+};
+document.getElementById('addBagBtn').onclick = function(){
+  Asritha.Cart.add(p.slug, { size: selectedSize, color: selectedColor, qty: qty });
+};
+document.getElementById('buyNowBtn').onclick = function(){
+  Asritha.Cart.add(p.slug, { size: selectedSize, color: selectedColor, qty: qty });
+  location.href = 'checkout.html';
+};
+
+renderGallery(false);
+updateWA();
+
+var rel = Asritha.CATALOG.filter(function(x){
+  return x.slug !== p.slug && (x.category === p.category || x.mood === p.mood);
+}).slice(0, 4);
+document.getElementById('relGrid').innerHTML = rel.map(function(x, i){ return Asritha.productCardHTML(x, i); }).join('');
+
+Asritha.initSubpage('shop');
+</script>
+</body>
+</html>
