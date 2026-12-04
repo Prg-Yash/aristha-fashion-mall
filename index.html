@@ -2065,7 +2065,7 @@
         party wear and festive kurtis.</p><a class="btn" href="https://wa.me/919866755488">See what’s new on
         WhatsApp</a>
     </div>
-    <div class="fu"><span class="cnt" data-n="6800">0</span>
+    <div class="fu"><span class="cnt" data-n="9500">0</span>
       <p style="font-size:20px">families follow us for fresh looks daily on <a
           href="https://www.instagram.com/asrithafashionmallguntur/"
           style="color:var(--m);font-weight:700;border-bottom:2px solid">@asrithafashionmallguntur</a></p>
@@ -2264,13 +2264,25 @@
 
     /* preloader -> doors open */
     show('kids'); gsap.to('.lgo', { clipPath: 'inset(0 0% 0 0)', duration: 1.5, ease: 'expo.inOut', delay: .2 });
-    let N = 0, done = 0, wi = 0, go = 0; const pr = { v: 0 };
+    let N = 0, done = 0, wi = 0, go = 0, disp = 0; const pr = { v: 0 };
     const fs = document.createElement('script'); fs.src = 'frames.js';
     fs.onload = () => { N = FRAMES.length; FRAMES.forEach((s, i) => { const im = new Image(); im.onload = im.onerror = () => done++; im.src = s; frames[i] = im }) };
     fs.onerror = () => { N = -1; const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:200;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#a62f95;padding:12px 20px;border-radius:12px;font-weight:600'; d.textContent = 'frames.js not found — keep it in the same folder as index.html'; document.body.append(d) };
     document.head.append(fs);
-    gsap.to(pr, { v: 1, duration: 3, ease: 'power2.inOut' });
-    function tick() { const real = N > 0 ? done / N : (N < 0 ? 1 : 0), x = Math.min(pr.v, real); $('#pc').textContent = Math.round(x * 100); gsap.set('.ln i', { scaleX: x }); const w = Math.min(4, Math.floor(x * 5)); if (w != wi) { wi = w; gsap.to('.wd span', { yPercent: -20 * w, duration: .7, ease: 'expo.out' }) } if (x >= 1) { gsap.ticker.remove(tick); setTimeout(intro, 350) } }
+    gsap.to(pr, { v: 1, duration: 2.6, ease: 'power2.inOut' });
+    function tick(t, dt) {
+      const real = N > 0 ? done / N : (N < 0 ? 1 : 0);
+      const cap = N !== 0 ? Math.min(pr.v, real) : Math.min(0.18, pr.v * 0.22);
+      const k = 1 - Math.exp(-(dt || 16) / 220);
+      disp += (cap - disp) * k;
+      if (real >= 1 && pr.v >= 1 && disp > 0.994) disp = 1;
+      const x = Math.max(0, Math.min(1, disp));
+      $('#pc').textContent = Math.round(x * 100);
+      gsap.set('.ln i', { scaleX: x });
+      const w = Math.min(4, Math.floor(x * 5));
+      if (w != wi) { wi = w; gsap.to('.wd span', { yPercent: -20 * w, duration: .7, ease: 'expo.out' }) }
+      if (x >= 1 && real >= 1) { gsap.ticker.remove(tick); setTimeout(intro, 300) }
+    }
     gsap.ticker.add(tick);
     function intro() {
       if (go++) return; fit(); draw(0, 1);

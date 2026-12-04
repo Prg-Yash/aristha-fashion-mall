@@ -780,6 +780,12 @@
 
     var fl2 = document.querySelector('.fl2');
     if(fl2){
+      var fl2Img = fl2.querySelector('img');
+      if(!fl2Img){
+        fl2Img = document.createElement('img');
+        fl2Img.alt = '';
+        fl2.appendChild(fl2Img);
+      }
       w.gsap.set(fl2, { scale:.7 });
       var fx = w.gsap.quickTo(fl2,'x',{duration:.45,ease:'power3'}), fy = w.gsap.quickTo(fl2,'y',{duration:.45,ease:'power3'});
       document.querySelectorAll('.rw[data-img]').forEach(function(r, idx){
@@ -787,7 +793,7 @@
           var c = P[idx % P.length];
           fl2.style.setProperty('--a', c[0]);
           fl2.style.setProperty('--b', c[1]);
-          fl2.style.setProperty('--img', 'url(' + r.dataset.img + ')');
+          fl2Img.src = r.dataset.img;
           fl2.classList.add('has');
           w.gsap.to(fl2, { opacity:1, scale:1, duration:.35 });
         });
