@@ -5,8 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Asritha Fashion Mall — Sarees, Lehengas &amp; Family Fashion in Guntur</title>
+  <link rel="icon" href="data:,">
   <meta name="description"
-    content="Trendy, quality, budget-friendly fashion for ladies, gents and kids on Lakshmipuram Main Road, Guntur.">
+    content="Trendy, quality, budget-friendly fashion for ladies, girls &amp; kids on Lakshmipuram Main Road, Guntur.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -1254,6 +1255,660 @@
         display: none
       }
     }
+
+    /* boutique clothing rail showcase */
+    #railSec {
+      position: relative;
+      padding: 10vh 0 8vh;
+      background:
+        radial-gradient(circle at 16% 82%, #f4978a26, #0000 42%),
+        radial-gradient(circle at 86% 16%, #fde68a66, #0000 40%),
+        var(--bg);
+      border-top: 1px solid #18163d12;
+      border-bottom: 1px solid #18163d12;
+      overflow: hidden;
+      --ru: 1px;
+      --rail-top: 58;
+      --rail-sag: 64;
+      --rail-gap: 132;
+      --rail-gs: .46;
+      --rail-start: 138;
+    }
+
+    .rail-head {
+      padding: 0 var(--pad);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: calc(18 * var(--ru));
+    }
+
+    .rail-head .sub {
+      max-width: 440px;
+      font-size: clamp(14.5px, 1.15vw, 17px);
+      opacity: .76;
+    }
+
+    .rail-zone {
+      position: relative;
+      width: 100%;
+      height: calc(630 * var(--ru));
+      touch-action: pan-y;
+      cursor: grab;
+      -webkit-user-select: none;
+      overflow: hidden;
+    }
+
+    .rail-zone.grabbing {
+      cursor: grabbing;
+    }
+
+    #railSvg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: block;
+    }
+
+    .rail-items {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .rg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      pointer-events: auto;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .rg.hov {
+      z-index: 5;
+    }
+
+    .rg.is-hidden {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+
+    #railSec.rail-wait .rg .r-drop {
+      opacity: 0;
+      transform: translateY(calc(-42 * var(--ru)));
+      filter: blur(6px);
+    }
+
+    .r-drop {
+      position: relative;
+      will-change: transform, opacity, filter;
+    }
+
+    .r-sway {
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .r-lift {
+      position: relative;
+      transform-origin: 0 0;
+      transform: none;
+      transition: transform .42s cubic-bezier(.22, 1, .36, 1);
+    }
+
+    .rg.hov .r-lift {
+      transform: translateY(calc(10 * var(--ru))) scale(1.12);
+    }
+
+    .r-face {
+      position: absolute;
+      top: 0;
+      display: block;
+      object-fit: contain;
+      pointer-events: none;
+      filter: brightness(.96);
+      transition: opacity .32s ease, filter .38s ease;
+    }
+
+    .r-face-front {
+      opacity: 0;
+    }
+
+    .rg.hov .r-face-side {
+      opacity: 0;
+    }
+
+    .rg.hov .r-face-front {
+      opacity: 1;
+    }
+
+    .rg.hov .r-face {
+      filter: brightness(1.03) drop-shadow(0 16px 26px rgba(24, 22, 61, .16));
+    }
+
+    .r-tag {
+      position: absolute;
+      left: calc(10 * var(--ru));
+      top: calc(10 * var(--ru));
+      min-width: calc(40 * var(--ru));
+      height: calc(20 * var(--ru));
+      padding: 0 calc(6 * var(--ru));
+      border-radius: calc(3 * var(--ru));
+      background: #FFFDF8;
+      border: 1px solid #18163d18;
+      box-shadow: 0 calc(1.5 * var(--ru)) calc(4 * var(--ru)) rgba(24, 22, 61, .16);
+      display: grid;
+      place-items: center;
+      font-size: calc(9.5 * var(--ru));
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--k);
+      white-space: nowrap;
+      pointer-events: none;
+      transform-origin: calc(4 * var(--ru)) calc(3 * var(--ru));
+    }
+
+    .r-tag::before {
+      content: "";
+      position: absolute;
+      top: calc(2.2 * var(--ru));
+      left: calc(3.2 * var(--ru));
+      width: calc(2.6 * var(--ru));
+      height: calc(2.6 * var(--ru));
+      border-radius: 50%;
+      background: var(--m);
+      opacity: .65;
+    }
+
+    .r-tag span {
+      padding-left: calc(4 * var(--ru));
+    }
+
+    .r-shadow {
+      position: absolute;
+      transform: translateX(-50%);
+      background: radial-gradient(closest-side, rgba(24, 22, 61, .15), transparent);
+      border-radius: 50%;
+      pointer-events: none;
+      transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .42s;
+    }
+
+    .rg.hov .r-shadow {
+      transform: translateX(-50%) scale(1.14);
+      opacity: .75;
+    }
+
+    .r-hit {
+      position: absolute;
+      top: 0;
+      transform: translateX(-50%);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    .r-hit:focus-visible {
+      outline: 2px solid var(--m);
+      outline-offset: 4px;
+      border-radius: 14px;
+    }
+
+    .rail-foot {
+      padding: calc(14 * var(--ru)) var(--pad) 0;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .rail-info-wrap {
+      position: relative;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+    }
+
+    .rail-hint {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14px;
+      color: #18163da3;
+      transition: opacity .28s, transform .28s;
+    }
+
+    .rail-hint i {
+      width: 26px;
+      height: 1.5px;
+      background: #18163d4d;
+      display: block;
+      flex: none;
+    }
+
+    .rail-cur {
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(calc(-50% + 6px));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .28s, transform .28s;
+    }
+
+    .rail-cur strong {
+      display: block;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--k);
+      line-height: 1.2;
+    }
+
+    .rail-cur span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--m);
+    }
+
+    #railSec.has-hov .rail-hint {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+
+    #railSec.has-hov .rail-cur {
+      opacity: 1;
+      transform: translateY(-50%);
+    }
+
+    .rail-prog {
+      width: min(160px, 34vw);
+      height: 3px;
+      border-radius: 99px;
+      background: #18163d1f;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .rail-prog i {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 58%;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--m), var(--k));
+    }
+
+    .rail-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      justify-self: end;
+    }
+
+    .rail-step {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--k);
+      box-shadow: inset 0 0 0 1.5px #18163d24, 0 4px 12px #18163d0d;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      font-weight: 700;
+      transition: background .25s, color .25s, transform .25s;
+    }
+
+    .rail-step:hover {
+      background: var(--m);
+      color: #fff;
+      box-shadow: none;
+      transform: translateY(-1px);
+    }
+
+    .rail-shop {
+      margin-left: 4px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--k);
+      border-bottom: 1.5px solid var(--k);
+      padding-bottom: 3px;
+      white-space: nowrap;
+      transition: color .25s, border-color .25s;
+    }
+
+    .rail-shop:hover {
+      color: var(--m);
+      border-color: var(--m);
+    }
+
+    /* Quick view overlay */
+    #railQv {
+      position: fixed;
+      inset: 0;
+      z-index: 85;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .38s ease, visibility .38s;
+      overflow: hidden;
+    }
+
+    #railQv.open {
+      pointer-events: auto;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .rqv-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 82%, #f4978a3a, #0000 42%),
+        radial-gradient(circle at 84% 16%, #fde68a77, #0000 40%),
+        var(--bg);
+    }
+
+    .rqv-rod {
+      position: absolute;
+      top: 0;
+      width: 2px;
+      background: linear-gradient(180deg, #18163d44, var(--k));
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity .35s .35s;
+      pointer-events: none;
+    }
+
+    #railQv.open .rqv-rod {
+      opacity: 1;
+    }
+
+    .rqv-img {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      transform-origin: 0 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      z-index: 2;
+    }
+
+    .rqv-face {
+      position: absolute;
+      top: 0;
+      background-repeat: no-repeat;
+      transition: opacity .25s ease;
+    }
+
+    .rqv-face.is-out {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rqv-info {
+      position: absolute;
+      left: min(54vw, 790px);
+      top: 50%;
+      transform: translateY(-50%);
+      width: min(440px, 38vw);
+      z-index: 3;
+      background: #ffffffeb;
+      backdrop-filter: blur(12px);
+      border-radius: 32px;
+      padding: clamp(24px, 3vw, 38px);
+      box-shadow: 0 24px 60px #18163d18;
+      border: 1px solid #18163d12;
+    }
+
+    .rqv-info>* {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .36s ease, transform .36s ease;
+    }
+
+    #railQv.open .rqv-info>* {
+      opacity: 1;
+      transform: none;
+    }
+
+    #railQv.open .rqv-info>*:nth-child(1) { transition-delay: .18s }
+    #railQv.open .rqv-info>*:nth-child(2) { transition-delay: .22s }
+    #railQv.open .rqv-info>*:nth-child(3) { transition-delay: .26s }
+    #railQv.open .rqv-info>*:nth-child(4) { transition-delay: .30s }
+    #railQv.open .rqv-info>*:nth-child(5) { transition-delay: .34s }
+    #railQv.open .rqv-info>*:nth-child(6) { transition-delay: .38s }
+    #railQv.open .rqv-info>*:nth-child(7) { transition-delay: .42s }
+
+    .rqv-cnt {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--m);
+      margin-bottom: 10px;
+    }
+
+    .rqv-name {
+      font-size: clamp(26px, 2.5vw, 36px);
+      letter-spacing: -.03em;
+      line-height: 1.05;
+      margin-bottom: 8px;
+    }
+
+    .rqv-price {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--k);
+      margin-bottom: 18px;
+    }
+
+    .rqv-slbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      opacity: .6;
+      margin-bottom: 10px;
+    }
+
+    .rqv-sizes {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .rqv-sizes button {
+      min-width: 50px;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 99px;
+      border: 1.5px solid #18163d26;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--k);
+      transition: background .2s, color .2s, border-color .2s;
+    }
+
+    .rqv-sizes button.on {
+      background: var(--k);
+      color: #fff;
+      border-color: var(--k);
+    }
+
+    .rqv-add {
+      width: 100%;
+      height: 54px;
+      border-radius: 99px;
+      background: var(--m);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15.5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: background .25s, transform .2s;
+    }
+
+    .rqv-add:hover {
+      background: #8c247d;
+    }
+
+    .rqv-add.busy {
+      background: #7d7386;
+      pointer-events: none;
+    }
+
+    .rqv-spin {
+      width: 16px;
+      height: 16px;
+      border: 2px solid #ffffff55;
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: rspin .7s linear infinite;
+    }
+
+    @keyframes rspin {
+      to { transform: rotate(360deg) }
+    }
+
+    .rqv-meta {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #18163d16;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+    }
+
+    .rqv-meta span {
+      opacity: .68;
+    }
+
+    .rqv-meta a {
+      font-weight: 700;
+      color: var(--m);
+      border-bottom: 1.5px solid;
+      white-space: nowrap;
+    }
+
+    .rqv-close {
+      position: fixed;
+      top: 24px;
+      right: 28px;
+      z-index: 4;
+      height: 36px;
+      padding: 0 16px;
+      border-radius: 99px;
+      background: #fff;
+      color: var(--k);
+      box-shadow: 0 8px 24px #18163d1a, inset 0 0 0 1.5px #18163d24;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rqv-close:hover {
+      background: var(--k);
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .r-fly {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 95;
+      pointer-events: none;
+      transform-origin: 50% 42%;
+    }
+
+    .bag-btn.pop {
+      animation: bagBounce .52s ease-out;
+    }
+
+    .bag-cnt.pop {
+      animation: badgePop .5s cubic-bezier(.3, 1.6, .5, 1);
+    }
+
+    @keyframes bagBounce {
+      0% { transform: scale(1) }
+      35% { transform: scale(1.2) rotate(-6deg) }
+      70% { transform: scale(.94) }
+      100% { transform: scale(1) }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(1) }
+      45% { transform: scale(1.45) }
+      100% { transform: scale(1) }
+    }
+
+    @media (max-width: 820px) {
+      #railSec {
+        padding: 7vh 0 6vh;
+        --rail-top: 38;
+        --rail-sag: 30;
+        --rail-gap: 92;
+        --rail-gs: .33;
+        --rail-start: 56;
+      }
+
+      .rail-zone {
+        height: calc(375 * var(--ru));
+      }
+
+      .rail-foot {
+        grid-template-columns: 1fr auto;
+        row-gap: 12px;
+      }
+
+      .rail-prog {
+        grid-column: 1 / -1;
+        order: 3;
+        width: 100%;
+      }
+
+      .rqv-info {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+        top: auto;
+        transform: none;
+        width: auto;
+        max-height: 48vh;
+        overflow-y: auto;
+        border-radius: 26px;
+        padding: 20px;
+      }
+
+      .rqv-close {
+        top: 16px;
+        right: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #railSec *,
+      #railQv * {
+        transition-duration: 0s !important;
+        animation-duration: 0s !important;
+      }
+    }
   </style>
 </head>
 
@@ -1287,8 +1942,8 @@
       <div class="hx a">
         <p class="k">Lakshmipuram · Guntur</p>
         <h1 class="sp hi">More than a mall. A <em>family tradition.</em></h1>
-        <p class="sub">Sarees, lehengas, gents’ ethnic, kids’ wear and home essentials — trendy, quality fashion for the
-          whole family, at prices Guntur loves.</p>
+        <p class="sub">Sarees, lehengas, ethnic suits, girls’ wear and home essentials — trendy, quality fashion for
+          ladies and kids, at prices Guntur loves.</p>
         <div class="btns"><a class="btn" href="shop.html">Explore Shop</a><a class="btn g"
             href="https://wa.me/919866755488">WhatsApp Us</a></div>
       </div>
@@ -1306,7 +1961,7 @@
   </header>
 
   <section class="mq">
-    <div class="row">Sarees ✦ Lehengas ✦ Kurtas ✦ Kids ✦ Home ✦ Sarees ✦ Lehengas ✦</div>
+    <div class="row">Sarees ✦ Lehengas ✦ Kurtis ✦ Kids ✦ Home ✦ Sarees ✦ Lehengas ✦</div>
     <div class="row">Woven for your every celebration ✦ Woven for your every celebration ✦</div>
   </section>
 
@@ -1314,8 +1969,8 @@
     <h2 class="sp">Why Guntur shops at <em>Asritha</em></h2>
     <div class="wy">
       <div class="cd fu"><b>i</b>
-        <h3>Whole Family</h3>
-        <p>Ladies, gents, kids and home — one visit, everything sorted.</p>
+        <h3>Ladies &amp; Girls</h3>
+        <p>Sarees, suits, kurtis, girls’ gowns and home — one visit, everything sorted.</p>
       </div>
       <div class="cd fu"><b>ii</b>
         <h3>Quality You Trust</h3>
@@ -1342,6 +1997,37 @@
     <div class="tr"></div>
   </section>
 
+  <section id="railSec" class="rail-wait">
+    <header class="rail-head">
+      <div>
+        <p class="k">Fresh on the rack · Interactive Rail</p>
+        <h2 class="sp" style="margin-top:10px">Curated on <em>the Rail.</em></h2>
+      </div>
+      <p class="sub">Drag sideways across our curved brass rail, hover any garment to turn it toward you, and click to view details or add straight to your bag.</p>
+    </header>
+
+    <div class="rail-zone" id="railZone">
+      <svg id="railSvg" aria-hidden="true"></svg>
+      <div class="rail-items" id="railItems"></div>
+    </div>
+
+    <div class="rail-foot">
+      <div class="rail-info-wrap">
+        <p class="rail-hint" id="railHint"><i></i><span>Hover a piece · click to look closer</span></p>
+        <div class="rail-cur" id="railCur" aria-live="polite">
+          <strong id="railCurName"></strong>
+          <span id="railCurPrice"></span>
+        </div>
+      </div>
+      <div class="rail-prog" aria-hidden="true"><i id="railThumb"></i></div>
+      <div class="rail-ctrl">
+        <button type="button" class="rail-step" id="railPrev" aria-label="Scroll rail left">←</button>
+        <button type="button" class="rail-step" id="railNext" aria-label="Scroll rail right">→</button>
+        <a class="rail-shop" href="shop.html">Shop the Collection ↗</a>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap" id="collections">
     <p class="k">Signature collections</p>
     <h2 class="sp" style="margin:2vh 0 8vh">Woven to be <em>Remembered</em></h2>
@@ -1351,8 +2037,7 @@
   <section class="wrap" id="arrivals" style="background:#fff">
     <p class="k">Just landed in store</p>
     <h2 class="sp">New <em>Arrivals</em></h2>
-    <div class="tb"><button data-c="kids" class="on">Kids</button><button data-c="ladies">Ladies</button><button
-        data-c="gents">Gents</button><button data-c="best">Best Sellers</button></div>
+    <div class="tb"><button data-c="kids" class="on">Girls &amp; Kids</button><button data-c="ladies">Ladies</button><button data-c="best">Best Sellers</button></div>
     <div class="gr" id="gr"></div>
   </section>
 
@@ -1376,8 +2061,8 @@
   <section class="wrap lt">
     <div>
       <h2 class="sp">Latest <em>Trends</em></h2>
-      <p class="fu">Fresh stock arrives every week at Asritha — from the season’s organza and tissue sarees to kids’
-        party wear and gents’ festive kurtas.</p><a class="btn" href="https://wa.me/919866755488">See what’s new on
+      <p class="fu">Fresh stock arrives every week at Asritha — from the season’s organza and tissue sarees to girls’
+        party wear and festive kurtis.</p><a class="btn" href="https://wa.me/919866755488">See what’s new on
         WhatsApp</a>
     </div>
     <div class="fu"><span class="cnt" data-n="6800">0</span>
@@ -1420,7 +2105,7 @@
   <footer>
     <div class="top">
       <div><img class="fl-logo" alt="Asritha Fashion Mall logo">
-        <p>Trendy, quality and budget-friendly fashion for ladies, gents and kids — plus home essentials — on
+        <p>Trendy, quality and budget-friendly fashion for ladies, girls &amp; kids — plus home essentials — on
           Lakshmipuram Main Road, Guntur.</p><a class="btn" href="https://wa.me/919866755488">WhatsApp Store</a>
       </div>
       <div class="cols">
@@ -1429,8 +2114,8 @@
           <ul>
             <li><a href="shop.html">All Collections</a></li>
             <li><a href="shop.html?cat=ladies">Sarees &amp; Lehengas</a></li>
-            <li><a href="shop.html?cat=gents">Gents Ethnic</a></li>
-            <li><a href="shop.html?cat=kids">Kids Wear</a></li>
+            <li><a href="shop.html?mood=Festive">Festive Kurtis</a></li>
+            <li><a href="shop.html?cat=kids">Girls &amp; Kids</a></li>
             <li><a href="shop.html?mood=Wedding">Bridal Wear</a></li>
           </ul>
         </div>
@@ -1449,6 +2134,26 @@
     <div class="big">Asritha</div>
   </footer>
 
+  <div id="railQv" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Garment Quick View">
+    <div class="rqv-bg" id="rqvBg"></div>
+    <div class="rqv-rod" id="rqvRod"></div>
+    <div class="rqv-img" id="rqvImg"></div>
+    <button type="button" class="rqv-close" id="rqvClose" aria-label="Close quick view">Close ✕</button>
+    <div class="rqv-info" id="rqvInfo">
+      <p class="rqv-cnt" id="rqvCnt">01 / 20</p>
+      <h3 class="rqv-name" id="rqvName"></h3>
+      <p class="rqv-price" id="rqvPrice"></p>
+      <p id="rqvFab" style="font-size:13.5px;opacity:.74;margin:-8px 0 18px;line-height:1.45"></p>
+      <p class="rqv-slbl">Select Size</p>
+      <div class="rqv-sizes" id="rqvSizes"></div>
+      <button type="button" class="rqv-add" id="rqvAdd">Add to Bag</button>
+      <div class="rqv-meta">
+        <span id="rqvSub"></span>
+        <a id="rqvShopLink" href="shop.html">View in Shop ↗</a>
+      </div>
+    </div>
+  </div>
+
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -1464,24 +2169,20 @@
       'party': 'assets/img/party.jpg',
       'everyday': 'assets/img/everyday.jpg',
       'little-ones': 'assets/img/little-ones.jpg',
-      'gents': 'assets/img/gents.jpg',
+      'bridal': 'assets/img/designer-lehenga-sarees.jpg',
       'designer-lehenga-sarees': 'assets/img/designer-lehenga-sarees.jpg',
       'anarkalis-gowns': 'assets/img/anarkalis-gowns.jpg',
       'co-ord-sets': 'assets/img/co-ord-sets.jpg',
       'embroidered-kurta-sets': 'assets/img/embroidered-kurta-sets.jpg',
-      'kurtas-sherwanis': 'assets/img/kurtas-sherwanis.jpg',
       'little-royals': 'assets/img/little-royals.jpg',
       'kids-lehenga-choli': 'assets/img/kids-lehenga-choli.jpg',
       'floral-party-frock': 'assets/img/floral-party-frock.jpg',
       'pink-tulle-party-gown': 'assets/img/pink-tulle-party-gown.jpg',
-      'boys-casual-sets': 'assets/img/boys-casual-sets.jpg',
       'girls-co-ord-set': 'assets/img/girls-co-ord-set.jpg',
       'embroidered-dress-materials': 'assets/img/embroidered-dress-materials.jpg',
       '3-piece-suit-sets': 'assets/img/3-piece-suit-sets.jpg',
       'cream-thread-work-kurtis': 'assets/img/cream-thread-work-kurtis.jpg',
       'pastel-kurta-sets': 'assets/img/pastel-kurta-sets.jpg',
-      'men-s-kurta-sets': 'assets/img/men-s-kurta-sets.jpg',
-      'men-s-printed-shirts': 'assets/img/men-s-printed-shirts.jpg',
       'printed-cotton-sarees': 'assets/img/printed-cotton-sarees.jpg',
       'sharara-sets': 'assets/img/sharara-sets.jpg',
       'lehenga-gowns': 'assets/img/wedding.jpg',
@@ -1494,10 +2195,10 @@
     const P = [['#a62f95', '#f4978a'], ['#383e8f', '#a62f95'], ['#fde68a', '#f4978a'], ['#f4978a', '#383e8f'], ['#383e8f', '#fde68a'], ['#a62f95', '#fde68a']];
     const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const ph = (t, i) => `<div class="ph ${IMG[slug(t)] ? 'has' : ''}" data-l="${t}" style="--a:${P[i % 6][0]};--b:${P[i % 6][1]};${IMG[slug(t)] ? `--img:url(${IMG[slug(t)]})` : ''}"></div>`;
-    const moods = [['Wedding', 'Pattu & Bridal'], ['Festive', 'Pooja & Pandaga'], ['Party', 'Gowns & Lehengas'], ['Everyday', 'Kurtis & Cottons'], ['Little Ones', 'Kids Wear'], ['Gents', 'Kurtas & Sherwanis']];
-    const sig = [['Ladies', 'Designer Lehenga Sarees'], ['Ladies', 'Anarkalis & Gowns'], ['Ladies', 'Co-ord Sets'], ['Ladies', 'Embroidered Kurta Sets'], ['Gents', 'Kurtas & Sherwanis'], ['Kids', 'Little Royals']];
-    const arr = [['Kids Lehenga Choli', 'Kids · Festive', 'kids', 'NEW'], ['Floral Party Frock', 'Kids · Party', 'kids'], ['Pink Tulle Party Gown', 'Kids · Party', 'kids best', 'BESTSELLER'], ['Boys’ Casual Sets', 'Kids · Festive', 'kids'], ['Girls’ Co-ord Set', 'Kids · Casual', 'kids', 'NEW'], ['Embroidered Dress Materials', 'Ladies · Offer in store', 'ladies'], ['3-Piece Suit Sets', 'Ladies · Offer in store', 'ladies best', 'BESTSELLER'], ['Cream Thread-work Kurtis', 'Ladies · New', 'ladies', 'NEW'], ['Pastel Kurta Sets', 'Ladies · Trending', 'ladies'], ['Men’s Kurta Sets', 'Gents · Wedding', 'gents'], ['Men’s Printed Shirts', 'Gents · Shirts from ₹299', 'gents best', 'BESTSELLER']];
-    const bridal = [['Printed Cotton Sarees', 'Festive Sarees'], ['Sharara Sets', 'Party Wear'], ['Lehenga & Gowns', 'Reception'], ['Men’s Kurta Sets', 'Gents Wedding'], ['Anarkali Suits', 'Engagement'], ['Salwar Suits', 'Family Functions']];
+    const moods = [['Wedding', 'Pattu & Bridal'], ['Festive', 'Pooja & Pandaga'], ['Party', 'Gowns & Lehengas'], ['Everyday', 'Kurtis & Cottons'], ['Little Ones', 'Girls & Kids Wear'], ['Bridal', 'Sarees & Reception']];
+    const sig = [['Ladies', 'Designer Lehenga Sarees'], ['Ladies', 'Anarkalis & Gowns'], ['Ladies', 'Co-ord Sets'], ['Ladies', 'Embroidered Kurta Sets'], ['Ladies', '3-Piece Suit Sets'], ['Kids', 'Little Royals']];
+    const arr = [['Kids Lehenga Choli', 'Girls · Festive', 'kids', 'NEW'], ['Floral Party Frock', 'Girls · Party', 'kids'], ['Pink Tulle Party Gown', 'Girls · Party', 'kids best', 'BESTSELLER'], ['Girls’ Co-ord Set', 'Girls · Casual', 'kids', 'NEW'], ['Embroidered Dress Materials', 'Ladies · Offer in store', 'ladies'], ['3-Piece Suit Sets', 'Ladies · Offer in store', 'ladies best', 'BESTSELLER'], ['Cream Thread-work Kurtis', 'Ladies · New', 'ladies', 'NEW'], ['Pastel Kurta Sets', 'Ladies · Trending', 'ladies'], ['Designer Lehenga Sarees', 'Ladies · Bridal', 'ladies best', 'BESTSELLER'], ['Anarkali Suits', 'Ladies · Party', 'ladies'], ['Sharara Sets', 'Ladies · Festive', 'ladies']];
+    const bridal = [['Printed Cotton Sarees', 'Festive Sarees'], ['Sharara Sets', 'Party Wear'], ['Lehenga & Gowns', 'Reception'], ['Designer Lehenga Sarees', 'Bridal Silk'], ['Anarkali Suits', 'Engagement'], ['Salwar Suits', 'Family Functions']];
     const spot = [['Rose-Gold Lehenga Saree', 'Bridal & Reception', 'Heavy sequin and thread embroidery with a pre-draped dupatta — a showstopper for engagements, receptions and wedding functions.', '#fff'], ['Rani Pink Kurta Set', 'Festive Wear', 'Rich rani pink with silver thread and mirror work, paired with a matching dupatta — easy elegance for poojas and family functions.', '#fde68a'], ['Blush Pink Embroidered Suit', 'Party Wear', 'Soft blush pink with tonal embroidery on the yoke — a graceful pick for evening functions and celebrations.', '#f9d6d0']];
     const trend = ['Embroidered Dress Materials', '3-Piece Suit Sets', 'Cream Thread-work Kurtis', 'Pastel Kurta Sets'];
 
@@ -1584,6 +2285,536 @@
     }
     setTimeout(() => { if (N == 0) intro() }, 20000);
     addEventListener('load', () => ScrollTrigger.refresh()); document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+
+    /* BOUTIQUE RAIL SHOWCASE */
+    (function initBoutiqueRail() {
+      const sec = $('#railSec'), zone = $('#railZone'), svg = $('#railSvg'), itemsWrap = $('#railItems');
+      const curNameEl = $('#railCurName'), curPriceEl = $('#railCurPrice'), thumbEl = $('#railThumb'), hintEl = $('#railHint');
+      const prevBtn = $('#railPrev'), nextBtn = $('#railNext');
+      const qv = $('#railQv'), qvBg = $('#rqvBg'), qvRod = $('#rqvRod'), qvImg = $('#rqvImg'), qvInfo = $('#rqvInfo');
+      const qvClose = $('#rqvClose'), qvCnt = $('#rqvCnt'), qvName = $('#rqvName'), qvPrice = $('#rqvPrice');
+      const qvFab = $('#rqvFab'), qvSub = $('#rqvSub'), qvShopLink = $('#rqvShopLink'), qvSizesEl = $('#rqvSizes'), qvAdd = $('#rqvAdd');
+      if (!sec || !zone || !svg || !itemsWrap || !qv) return;
+
+      const ADULT_SIZES = ['S', 'M', 'L', 'XL', '2XL'];
+      const CATALOG_META = [
+        {
+          id: 'lilac-cape-lehenga',
+          name: 'Lilac Sequined Cape Lehenga',
+          price: 3499,
+          oldPrice: 4499,
+          color: 'Soft Lilac',
+          sub: 'Ladies · Reception Lehenga',
+          slug: 'anarkalis-gowns',
+          sizes: ADULT_SIZES,
+          fabric: 'Hand-embellished lilac net lehenga with sheer draped cape sleeves and scalloped sequin hem.',
+          side:  { img: 'assets/img/rail-real/lilac-cape-lehenga-side.webp',  w: 345, h: 760, hookX: 178 },
+          front: { img: 'assets/img/rail-real/lilac-cape-lehenga-front.webp', w: 486, h: 760, hookX: 244 }
+        },
+        {
+          id: 'champagne-zari-kurta',
+          name: 'Champagne Zari Kurta Set',
+          price: 2199,
+          oldPrice: 2799,
+          color: 'Champagne Gold',
+          sub: 'Ladies · Festive Trending',
+          slug: 'pastel-kurta-sets',
+          sizes: ADULT_SIZES,
+          fabric: 'Metallic champagne gold zari kurta & palazzo set paired with a scalloped organza dupatta.',
+          side:  { img: 'assets/img/rail-real/champagne-zari-kurta-side.webp',  w: 220, h: 760, hookX: 109 },
+          front: { img: 'assets/img/rail-real/champagne-zari-kurta-front.webp', w: 415, h: 760, hookX: 218 }
+        },
+        {
+          id: 'rani-zari-sharara',
+          name: 'Rani Zari Sharara Set',
+          price: 2899,
+          oldPrice: 3699,
+          color: 'Rani Pink',
+          sub: 'Ladies · Festive Sharara',
+          slug: 'embroidered-kurta-sets',
+          sizes: ADULT_SIZES,
+          fabric: 'Rich rani pink georgette kurta heavily embroidered in antique zari with flared sharara & dupatta.',
+          side:  { img: 'assets/img/rail-real/rani-zari-sharara-side.webp',  w: 193, h: 760, hookX: 86 },
+          front: { img: 'assets/img/rail-real/rani-zari-sharara-front.webp', w: 363, h: 760, hookX: 187 }
+        },
+        {
+          id: 'rose-pink-lehenga',
+          name: 'Rose-Pink Zari Lehenga Set',
+          price: 3299,
+          oldPrice: 4199,
+          color: 'Dusty Rose',
+          sub: 'Ladies · Bridal & Festive',
+          slug: 'anarkalis-gowns',
+          sizes: ADULT_SIZES,
+          fabric: 'Hand-embroidered dusty rose silk-blend lehenga with scalloped zari hem and sheer net dupatta.',
+          side:  { img: 'assets/img/rail-real/rose-pink-lehenga-side.webp',  w: 279, h: 760, hookX: 147 },
+          front: { img: 'assets/img/rail-real/rose-pink-lehenga-front.webp', w: 477, h: 760, hookX: 238 }
+        }
+      ];
+
+      const readyPromises = CATALOG_META.flatMap(m => [m.side.img, m.front.img].map(src => {
+        const im = new Image();
+        im.src = src;
+        return im.decode ? im.decode().catch(() => {}) : new Promise(r => { im.onload = im.onerror = r; });
+      }));
+
+      const ORDER = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3];
+      const TAG_ANGLES = [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5];
+      const SPREAD = [0, 56, 28, 11, 0];
+      const isTouch = matchMedia('(hover: none)').matches;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (isTouch) hintEl.querySelector('span').textContent = 'Tap a piece · tap again to look closer';
+
+      let ru = 1, railW = 1440, railTop = 76, sag = 70, gap = 126, gs = .46, startX = 118, maxScroll = 0;
+      let target = 0, cur = 0, vel = 0, hovIdx = -1, hiddenIdx = -1, introDone = false;
+      let dragging = false, moved = false, dragStartX = 0, dragStartTarget = 0, lastMoveX = 0, lastMoveT = 0, releaseVel = 0;
+      let activeQvIdx = -1, selSize = 'M', qvToken = 0, addingBusy = false;
+      const fmtINR = n => '₹' + n.toLocaleString('en-IN');
+      const sizeFace = (el, face, scale) => {
+        el.style.width = (face.w * scale) + 'px';
+        el.style.height = (face.h * scale) + 'px';
+        el.style.left = (-(face.hookX * scale)) + 'px';
+      };
+
+      const pieces = ORDER.map((k, i) => {
+        const meta = CATALOG_META[k], priceText = fmtINR(meta.price);
+        const el = document.createElement('div');
+        el.className = 'rg';
+        el.innerHTML =
+          `<div class="r-drop"><div class="r-sway"><div class="r-lift">` +
+            `<img class="r-face r-face-side" alt="${meta.name}" decoding="async">` +
+            `<img class="r-face r-face-front" alt="${meta.name} front view" decoding="async">` +
+            `<div class="r-tag" style="transform:rotate(${TAG_ANGLES[i % 10]}deg)"><span>${priceText}</span></div>` +
+          `</div></div><div class="r-shadow"></div><button type="button" class="r-hit" aria-label="${meta.name}, ${priceText}"></button></div>`;
+        const sideEl = el.querySelector('.r-face-side');
+        const frontEl = el.querySelector('.r-face-front');
+        sideEl.src = meta.side.img;
+        frontEl.src = meta.front.img;
+        itemsWrap.appendChild(el);
+        const p = {
+          i, k, meta, el,
+          drop: el.querySelector('.r-drop'),
+          sway: el.querySelector('.r-sway'),
+          face: sideEl,
+          faceSide: sideEl,
+          faceFront: frontEl,
+          shadow: el.querySelector('.r-shadow'),
+          hit: el.querySelector('.r-hit'),
+          a: 0, av: 0, off: 0
+        };
+        p.hit.addEventListener('mouseenter', () => { if (!isTouch && !dragging && !addingBusy) setHov(i); });
+        p.hit.addEventListener('mouseleave', () => { if (!isTouch && hovIdx === i) setHov(-1); });
+        p.hit.addEventListener('click', () => {
+          if (moved) return;
+          if (isTouch && hovIdx !== i) { setHov(i); return; }
+          openQuickView(i);
+        });
+        return p;
+      });
+
+      function setHov(idx) {
+        if (hovIdx >= 0 && pieces[hovIdx]) pieces[hovIdx].el.classList.remove('hov');
+        hovIdx = idx;
+        if (idx >= 0 && pieces[idx]) {
+          pieces[idx].el.classList.add('hov');
+          curNameEl.textContent = `${pieces[idx].meta.name} · ${pieces[idx].meta.sub}`;
+          curPriceEl.textContent = fmtINR(pieces[idx].meta.price);
+          sec.classList.add('has-hov');
+        } else {
+          sec.classList.remove('has-hov');
+        }
+      }
+
+      const railY = x => {
+        const t = (x - railW * 0.5) / (railW * 0.5 || 1);
+        return (railTop + sag * (1 - t * t)) * ru;
+      };
+
+      function drawRailSvg() {
+        const w = zone.clientWidth || innerWidth, h = zone.clientHeight || 575;
+        railW = w;
+        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+        const y0 = railY(0), ym = railY(w * 0.5), yc = 2 * ym - y0;
+        svg.innerHTML =
+          `<defs><linearGradient id="railGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">` +
+            `<stop offset="0%" stop-color="#FFF2B8"/><stop offset="45%" stop-color="#E2B44E"/><stop offset="100%" stop-color="#8B6321"/>` +
+          `</linearGradient></defs>` +
+          `<path d="M0 ${y0 + 4 * ru} Q ${w * 0.5} ${yc + 4 * ru} ${w} ${y0 + 4 * ru}" fill="none" stroke="rgba(24,22,61,.11)" stroke-width="${3.2 * ru}"/>` +
+          `<path d="M0 ${y0} Q ${w * 0.5} ${yc} ${w} ${y0}" fill="none" stroke="url(#railGoldGrad)" stroke-width="${5.4 * ru}" stroke-linecap="round"/>` +
+          `<path d="M0 ${y0 - 1.3 * ru} Q ${w * 0.5} ${yc - 1.3 * ru} ${w} ${y0 - 1.3 * ru}" fill="none" stroke="rgba(255,250,228,.88)" stroke-width="${1.2 * ru}" stroke-linecap="round"/>`;
+      }
+
+      function computeLayout() {
+        const w = zone.clientWidth || innerWidth;
+        if (!w || !innerHeight) return;
+        const cs = getComputedStyle(sec);
+        railTop = parseFloat(cs.getPropertyValue('--rail-top')) || 76;
+        sag = parseFloat(cs.getPropertyValue('--rail-sag')) || 70;
+        gap = parseFloat(cs.getPropertyValue('--rail-gap')) || 126;
+        gs = parseFloat(cs.getPropertyValue('--rail-gs')) || .68;
+        startX = parseFloat(cs.getPropertyValue('--rail-start')) || 118;
+
+        ru = w <= 820 ? Math.min(Math.max(w / 390, 0.85), 1.35) : Math.min(Math.max(w / 1440, 0.72), 1.06);
+        sec.style.setProperty('--ru', ru + 'px');
+
+        const s = gs * ru;
+        pieces.forEach(p => {
+          sizeFace(p.faceSide, p.meta.side, s);
+          sizeFace(p.faceFront, p.meta.front, s);
+          const fh = p.meta.side.h * s;
+          const sw = 118 * (gs / 0.46) * ru, sh = 16 * ru;
+          p.shadow.style.width = sw + 'px';
+          p.shadow.style.height = sh + 'px';
+          p.shadow.style.top = (fh + 4 * ru) + 'px';
+          p.hit.style.width = (gap * ru) + 'px';
+          p.hit.style.height = fh + 'px';
+        });
+
+        drawRailSvg();
+        maxScroll = Math.max(0, (2 * startX + (ORDER.length - 1) * gap) * ru - w);
+        target = Math.max(0, Math.min(maxScroll, target));
+        cur = Math.max(0, Math.min(maxScroll, cur));
+        if (activeQvIdx >= 0) positionQuickView(true);
+      }
+
+      function triggerIntro() {
+        if (introDone) return;
+        introDone = true;
+        sec.classList.remove('rail-wait');
+        if (reducedMotion) return;
+        Promise.all(readyPromises).then(() => {
+          pieces.forEach((p, i) => {
+            if (p.drop.animate) {
+              p.drop.animate([
+                { transform: `translateY(${-42 * ru}px)`, opacity: 0, filter: 'blur(6px)' },
+                { transform: 'none', opacity: 1, filter: 'blur(0px)' }
+              ], { duration: 620, delay: i * 55, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
+            }
+            setTimeout(() => { p.av += (i % 2 === 0 ? 1.5 : -1.5); }, i * 55 + 360);
+          });
+        });
+      }
+
+      if (window.ScrollTrigger) {
+        ScrollTrigger.create({ trigger: sec, start: 'top 82%', once: true, onEnter: triggerIntro });
+      } else if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { triggerIntro(); io.disconnect(); } }, { threshold: 0.15 });
+        io.observe(sec);
+      } else {
+        triggerIntro();
+      }
+      setTimeout(() => {
+        const r = sec.getBoundingClientRect();
+        if (!introDone && r.top < innerHeight * 1.1) triggerIntro();
+      }, 1600);
+
+      zone.addEventListener('wheel', e => {
+        if (activeQvIdx >= 0) return;
+        const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+        if (!horizontal) return;
+        e.preventDefault();
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+        target = Math.max(0, Math.min(maxScroll, target + delta * 0.9));
+      }, { passive: false });
+
+      zone.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || activeQvIdx >= 0) return;
+        dragging = true;
+        moved = false;
+        dragStartX = e.clientX;
+        dragStartTarget = target;
+        lastMoveX = e.clientX;
+        lastMoveT = performance.now();
+        releaseVel = 0;
+        zone.classList.add('grabbing');
+      });
+
+      addEventListener('pointermove', e => {
+        if (!dragging) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) {
+          moved = true;
+          if (hovIdx >= 0) setHov(-1);
+        }
+        const now = performance.now(), dt = Math.max(1, now - lastMoveT);
+        releaseVel = (e.clientX - lastMoveX) / dt;
+        lastMoveX = e.clientX;
+        lastMoveT = now;
+        target = Math.max(0, Math.min(maxScroll, dragStartTarget - dx * 1.15));
+      });
+
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        zone.classList.remove('grabbing');
+        if (moved) target = Math.max(0, Math.min(maxScroll, target - releaseVel * 260));
+        setTimeout(() => { moved = false; }, 40);
+      };
+      addEventListener('pointerup', endDrag);
+      addEventListener('pointercancel', endDrag);
+
+      const stepRail = dir => {
+        target = Math.max(0, Math.min(maxScroll, target + dir * gap * ru * 2.2));
+      };
+      prevBtn.addEventListener('click', () => stepRail(-1));
+      nextBtn.addEventListener('click', () => stepRail(1));
+
+      /* Quick View + Fly to Bag */
+      function getQvGeometry() {
+        const w = innerWidth, h = innerHeight;
+        const f = pieces[activeQvIdx].meta.front;
+        if (w > 820) {
+          const hx = Math.min(w * 0.30, 430 * ru);
+          const hy = Math.max(54, h * 0.068);
+          const qs = Math.min(1.05 * ru, (h - hy - 28) / f.h);
+          return { hx, hy, qs };
+        }
+        const hx = w * 0.5, hy = 54;
+        const infoTop = qvInfo.getBoundingClientRect().top || h * 0.53;
+        const availH = Math.max(200, infoTop - hy - 14);
+        const qs = Math.min(0.62 * ru, availH / f.h);
+        return { hx, hy, qs };
+      }
+
+      function positionQuickView(immediate) {
+        if (activeQvIdx < 0) return null;
+        const { hx, hy, qs } = getQvGeometry();
+        const f = pieces[activeQvIdx].meta.front;
+        qvRod.style.left = hx + 'px';
+        qvRod.style.height = (hy + 4 * qs) + 'px';
+        const fEl = qvImg.querySelector('.rqv-face');
+        if (fEl) sizeFace(fEl, f, qs);
+        if (immediate) qvImg.style.transform = `translate3d(${hx}px, ${hy}px, 0) scale(1)`;
+        return { hx, hy, qs };
+      }
+
+      function renderSizes(sizes) {
+        qvSizesEl.innerHTML = sizes.map(s => `<button type="button" class="${s === selSize ? 'on' : ''}" data-sz="${s}">${s}</button>`).join('');
+      }
+      qvSizesEl.addEventListener('click', e => {
+        const b = e.target.closest('button[data-sz]');
+        if (!b || activeQvIdx < 0) return;
+        selSize = b.dataset.sz;
+        renderSizes(pieces[activeQvIdx].meta.sizes);
+      });
+
+      function openQuickView(idx) {
+        const tok = ++qvToken;
+        if (hiddenIdx >= 0 && pieces[hiddenIdx]) pieces[hiddenIdx].el.classList.remove('is-hidden');
+        activeQvIdx = idx;
+        hiddenIdx = idx;
+        addingBusy = false;
+        qvAdd.classList.remove('busy');
+        qvAdd.textContent = 'Add to Bag';
+
+        const p = pieces[idx], m = p.meta;
+        if (!m.sizes.includes(selSize)) selSize = m.sizes[1] || m.sizes[0];
+        const startRect = p.face.getBoundingClientRect();
+
+        qvCnt.textContent = `${String(idx + 1).padStart(2, '0')} / ${pieces.length}`;
+        qvName.textContent = m.name;
+        qvPrice.innerHTML = `${fmtINR(m.price)} <span style="font-size:14px;font-weight:500;opacity:.45;text-decoration:line-through;margin-left:8px">${fmtINR(m.oldPrice)}</span>`;
+        qvFab.textContent = m.fabric;
+        qvSub.textContent = m.sub;
+        qvShopLink.href = `product.html?slug=${encodeURIComponent(m.slug)}`;
+        renderSizes(m.sizes);
+
+        qvImg.innerHTML = `<img class="rqv-face" alt="${m.name}">`;
+        qvImg.firstElementChild.src = m.front.img;
+        qvImg.getAnimations && qvImg.getAnimations().forEach(a => a.cancel());
+
+        L && L.stop && L.stop();
+        qv.classList.add('open');
+        qv.setAttribute('aria-hidden', 'false');
+        p.el.classList.add('is-hidden');
+
+        const geom = positionQuickView(false);
+        const destFace = qvImg.querySelector('.rqv-face');
+        const destH = parseFloat(destFace.style.height) || 300;
+        const startScale = Math.max(0.2, startRect.height / destH);
+
+        if (reducedMotion || !qvImg.animate) {
+          if (qvToken === tok) qvImg.style.transform = `translate3d(${geom.hx}px, ${geom.hy}px, 0) scale(1)`;
+          return;
+        }
+        const sx = startRect.left + startRect.width * 0.5, sy = startRect.top;
+        qvImg.animate([
+          { transform: `translate3d(${sx}px, ${sy}px, 0) scale(${startScale})`, opacity: 0.6 },
+          { transform: `translate3d(${geom.hx}px, ${geom.hy}px, 0) scale(1)`, opacity: 1 }
+        ], { duration: 680, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = () => {
+          if (qvToken === tok) qvImg.style.transform = `translate3d(${geom.hx}px, ${geom.hy}px, 0) scale(1)`;
+        };
+      }
+
+      function closeQuickView(skipFlight) {
+        if (activeQvIdx < 0) return;
+        const tok = ++qvToken;
+        const idx = activeQvIdx;
+        const p = pieces[idx];
+        activeQvIdx = -1;
+        L && L.start && L.start();
+
+        const restoreRail = (withDrop) => {
+          if (hiddenIdx === idx && p) {
+            p.el.classList.remove('is-hidden');
+            hiddenIdx = -1;
+            if (withDrop && !reducedMotion && p.drop.animate) {
+              p.drop.animate([
+                { transform: `translateY(${-24 * ru}px)`, opacity: 0 },
+                { transform: 'none', opacity: 1 }
+              ], { duration: 520, delay: 180, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+              p.av += 1.4;
+            }
+          }
+        };
+
+        qv.classList.remove('open');
+        qv.setAttribute('aria-hidden', 'true');
+
+        if (skipFlight || reducedMotion || !qvImg.animate) {
+          qvImg.innerHTML = '';
+          restoreRail(true);
+          return;
+        }
+
+        const destRect = p.face.getBoundingClientRect();
+        const curFace = qvImg.querySelector('.rqv-face') || qvImg.firstElementChild;
+        const curH = curFace ? parseFloat(curFace.style.height) : 300;
+        const endScale = Math.max(0.2, destRect.height / curH);
+        const curTx = qvImg.style.transform || 'none';
+        const dx = destRect.left + destRect.width * 0.5, dy = destRect.top;
+
+        qvImg.animate([
+          { transform: curTx, opacity: 1 },
+          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${endScale})`, opacity: 0 }
+        ], { duration: 480, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' }).onfinish = () => {
+          if (qvToken === tok) qvImg.innerHTML = '';
+          restoreRail(false);
+        };
+      }
+
+      qvClose.addEventListener('click', () => closeQuickView(false));
+      qvBg.addEventListener('click', () => closeQuickView(false));
+      addEventListener('keydown', e => {
+        if (e.key === 'Escape' && activeQvIdx >= 0) closeQuickView(false);
+        if (activeQvIdx < 0 && sec.matches(':hover')) {
+          if (e.key === 'ArrowRight') stepRail(1);
+          if (e.key === 'ArrowLeft') stepRail(-1);
+        }
+      });
+
+      qvAdd.addEventListener('click', () => {
+        if (activeQvIdx < 0 || addingBusy) return;
+        addingBusy = true;
+        const idx = activeQvIdx, p = pieces[idx], m = p.meta, chosenSize = selSize;
+        const visibleFace = qvImg.querySelector('.rqv-face') || qvImg.firstElementChild;
+        const rect = visibleFace ? visibleFace.getBoundingClientRect() : null;
+
+        const addToCartNow = () => {
+          Asritha.Cart.add(m.slug, {
+            name: m.name,
+            price: m.price,
+            oldPrice: m.oldPrice,
+            img: m.front.img,
+            size: chosenSize,
+            color: m.color,
+            itemKey: `rail-${m.id}`
+          });
+          const bagBtn = $('nav .bag-btn');
+          const badge = bagBtn && bagBtn.querySelector('.bag-cnt');
+          if (bagBtn && !reducedMotion) {
+            bagBtn.classList.remove('pop'); void bagBtn.offsetWidth; bagBtn.classList.add('pop');
+            if (badge) { badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); }
+          }
+        };
+
+        if (reducedMotion || !rect || !rect.width) {
+          addToCartNow();
+          addingBusy = false;
+          closeQuickView(true);
+          return;
+        }
+
+        qvAdd.classList.add('busy');
+        qvAdd.innerHTML = '<span class="rqv-spin"></span>Adding…';
+
+        setTimeout(() => {
+          const clone = visibleFace.cloneNode(true);
+          clone.className = 'r-fly';
+          clone.style.left = rect.left + 'px';
+          clone.style.top = rect.top + 'px';
+          clone.style.width = rect.width + 'px';
+          clone.style.height = rect.height + 'px';
+          clone.style.transform = 'none';
+          document.body.appendChild(clone);
+
+          closeQuickView(true);
+          addingBusy = false;
+
+          const bagBtn = $('nav .bag-btn') || $('.bag-btn');
+          const bagRect = bagBtn ? bagBtn.getBoundingClientRect() : { left: innerWidth - 70, top: 28, width: 80, height: 38 };
+          const bx = bagRect.left + bagRect.width * 0.5, by = bagRect.top + bagRect.height * 0.5;
+          const cx = rect.left + rect.width * 0.5, cy = rect.top + rect.height * 0.42;
+          const dx = bx - cx, dy = by - cy;
+          const endScale = Math.max(0.04, (bagRect.height * 1.45) / rect.height);
+
+          clone.animate([
+            { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
+            { transform: `translate3d(${dx * 0.45}px, ${dy * 0.45 - 85 * ru}px, 0) scale(${(1 + endScale) * 0.42})`, opacity: .9, offset: 0.45 },
+            { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${endScale})`, opacity: 0.35 }
+          ], { duration: 820, easing: 'cubic-bezier(.55,.05,.35,1)', fill: 'forwards' }).onfinish = () => {
+            clone.remove();
+            addToCartNow();
+          };
+        }, 720);
+      });
+
+      /* Main rAF loop for inertia scroll, neighbour room, and hook pendulum sway */
+      let lastT = performance.now();
+      function loop(now) {
+        const dt = Math.min(3, Math.max(0.1, (now - lastT) / 16.667));
+        lastT = now;
+
+        const prevCur = cur;
+        cur += (target - cur) * (1 - Math.pow(1 - 0.085, dt));
+        if (Math.abs(target - cur) < 0.05) cur = target;
+        vel = (cur - prevCur) / dt;
+
+        const swayTarget = reducedMotion ? 0 : Math.max(-7, Math.min(7, -vel * 0.22));
+        const shiftUnit = (gs / 0.68) * ru;
+
+        for (let i = 0; i < pieces.length; i++) {
+          const p = pieces[i];
+          let wantOff = 0;
+          if (hovIdx >= 0 && i !== hovIdx) {
+            const d = i - hovIdx, ad = Math.abs(d);
+            if (ad < SPREAD.length) wantOff = (d > 0 ? 1 : -1) * SPREAD[ad] * shiftUnit;
+          }
+          p.off += (wantOff - p.off) * Math.min(1, 0.16 * dt);
+          if (Math.abs(wantOff - p.off) < 0.05) p.off = wantOff;
+
+          if (!reducedMotion) {
+            p.av += (swayTarget - p.a) * 0.05 * dt;
+            p.av *= Math.pow(0.88, dt);
+            p.a += p.av * dt;
+            if (Math.abs(p.a) < 0.005 && Math.abs(p.av) < 0.005 && Math.abs(swayTarget) < 0.005) { p.a = 0; p.av = 0; }
+            p.sway.style.transform = `rotate(${p.a.toFixed(3)}deg)`;
+          }
+
+          const x = (startX + i * gap) * ru - cur + p.off;
+          const y = railY(x) - 3.5 * gs * ru;
+          p.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
+        }
+
+        const prog = maxScroll > 0 ? cur / maxScroll : 0;
+        thumbEl.style.left = (prog * 42).toFixed(2) + '%';
+        requestAnimationFrame(loop);
+      }
+
+      addEventListener('resize', computeLayout);
+      computeLayout();
+      requestAnimationFrame(loop);
+    })();
   </script>
 </body>
 

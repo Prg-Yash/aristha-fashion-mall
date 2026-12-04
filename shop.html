@@ -45,7 +45,7 @@
     <div>
       <p class="k">Curated Catalog · Guntur</p>
       <h1 class="sp hi">Explore <em>Collections</em></h1>
-      <p class="lead">Handpicked sarees, bridal lehengas, everyday kurtis, gents’ kurtas, and kids’ celebration wear — ready to add to your bag or reserve for store pickup.</p>
+      <p class="lead">Handpicked sarees, bridal lehengas, everyday kurtis, suit sets, and girls’ celebration wear — ready to add to your bag or reserve for store pickup.</p>
     </div>
     <div class="sh-arches">
       <div class="ph has fu" style="--a:#a62f95;--b:#f4978a"><img src="assets/img/designer-lehenga-sarees.jpg" alt="Designer Lehenga Sarees"></div>
@@ -54,7 +54,7 @@
   </div>
 </header>
 
-<div class="tkw"><div class="tk"><div><span>New Arrivals Weekly ✦</span><span>Bridal Couture ✦</span><span>Plus Sizes Available ✦</span><span>Shirts from ₹299 ✦</span><span>New Arrivals Weekly ✦</span><span>Bridal Couture ✦</span><span>Plus Sizes Available ✦</span><span>Shirts from ₹299 ✦</span></div></div></div>
+<div class="tkw"><div class="tk"><div><span>New Arrivals Weekly ✦</span><span>Bridal Couture ✦</span><span>Plus Sizes Available ✦</span><span>Girls’ Lehenga Cholis ✦</span><span>New Arrivals Weekly ✦</span><span>Bridal Couture ✦</span><span>Plus Sizes Available ✦</span><span>Girls’ Lehenga Cholis ✦</span></div></div></div>
 
 <section class="wrap" style="padding-top:4vh">
   <div class="shop-controls">
@@ -62,13 +62,12 @@
       <div class="tb" id="catTabs">
         <button data-cat="all" class="on">All</button>
         <button data-cat="ladies">Ladies</button>
-        <button data-cat="gents">Gents</button>
-        <button data-cat="kids">Kids</button>
+        <button data-cat="kids">Girls &amp; Kids</button>
         <button data-cat="best">Best Sellers</button>
         <button data-cat="new">New Arrivals</button>
       </div>
       <div class="shop-search">
-        <input id="shopSearch" type="search" placeholder="Search sarees, lehengas, kurtas, kids...">
+        <input id="shopSearch" type="search" placeholder="Search sarees, lehengas, kurtis, kids...">
       </div>
       <select id="shopSort" class="shop-sort" aria-label="Sort products">
         <option value="featured">Sort: Featured</option>
@@ -86,7 +85,6 @@
       <button class="mood-pill" data-mood="Party"><img src="assets/img/party.jpg" alt="Party">Party</button>
       <button class="mood-pill" data-mood="Everyday"><img src="assets/img/everyday.jpg" alt="Everyday">Everyday</button>
       <button class="mood-pill" data-mood="Little Ones"><img src="assets/img/little-ones.jpg" alt="Little Ones">Little Ones</button>
-      <button class="mood-pill" data-mood="Gents"><img src="assets/img/gents.jpg" alt="Gents">Gents</button>
     </div>
   </div>
 
@@ -138,7 +136,7 @@ function renderShop(){
   syncButtons();
   var q = state.q.trim().toLowerCase();
   var list = Asritha.CATALOG.filter(function(p){
-    if(state.cat === 'ladies' || state.cat === 'gents' || state.cat === 'kids'){
+    if(state.cat === 'ladies' || state.cat === 'kids'){
       if(p.category !== state.cat) return false;
     } else if(state.cat === 'best'){
       if(!p.bestseller) return false;

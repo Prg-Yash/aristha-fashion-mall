@@ -27,24 +27,19 @@
     'party':'assets/img/party.jpg',
     'everyday':'assets/img/everyday.jpg',
     'little-ones':'assets/img/little-ones.jpg',
-    'gents':'assets/img/gents.jpg',
     'designer-lehenga-sarees':'assets/img/designer-lehenga-sarees.jpg',
     'anarkalis-gowns':'assets/img/anarkalis-gowns.jpg',
     'co-ord-sets':'assets/img/co-ord-sets.jpg',
     'embroidered-kurta-sets':'assets/img/embroidered-kurta-sets.jpg',
-    'kurtas-sherwanis':'assets/img/kurtas-sherwanis.jpg',
     'little-royals':'assets/img/little-royals.jpg',
     'kids-lehenga-choli':'assets/img/kids-lehenga-choli.jpg',
     'floral-party-frock':'assets/img/floral-party-frock.jpg',
     'pink-tulle-party-gown':'assets/img/pink-tulle-party-gown.jpg',
-    'boys-casual-sets':'assets/img/boys-casual-sets.jpg',
     'girls-co-ord-set':'assets/img/girls-co-ord-set.jpg',
     'embroidered-dress-materials':'assets/img/embroidered-dress-materials.jpg',
     '3-piece-suit-sets':'assets/img/3-piece-suit-sets.jpg',
     'cream-thread-work-kurtis':'assets/img/cream-thread-work-kurtis.jpg',
     'pastel-kurta-sets':'assets/img/pastel-kurta-sets.jpg',
-    'men-s-kurta-sets':'assets/img/men-s-kurta-sets.jpg',
-    'men-s-printed-shirts':'assets/img/men-s-printed-shirts.jpg',
     'printed-cotton-sarees':'assets/img/printed-cotton-sarees.jpg',
     'sharara-sets':'assets/img/sharara-sets.jpg',
     'lehenga-gowns':'assets/img/wedding.jpg',
@@ -60,8 +55,8 @@
     { name:'Festive', subtitle:'Pooja & Pandaga', img:'assets/img/festive.jpg' },
     { name:'Party', subtitle:'Gowns & Lehengas', img:'assets/img/party.jpg' },
     { name:'Everyday', subtitle:'Kurtis & Cottons', img:'assets/img/everyday.jpg' },
-    { name:'Little Ones', subtitle:'Kids Wear', img:'assets/img/little-ones.jpg' },
-    { name:'Gents', subtitle:'Kurtas & Sherwanis', img:'assets/img/gents.jpg' }
+    { name:'Little Ones', subtitle:'Girls & Kids Wear', img:'assets/img/little-ones.jpg' },
+    { name:'Bridal', subtitle:'Sarees & Reception', img:'assets/img/designer-lehenga-sarees.jpg' }
   ];
 
   var CATALOG = [
@@ -386,66 +381,6 @@
       isNew:false
     },
     {
-      slug:'men-s-kurta-sets',
-      name:'Men’s Kurta Sets',
-      category:'gents',
-      mood:'Gents',
-      collection:'The Bridal Collection',
-      subtitle:'Gents · Wedding & Festive',
-      price:1799,
-      oldPrice:2399,
-      badge:'',
-      img:'assets/img/men-s-kurta-sets.jpg',
-      gallery:['assets/img/men-s-kurta-sets.jpg','assets/img/kurtas-sherwanis.jpg','assets/img/gents.jpg'],
-      sizes:['S (36)','M (38)','L (40)','XL (42)','2XL (44)','3XL (46)'],
-      colors:[{name:'Champagne Gold',hex:'#d6c297'},{name:'Royal Purple',hex:'#482463'},{name:'Ivory',hex:'#f4efe6'}],
-      fabric:'Jacquard Art Silk & Cotton-Silk Pyjama',
-      description:'Crisp mandarin-collar kurtas with subtle placket embroidery paired with tailored churidar/straight pyjamas for weddings and pandagas.',
-      highlights:['Available from size 36 to 46 (plus sizes included)','Breathable cotton-blend pyjama','Optional matching Nehru jacket in store'],
-      bestseller:false,
-      isNew:false
-    },
-    {
-      slug:'kurtas-sherwanis',
-      name:'Kurtas & Sherwanis',
-      category:'gents',
-      mood:'Gents',
-      collection:'Signature Collections',
-      subtitle:'Gents · Wedding Couture',
-      price:3499,
-      oldPrice:4499,
-      badge:'SIGNATURE',
-      img:'assets/img/kurtas-sherwanis.jpg',
-      gallery:['assets/img/kurtas-sherwanis.jpg','assets/img/gents.jpg','assets/img/men-s-kurta-sets.jpg'],
-      sizes:['36','38','40','42','44','46'],
-      colors:[{name:'Cream & Gold',hex:'#e6d6b5'},{name:'Indigo',hex:'#383e8f'}],
-      fabric:'Raw Silk Finish with Zari Collar & Buttons',
-      description:'Regal wedding sherwanis, dhoti-kurta ensembles, and tailored Indo-western bandhgalas designed for groomsmen and family celebrations.',
-      highlights:['Structured shoulder tailoring','Antique metallic buttons & pocket square','Coordinated stole/dupatta options in store'],
-      bestseller:true,
-      isNew:false
-    },
-    {
-      slug:'men-s-printed-shirts',
-      name:'Men’s Printed Shirts',
-      category:'gents',
-      mood:'Gents',
-      collection:'New Arrivals',
-      subtitle:'Gents · Shirts from ₹299',
-      price:499,
-      oldPrice:799,
-      badge:'BESTSELLER',
-      img:'assets/img/men-s-printed-shirts.jpg',
-      gallery:['assets/img/men-s-printed-shirts.jpg','assets/img/gents.jpg','assets/img/men-s-kurta-sets.jpg'],
-      sizes:['S','M','L','XL','2XL','3XL'],
-      colors:[{name:'Navy Print',hex:'#222c56'},{name:'Olive Leaf',hex:'#4f6344'},{name:'Crisp White',hex:'#f3f2ee'}],
-      fabric:'100% Soft-Wash Cotton Poplin',
-      description:'Everyday and weekend printed casual shirts starting from ₹299 in store — tailored regular & slim fits in vibrant prints and solids.',
-      highlights:['Value range starting at ₹299 in store','Pre-shrunk breathable cotton','Plus sizes up to 3XL available'],
-      bestseller:true,
-      isNew:true
-    },
-    {
       slug:'kids-lehenga-choli',
       name:'Kids Lehenga Choli',
       category:'kids',
@@ -506,26 +441,6 @@
       isNew:false
     },
     {
-      slug:'boys-casual-sets',
-      name:'Boys’ Casual Sets',
-      category:'kids',
-      mood:'Little Ones',
-      collection:'New Arrivals',
-      subtitle:'Kids · Festive & Casual',
-      price:749,
-      oldPrice:999,
-      badge:'',
-      img:'assets/img/boys-casual-sets.jpg',
-      gallery:['assets/img/boys-casual-sets.jpg','assets/img/little-royals.jpg','assets/img/little-ones.jpg'],
-      sizes:['2-3Y','4-5Y','6-7Y','8-9Y','10-12Y'],
-      colors:[{name:'Sky & Navy',hex:'#456299'},{name:'Mint & Beige',hex:'#8db8a2'}],
-      fabric:'Combed Cotton Twill & Knit',
-      description:'Smart shirt-and-pant / kurta-style combo sets for boys — durable, airy, and ready for birthdays, school events, and outings.',
-      highlights:['2-piece coordinated outfit','Soft elastic waist trousers','Machine washable durability'],
-      bestseller:false,
-      isNew:false
-    },
-    {
       slug:'girls-co-ord-set',
       name:'Girls’ Co-ord Set',
       category:'kids',
@@ -556,7 +471,7 @@
       oldPrice:1699,
       badge:'SIGNATURE',
       img:'assets/img/little-royals.jpg',
-      gallery:['assets/img/little-royals.jpg','assets/img/kids-lehenga-choli.jpg','assets/img/boys-casual-sets.jpg'],
+      gallery:['assets/img/little-royals.jpg','assets/img/kids-lehenga-choli.jpg','assets/img/pink-tulle-party-gown.jpg'],
       sizes:['1-2Y','2-3Y','4-5Y','6-7Y','8-9Y','10-12Y'],
       colors:[{name:'Festive Gold',hex:'#e0b145'},{name:'Plum',hex:'#a62f95'}],
       fabric:'Silk-Cotton Blend with Zari Trim',
@@ -608,10 +523,14 @@
     add: function(slug, opts){
       opts = opts || {};
       var p = getProduct(slug);
+      var name = opts.name || p.name;
+      var price = typeof opts.price === 'number' ? opts.price : p.price;
+      var oldPrice = typeof opts.oldPrice === 'number' ? opts.oldPrice : (p.oldPrice || price);
+      var img = opts.img || p.img;
       var size = opts.size || (p.sizes && p.sizes[0]) || 'Standard';
       var color = opts.color || (p.colors && p.colors[0] && p.colors[0].name) || 'Default';
       var qty = Math.max(1, parseInt(opts.qty || 1, 10));
-      var key = p.slug + '::' + size + '::' + color;
+      var key = (opts.itemKey || p.slug) + '::' + size + '::' + color;
       var items = Cart.get();
       var found = items.find(function(x){ return x.key === key; });
       if(found){ found.qty += qty; }
@@ -619,17 +538,17 @@
         items.push({
           key: key,
           slug: p.slug,
-          name: p.name,
-          price: p.price,
-          oldPrice: p.oldPrice || p.price,
-          img: p.img,
+          name: name,
+          price: price,
+          oldPrice: oldPrice,
+          img: img,
           size: size,
           color: color,
           qty: qty
         });
       }
       Cart.save(items);
-      showToast('Added "' + p.name + '" to bag');
+      showToast('Added "' + name + '" to bag');
       return items;
     },
     updateQty: function(key, qty){
@@ -749,13 +668,13 @@
     if(!ft) return;
     ft.innerHTML =
       '<div class="top">' +
-        '<div><img class="fl-logo" alt="Asritha Fashion Mall logo"><p>Trendy, quality and budget-friendly fashion for ladies, gents and kids — plus home essentials — on Lakshmipuram Main Road, Guntur.</p><a class="btn" href="' + WA + '" target="_blank" rel="noopener">WhatsApp Store</a></div>' +
+        '<div><img class="fl-logo" alt="Asritha Fashion Mall logo"><p>Trendy, quality and budget-friendly fashion for ladies, girls &amp; kids wear — plus home essentials — on Lakshmipuram Main Road, Guntur.</p><a class="btn" href="' + WA + '" target="_blank" rel="noopener">WhatsApp Store</a></div>' +
         '<div class="cols">' +
           '<div><h5>Shop</h5><ul>' +
             '<li><a href="shop.html">All Collections</a></li>' +
             '<li><a href="shop.html?cat=ladies">Ladies &amp; Sarees</a></li>' +
-            '<li><a href="shop.html?cat=gents">Gents Ethnic</a></li>' +
-            '<li><a href="shop.html?cat=kids">Kids Wear</a></li>' +
+            '<li><a href="shop.html?mood=Festive">Festive Kurtis</a></li>' +
+            '<li><a href="shop.html?cat=kids">Girls &amp; Kids</a></li>' +
             '<li><a href="shop.html?mood=Wedding">Bridal Wear</a></li>' +
           '</ul></div>' +
           '<div><h5>Explore</h5><ul>' +
