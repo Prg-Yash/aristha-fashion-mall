@@ -9,12 +9,12 @@
   var MAPS = 'https://www.google.com/maps/search/?api=1&query=Asritha+Fashion+Mall+Lakshmipuram+Main+Road+Guntur';
 
   var P = [
-    ['#a62f95','#f4978a'],
-    ['#383e8f','#a62f95'],
-    ['#fde68a','#f4978a'],
-    ['#f4978a','#383e8f'],
-    ['#383e8f','#fde68a'],
-    ['#a62f95','#fde68a']
+    ['#9e4f1b','#e6c3a5'],
+    ['#5b4632','#c8792c'],
+    ['#f4d9a0','#c8792c'],
+    ['#d49a6a','#5b4632'],
+    ['#5b4632','#f4d9a0'],
+    ['#9e4f1b','#f4d9a0']
   ];
 
   function slugify(s){

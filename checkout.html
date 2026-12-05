@@ -10,25 +10,25 @@
 <link rel="stylesheet" href="assets/css/site.css">
 <style>
 .ck-steps{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
-.ck-steps span{padding:7px 16px;border-radius:99px;background:#fff;opacity:.6}
+.ck-steps span{padding:7px 16px;border-radius:99px;background:#fffdf9;opacity:.6}
 .ck-steps span.on{background:var(--k);color:#fff;opacity:1}
 .ck-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:4vw;align-items:start}
 .ck-form{display:grid;gap:22px}
 .ck-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .seg-toggle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.seg-btn{padding:16px;border-radius:20px;border:1.5px solid #18163d24;background:var(--bg);text-align:left;transition:.2s}
+.seg-btn{padding:16px;border-radius:20px;border:1.5px solid #24191424;background:var(--bg);text-align:left;transition:.2s}
 .seg-btn strong{display:block;font-size:15px}
 .seg-btn small{opacity:.7;font-size:12.5px}
-.seg-btn.on{border-color:var(--m);background:#fff;box-shadow:0 8px 24px #a62f951f}
+.seg-btn.on{border-color:var(--m);background:#fffdf9;box-shadow:0 8px 24px #9e4f1b1f}
 .pay-opts{display:grid;gap:10px}
-.pay-opt{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:18px;border:1.5px solid #18163d24;background:var(--bg);cursor:pointer}
+.pay-opt{display:flex;align-items:center;gap:12px;padding:15px 18px;border-radius:18px;border:1.5px solid #24191424;background:var(--bg);cursor:pointer}
 .pay-opt input{accent-color:var(--m);width:18px;height:18px}
-.pay-opt.on{border-color:var(--m);background:#fff}
-.sum-item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #18163d12;font-size:14.5px}
+.pay-opt.on{border-color:var(--m);background:#fffdf9}
+.sum-item{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #24191412;font-size:14.5px}
 .sum-thumb{width:52px;aspect-ratio:3/4;border-radius:999px 999px 8px 8px;overflow:hidden}
 .sum-thumb .ph{width:100%;height:100%}
 .sum-line{display:flex;justify-content:space-between;padding:8px 0;font-size:15px}
-.sum-line.tot{border-top:1.5px solid #18163d22;margin-top:8px;padding-top:14px;font-size:22px;font-weight:800}
+.sum-line.tot{border-top:1.5px solid #24191422;margin-top:8px;padding-top:14px;font-size:22px;font-weight:800}
 .ck-conf{max-width:740px;margin:0 auto;text-align:center}
 .ck-badge{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#eef9f0;color:#1b7a3d;font-size:34px;margin-bottom:18px}
 .empty-ck{display:grid;grid-template-columns:1.1fr .9fr;gap:4vw;align-items:center;padding:clamp(28px,5vw,64px)}
@@ -86,8 +86,8 @@ function renderEmpty(){
         '</div>' +
       '</div>' +
       '<div class="empty-arches">' +
-        '<div class="ph has" style="--a:#a62f95;--b:#f4978a"><img src="assets/img/wedding.jpg" alt="Bridal Lehenga"></div>' +
-        '<div class="ph has" style="--a:#383e8f;--b:#fde68a"><img src="assets/img/festive.jpg" alt="Festive Sarees"></div>' +
+        '<div class="ph has" style="--a:#9e4f1b;--b:#e6c3a5"><img src="assets/img/wedding.jpg" alt="Bridal Lehenga"></div>' +
+        '<div class="ph has" style="--a:#5b4632;--b:#f4d9a0"><img src="assets/img/festive.jpg" alt="Festive Sarees"></div>' +
       '</div>' +
     '</div>';
 }
@@ -228,7 +228,7 @@ function renderConfirmation(order){
         order.items.map(function(x){
           return '<div class="sum-item"><div class="sum-thumb">' + Asritha.phHtml(x.img, x.name, 0) + '</div><span>' + x.name + ' (' + x.size + ', ' + x.color + ') × ' + x.qty + '</span><b>' + Asritha.formatINR(x.price * x.qty) + '</b></div>';
         }).join('') +
-        '<div class="sum-line tot" style="border-top:1.5px solid #18163d1f;margin-top:8px"><span>Total</span><span style="color:var(--m)">' + Asritha.formatINR(order.total) + '</span></div>' +
+        '<div class="sum-line tot" style="border-top:1.5px solid #2419141f;margin-top:8px"><span>Total</span><span style="color:var(--m)">' + Asritha.formatINR(order.total) + '</span></div>' +
       '</div>' +
       '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">' +
         '<a class="btn" href="' + waUrl + '" target="_blank" rel="noopener">Confirm on WhatsApp ↗</a>' +
