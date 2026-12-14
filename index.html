@@ -1,2910 +1,659 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Asritha Fashion Mall — Sarees, Lehengas &amp; Family Fashion in Guntur</title>
-  <link rel="icon" href="data:,">
-  <meta name="description"
-    content="Trendy, quality, budget-friendly fashion for ladies, girls &amp; kids on Lakshmipuram Main Road, Guntur.">
+  <meta name="description" content="Asritha Fashion Mall on Lakshmipuram Main Road, Guntur — trendy, quality, budget-friendly sarees, lehengas, anarkalis, kurtis &amp; kids wear for the whole family.">
+  <meta property="og:title" content="Asritha Fashion Mall — Sarees, Lehengas &amp; Family Fashion in Guntur">
+  <meta property="og:description" content="Dressed for Every Moment. Explore Six Moods, Try the Look, Pick a Style, The Rack, Showroom Film, Style Reels, Bridal Collection, and Three Styles One Bundle at Asritha Fashion Mall, Guntur.">
+  <link rel="icon" href="logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Instrument+Serif:ital@0;1&display=swap"
-    rel="stylesheet">
-  <style>
-    :root {
-      --m: #9e4f1b;
-      --i: #5b4632;
-      --y: #f4d9a0;
-      --c: #c8792c;
-      --bg: #faf5ee;
-      --k: #241914;
-      --pad: clamp(20px, 4vw, 64px)
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box
-    }
-
-    html,
-    body {
-      overflow-x: clip;
-      max-width: 100%
-    }
-
-    html.lenis {
-      height: auto
-    }
-
-    .pin-spacer,
-    #hero,
-    #moods {
-      width: 100% !important;
-      max-width: 100% !important;
-      min-width: 0 !important
-    }
-
-    .tkw {
-      overflow: hidden;
-      padding: 5vh 0
-    }
-
-    body {
-      font: 400 16px/1.55 'Bricolage Grotesque', sans-serif;
-      background: var(--bg);
-      color: var(--k);
-      -webkit-font-smoothing: antialiased
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none
-    }
-
-    button {
-      font: inherit;
-      cursor: pointer;
-      border: 0;
-      background: none;
-      color: inherit
-    }
-
-    em {
-      font-family: 'Instrument Serif', serif;
-      font-style: italic;
-      font-weight: 400;
-      font-size: 1.06em;
-      line-height: inherit;
-      color: var(--m);
-      letter-spacing: 0
-    }
-
-    h1,
-    h2,
-    h3,
-    h4 {
-      font-weight: 700;
-      letter-spacing: -.04em;
-      line-height: .95
-    }
-
-    h2 {
-      font-size: clamp(42px, 7.6vw, 128px)
-    }
-
-    .k {
-      font-size: 13px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      font-weight: 600
-    }
-
-    .wrap {
-      padding: 14vh var(--pad)
-    }
-
-    .o {
-      display: inline-block;
-      overflow: clip;
-      vertical-align: baseline;
-      padding: 0 .07em .14em;
-      margin-bottom: -.14em
-    }
-
-    .i {
-      display: inline-block
-    }
-
-    .sp {
-      visibility: hidden
-    }
-
-    .fu {
-      opacity: 0
-    }
-
-    .lg {
-      display: block;
-      height: calc(var(--s)*50px)
-    }
-
-    .lg img {
-      display: block;
-      height: 100%;
-      width: auto
-    }
-
-    .btn {
-      display: inline-flex;
-      gap: 8px;
-      align-items: center;
-      padding: 15px 28px;
-      border-radius: 99px;
-      background: var(--m);
-      color: #fff;
-      font-weight: 600;
-    }
-
-    .btn:hover {
-      background: #7d3c12
-    }
-
-    .btn.g {
-      background: transparent;
-      box-shadow: inset 0 0 0 1.5px currentColor
-    }
-
-    .btn.g:hover {
-      background: var(--k);
-      color: #fff;
-      box-shadow: inset 0 0 0 1.5px var(--k)
-    }
-
-    .ph {
-      position: relative;
-      background-image: var(--img, linear-gradient(#0000, #0000)), linear-gradient(150deg, var(--a), var(--b));
-      background-size: cover;
-      background-position: center 20%
-    }
-
-    .ph::after {
-      content: attr(data-l);
-      position: absolute;
-      left: 16px;
-      bottom: 14px;
-      font-size: 11px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: #fff9
-    }
-
-    .ph.has::after {
-      display: none
-    }
-
-    /* chrome */
-    #ld {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      pointer-events: none
-    }
-
-    #ld .dl,
-    #ld .dr {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50.1%;
-      background: var(--bg);
-      will-change: transform
-    }
-
-    #ld .dl {
-      left: 0
-    }
-
-    #ld .dr {
-      right: 0
-    }
-
-    .bl {
-      position: absolute;
-      inset: -10%;
-      background: radial-gradient(circle at 15% 85%, #c8792c38, #0000 38%), radial-gradient(circle at 88% 14%, #f4d9a088, #0000 36%), radial-gradient(circle at 72% 88%, #5b463226, #0000 40%);
-      animation: bl 7s ease-in-out infinite alternate
-    }
-
-    @keyframes bl {
-      to {
-        transform: scale(1.2) rotate(5deg)
-      }
-    }
-
-    .lc {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: 3.5vh
-    }
-
-    .lgo {
-      width: min(64vw, 620px);
-      clip-path: inset(0 100% 0 0)
-    }
-
-    .lgo img {
-      width: 100%;
-      display: block
-    }
-
-    .wd {
-      height: 1.45em;
-      overflow: hidden;
-      font: italic 400 clamp(26px, 3.2vw, 46px)/1.45 'Instrument Serif', serif;
-      color: var(--m)
-    }
-
-    .wd span {
-      display: block
-    }
-
-    .wd b {
-      display: block;
-      height: 1.45em;
-      font-weight: 400;
-      text-align: center
-    }
-
-    .ln {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 6px;
-      background: #24191412
-    }
-
-    .ln i {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--m), var(--c), var(--y));
-      transform: scaleX(0);
-      transform-origin: 0
-    }
-
-    #pc {
-      position: absolute;
-      right: var(--pad);
-      bottom: 4vh;
-      font-size: clamp(56px, 9vw, 140px);
-      font-weight: 800;
-      letter-spacing: -.06em;
-      color: var(--k);
-      line-height: 1
-    }
-
-    #pc::after {
-      content: "%";
-      font-size: .4em;
-      color: var(--m);
-      margin-left: .08em
-    }
-
-    #sb {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--m), var(--y));
-      transform: scaleX(0);
-      transform-origin: 0;
-      z-index: 60
-    }
-
-    .cu {
-      position: fixed;
-      left: 0;
-      top: 0;
-      z-index: 99;
-      pointer-events: none
-    }
-
-    .cu i {
-      display: block;
-      width: 18px;
-      height: 18px;
-      margin: -9px;
-      border-radius: 50%;
-      border: 2px solid var(--m);
-      transition: transform .3s, background .3s
-    }
-
-    .cu.h i {
-      transform: scale(2.6);
-      background: #9e4f1b26
-    }
-
-    @media(pointer:coarse) {
-      .cu {
-        display: none
-      }
-    }
-
-    nav {
-      position: fixed;
-      top: 14px;
-      left: var(--pad);
-      right: var(--pad);
-      z-index: 60;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      height: 66px;
-      padding: 0 12px 0 22px;
-      border-radius: 99px;
-      background: #fffdf9f2;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 8px 30px #2419141a;
-      border: 1px solid #2419140f;
-      gap: 12px
-    }
-
-    nav .nl {
-      display: flex;
-      align-items: center;
-      height: 100%;
-      justify-self: start
-    }
-
-    nav .nl img {
-      height: clamp(38px, 3.5vw, 46px);
-      width: auto;
-      display: block;
-      transform: translateY(10%)
-    }
-
-    nav .nav-links {
-      display: flex;
-      gap: clamp(18px, 2.5vw, 34px);
-      font-size: 14px;
-      font-weight: 500
-    }
-
-    nav .nav-links a:hover {
-      color: var(--m)
-    }
-
-    nav .nav-acts {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      justify-self: end
-    }
-
-    .bag-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 99px;
-      background: var(--bg);
-      color: var(--k);
-      box-shadow: inset 0 0 0 1.5px #24191426;
-      font-weight: 600;
-      font-size: 13px;
-      transition: .25s
-    }
-
-    .bag-btn:hover {
-      background: var(--k);
-      color: #fff;
-      box-shadow: inset 0 0 0 1.5px var(--k)
-    }
-
-    .bag-cnt {
-      display: inline-grid;
-      place-items: center;
-      min-width: 22px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 99px;
-      background: var(--m);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700
-    }
-
-    .burger {
-      display: none;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: var(--bg);
-      box-shadow: inset 0 0 0 1.5px #24191426;
-      place-items: center;
-      font-size: 18px;
-      font-weight: 700
-    }
-
-    #mobNav {
-      position: fixed;
-      inset: 0;
-      z-index: 95;
-      background: radial-gradient(circle at 18% 82%, #c8792c2e, #0000 42%), radial-gradient(circle at 86% 14%, #f4d9a077, #0000 40%), var(--bg);
-      padding: 24px var(--pad) 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(-16px);
-      transition: opacity .35s, transform .35s
-    }
-
-    #mobNav.open {
-      opacity: 1;
-      pointer-events: auto;
-      transform: none
-    }
-
-    #mobNav .mn-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center
-    }
-
-    #mobNav .mn-top img {
-      height: 44px;
-      transform: translateY(8%)
-    }
-
-    #mobNav .mn-close {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: #fffdf9;
-      box-shadow: 0 4px 16px #2419141a;
-      font-size: 20px;
-      display: grid;
-      place-items: center
-    }
-
-    #mobNav .mn-links {
-      display: grid;
-      gap: 14px;
-      margin: 4vh 0
-    }
-
-    #mobNav .mn-links a {
-      font-size: clamp(30px, 8vw, 48px);
-      font-weight: 700;
-      letter-spacing: -.04em;
-      line-height: 1.1
-    }
-
-    #mobNav .mn-links a.on {
-      color: var(--m)
-    }
-
-    #mobNav .mn-foot {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px
-    }
-
-    #toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 96;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--k);
-      color: #fff;
-      padding: 14px 20px;
-      border-radius: 99px;
-      box-shadow: 0 16px 40px #24191440;
-      transform: translateY(120px);
-      opacity: 0;
-      transition: .35s cubic-bezier(.2, .8, .2, 1);
-      pointer-events: none;
-      max-width: calc(100vw - 48px)
-    }
-
-    #toast.show {
-      transform: none;
-      opacity: 1;
-      pointer-events: auto
-    }
-
-    #toast a {
-      color: var(--y);
-      font-weight: 700;
-      font-size: 13px;
-      white-space: nowrap
-    }
-
-    @media(max-width:960px) {
-      nav {
-        grid-template-columns: 1fr auto;
-        height: 60px;
-        padding: 0 10px 0 18px
-      }
-
-      nav .nl img {
-        height: 40px
-      }
-
-      nav .nav-links,
-      nav .nav-call {
-        display: none
-      }
-
-      .burger {
-        display: grid
-      }
-    }
-
-    /* hero */
-    .pin {
-      position: relative;
-      height: 100vh;
-      overflow: hidden;
-      background: #140f0c
-    }
-
-    #cv {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block
-    }
-
-    .shade {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(#0009, #0000 28%, #0000 42%, #000c);
-      pointer-events: none
-    }
-
-    .hx {
-      position: absolute;
-      left: var(--pad);
-      right: var(--pad);
-      color: #fff
-    }
-
-    .a {
-      bottom: 8vh
-    }
-
-    .a h1 {
-      font-size: clamp(40px, 6.2vw, 112px);
-      line-height: 1;
-      margin: 2vh 0 3vh;
-      max-width: 15ch
-    }
-
-    .a em {
-      color: var(--y)
-    }
-
-    .a .sub {
-      max-width: 520px;
-      font-size: clamp(15px, 1.3vw, 19px);
-      opacity: .92;
-      margin-bottom: 4vh
-    }
-
-    .a .btns {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap
-    }
-
-    .a .btns .btn.g:hover {
-      background: var(--y);
-      color: var(--k);
-      box-shadow: inset 0 0 0 1.5px var(--y)
-    }
-
-    .b {
-      bottom: 11vh
-    }
-
-    .b h2 {
-      font-size: clamp(52px, 10vw, 170px)
-    }
-
-    .b em {
-      color: var(--y)
-    }
-
-    .c {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-content: center;
-      justify-items: center;
-      gap: 3vh;
-      text-align: center;
-      color: var(--k);
-      clip-path: circle(0% at 50% 56%);
-      background: radial-gradient(circle at 18% 82%, #c8792c2e, #0000 40%), radial-gradient(circle at 85% 15%, #f4d9a080, #0000 38%), var(--bg)
-    }
-
-    .c .wl {
-      font: italic 400 clamp(26px, 3vw, 46px) 'Instrument Serif', serif;
-      color: var(--m)
-    }
-
-    .c .lgo2 {
-      width: min(74vw, 860px)
-    }
-
-    .c .lgo2 img {
-      width: 100%;
-      display: block
-    }
-
-    .c .tg {
-      display: grid;
-      gap: 10px;
-      justify-items: center;
-      font-size: 13px;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      font-weight: 600
-    }
-
-    .c .tg i {
-      width: 2px;
-      height: 48px;
-      background: linear-gradient(var(--m), #0000);
-      animation: sc 1.8s infinite
-    }
-
-    @keyframes sc {
-      0% {
-        transform: scaleY(0);
-        transform-origin: top
-      }
-
-      50% {
-        transform: scaleY(1);
-        transform-origin: top
-      }
-
-      51% {
-        transform: scaleY(1);
-        transform-origin: bottom
-      }
-
-      100% {
-        transform: scaleY(0);
-        transform-origin: bottom
-      }
-    }
-
-    .pr {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      height: 4px;
-      width: 100%;
-      background: var(--y);
-      transform: scaleX(0);
-      transform-origin: 0
-    }
-
-    /* marquee */
-    .mq {
-      overflow: hidden;
-      padding: 10vh 0;
-      line-height: 1
-    }
-
-    .mq .row {
-      white-space: nowrap;
-      width: max-content;
-      font-size: clamp(70px, 13vw, 220px);
-      font-weight: 800;
-      letter-spacing: -.05em;
-      -webkit-text-stroke: 2px var(--k);
-      color: transparent
-    }
-
-    .mq .row+.row {
-      color: var(--m);
-      -webkit-text-stroke: 0
-    }
-
-    /* why */
-    .wy {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin-top: 8vh
-    }
-
-    .cd {
-      background: #fffdf9;
-      padding: 34px;
-      border-radius: 200px 200px 28px 28px;
-      min-height: 380px;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 10px;
-      border: 1px solid #2419140d;
-      transition: .6s cubic-bezier(.2, .8, .2, 1)
-    }
-
-    .cd:nth-child(even) {
-      border-radius: 28px 28px 200px 200px;
-      justify-content: flex-start
-    }
-
-    .cd:hover {
-      background: var(--m);
-      color: #fff;
-      transform: translateY(-12px)
-    }
-
-    .cd:hover b {
-      color: var(--y)
-    }
-
-    .cd b {
-      font: italic 400 72px/1 'Instrument Serif', serif;
-      color: var(--c);
-      transition: color .4s
-    }
-
-    .cd h3 {
-      font-size: 28px
-    }
-
-    .cd p {
-      opacity: .75
-    }
-
-    /* moods */
-    .hz {
-      height: 100vh;
-      background: var(--k);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 5vh;
-      overflow: hidden
-    }
-
-    .hz header {
-      padding: 0 var(--pad);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end
-    }
-
-    .hz em {
-      color: var(--y)
-    }
-
-    .hz .btn.g:hover {
-      background: var(--y);
-      color: var(--k);
-      box-shadow: inset 0 0 0 1.5px var(--y)
-    }
-
-    .tr {
-      display: flex;
-      gap: 2vw;
-      padding: 0 var(--pad);
-      width: max-content
-    }
-
-    .mc {
-      position: relative;
-      flex: 0 0 min(72vw, 380px);
-      height: 56vh;
-      border-radius: 999px 999px 24px 24px;
-      overflow: hidden
-    }
-
-    .mc .ph {
-      position: absolute;
-      inset: 0;
-      transition: transform 1s cubic-bezier(.2, .8, .2, 1)
-    }
-
-    .mc:hover .ph {
-      transform: scale(1.1)
-    }
-
-    .mc>div:not(.ph) {
-      position: absolute;
-      inset: auto 0 0;
-      padding: 30px;
-      background: linear-gradient(#0000, #000a)
-    }
-
-    .mc h3 {
-      font-size: 36px
-    }
-
-    /* collections */
-    .rw {
-      display: flex;
-      align-items: baseline;
-      gap: 3vw;
-      padding: 3.4vh 0;
-      border-top: 1.5px solid #2419142b
-    }
-
-    .rw span {
-      font-size: 13px;
-      letter-spacing: .14em;
-      width: 150px;
-      flex: none
-    }
-
-    .rw h3 {
-      flex: 1;
-      font-size: clamp(32px, 6vw, 100px);
-      transition: transform .6s cubic-bezier(.2, .8, .2, 1), color .4s
-    }
-
-    .rw:hover h3 {
-      transform: translateX(2vw);
-      color: var(--m)
-    }
-
-    .rw b {
-      font-size: clamp(24px, 3vw, 44px);
-      transition: .5s
-    }
-
-    .rw:hover b {
-      transform: rotate(45deg);
-      color: var(--m)
-    }
-
-    .fl2 {
-      position: fixed;
-      left: 0;
-      top: 0;
-      width: min(22vw, 280px);
-      aspect-ratio: 3/4;
-      border-radius: 999px 999px 18px 18px;
-      z-index: 5;
-      pointer-events: none;
-      opacity: 0
-    }
-
-    @media(pointer:coarse) {
-      .fl2 {
-        display: none
-      }
-    }
-
-    /* arrivals */
-    .tb {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin: 5vh 0
-    }
-
-    .tb button {
-      padding: 12px 26px;
-      border-radius: 99px;
-      box-shadow: inset 0 0 0 1.5px var(--k);
-      font-weight: 600;
-      font-size: 14px;
-      transition: .3s
-    }
-
-    .tb .on {
-      background: var(--k);
-      color: #fff
-    }
-
-    .gr {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 22px
-    }
-
-    .pw {
-      position: relative;
-      aspect-ratio: 3/4;
-      border-radius: 240px 240px 22px 22px;
-      overflow: hidden;
-      margin-bottom: 14px
-    }
-
-    .pw .ph {
-      position: absolute;
-      inset: 0;
-      transition: transform 1s cubic-bezier(.2, .8, .2, 1)
-    }
-
-    .pc:hover .ph {
-      transform: scale(1.08)
-    }
-
-    .bd {
-      position: absolute;
-      top: 50px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--y);
-      color: var(--k);
-      padding: 4px 14px;
-      border-radius: 99px;
-      font-size: 11px;
-      font-weight: 700;
-      z-index: 2
-    }
-
-    .pc h4 {
-      font-size: 22px;
-      letter-spacing: -.02em;
-      line-height: 1.1
-    }
-
-    .pc p {
-      opacity: .65;
-      font-size: 14px
-    }
-
-    .pc .pr-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-top: 6px
-    }
-
-    .pc .price {
-      font-weight: 700;
-      font-size: 17px
-    }
-
-    .pc .old {
-      font-size: 13px;
-      opacity: .45;
-      text-decoration: line-through
-    }
-
-    .pc .act-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-top: 10px;
-      flex-wrap: wrap
-    }
-
-    .pc .btn.sm {
-      padding: 9px 16px;
-      font-size: 12.5px
-    }
-
-    .pc .link-a {
-      display: inline-block;
-      font-weight: 700;
-      font-size: 13px;
-      color: var(--m);
-      border-bottom: 1.5px solid
-    }
-
-    /* bridal */
-    #bridal {
-      background: var(--i);
-      color: #fff;
-      overflow: hidden
-    }
-
-    #bridal em {
-      color: var(--y)
-    }
-
-    .bg {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 3vw;
-      margin-top: 10vh
-    }
-
-    .bc:nth-child(3n+2) {
-      margin-top: 14vh
-    }
-
-    .bc .ph {
-      aspect-ratio: 3/4;
-      border-radius: 999px 999px 24px 24px;
-      margin-bottom: 16px
-    }
-
-    .bc h3 {
-      font-size: clamp(22px, 2.4vw, 34px)
-    }
-
-    .bc p {
-      color: var(--y)
-    }
-
-    /* spotlight */
-    .sk {
-      position: sticky;
-      top: 11vh;
-      height: 76vh;
-      border-radius: 40px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      overflow: hidden;
-      margin-bottom: 8vh;
-      box-shadow: 0 20px 50px #2419141f;
-      transform-origin: top
-    }
-
-    .sk .ph {
-      height: 100%
-    }
-
-    .sk>div:not(.ph) {
-      padding: 5vw;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
-      gap: 20px
-    }
-
-    .sk h3 {
-      font-size: clamp(32px, 4.6vw, 76px)
-    }
-
-    .sk p {
-      max-width: 420px
-    }
-
-    @media(max-width:800px) {
-      .sk {
-        grid-template-columns: 1fr;
-        grid-template-rows: 38% 1fr
-      }
-
-      .sk>div:not(.ph) {
-        padding: 24px;
-        gap: 12px
-      }
-    }
-
-    .tk {
-      background: var(--m);
-      color: #fff;
-      overflow: hidden;
-      padding: 22px 0;
-      transform: rotate(-2deg);
-      margin: 0 -3vw
-    }
-
-    .tk div {
-      display: flex;
-      width: max-content;
-      gap: 3vw;
-      font-size: clamp(26px, 3.6vw, 56px);
-      font-weight: 700;
-      letter-spacing: -.03em;
-      white-space: nowrap;
-      animation: mv 32s linear infinite
-    }
-
-    @keyframes mv {
-      to {
-        transform: translateX(-50%)
-      }
-    }
-
-    @media(prefers-reduced-motion) {
-      .tk div {
-        animation: none
-      }
-    }
-
-    /* latest + visit + footer */
-    .lt {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 6vw;
-      align-items: center
-    }
-
-    .lt p {
-      max-width: 460px;
-      margin: 3vh 0
-    }
-
-    .cnt {
-      display: block;
-      font-size: clamp(70px, 12vw, 200px);
-      font-weight: 800;
-      letter-spacing: -.06em;
-      line-height: 1;
-      color: var(--m)
-    }
-
-    .vs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5vw;
-      margin-top: 8vh
-    }
-
-    .vs dl {
-      display: grid;
-      gap: 26px;
-      margin-bottom: 5vh
-    }
-
-    .vs dt {
-      font-size: 12px;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--m);
-      font-weight: 700
-    }
-
-    .vs dd {
-      font-size: clamp(18px, 1.7vw, 24px);
-      line-height: 1.3
-    }
-
-    .mp {
-      border-radius: 999px 999px 36px 36px;
-      min-height: 520px;
-      overflow: hidden;
-      position: relative;
-      background: linear-gradient(160deg, var(--i), var(--m));
-      box-shadow: 0 20px 50px #2419141f
-    }
-
-    .mp iframe {
-      width: 100%;
-      height: 100%;
-      min-height: 520px;
-      border: 0;
-      display: block
-    }
-
-    footer {
-      background: var(--k);
-      color: #fff;
-      padding: 11vh var(--pad) 0;
-      overflow: hidden;
-      border-radius: 56px 56px 0 0;
-      position: relative;
-      margin-top: -1px
-    }
-
-    footer .top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 5vw;
-      flex-wrap: wrap
-    }
-
-    footer .fl-logo {
-      width: min(320px, 70vw);
-      height: auto;
-      display: block;
-      margin-bottom: 26px
-    }
-
-    footer .top p {
-      max-width: 380px;
-      opacity: .8;
-      margin-bottom: 26px
-    }
-
-    footer .cols {
-      display: flex;
-      gap: clamp(30px, 6vw, 110px);
-      flex-wrap: wrap
-    }
-
-    footer h5 {
-      color: var(--y);
-      margin-bottom: 14px;
-      font-size: 14px;
-      letter-spacing: .14em;
-      text-transform: uppercase
-    }
-
-    footer li {
-      list-style: none;
-      opacity: .8;
-      margin-bottom: 8px
-    }
-
-    footer li a:hover {
-      color: var(--y)
-    }
-
-    footer .bar {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-      margin-top: 9vh;
-      padding-top: 24px;
-      border-top: 1px solid #ffffff26;
-      font-size: 14px;
-      opacity: .75
-    }
-
-    footer .big {
-      font-size: 23vw;
-      font-weight: 800;
-      letter-spacing: -.06em;
-      line-height: .9;
-      white-space: nowrap;
-      margin: 2vh 0 0 -.5vw;
-      padding-bottom: .04em;
-      text-align: center;
-      background: linear-gradient(90deg, var(--m), var(--c) 55%, var(--y));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      user-select: none
-    }
-
-    @media(max-width:800px) {
-
-      .lt,
-      .vs,
-      footer .cols {
-        grid-template-columns: 1fr
-      }
-
-      .rw span {
-        display: none
-      }
-    }
-
-    /* boutique clothing rail showcase */
-    #railSec {
-      position: relative;
-      padding: 10vh 0 8vh;
-      background:
-        radial-gradient(circle at 16% 82%, #c8792c1f, #0000 42%),
-        radial-gradient(circle at 86% 16%, #f4d9a059, #0000 40%),
-        var(--bg);
-      border-top: 1px solid #24191412;
-      border-bottom: 1px solid #24191412;
-      overflow: hidden;
-      --ru: 1px;
-      --rail-top: 58;
-      --rail-sag: 64;
-      --rail-gap: 132;
-      --rail-gs: .46;
-      --rail-start: 138;
-    }
-
-    .rail-head {
-      padding: 0 var(--pad);
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 24px;
-      flex-wrap: wrap;
-      margin-bottom: calc(18 * var(--ru));
-    }
-
-    .rail-head .sub {
-      max-width: 440px;
-      font-size: clamp(14.5px, 1.15vw, 17px);
-      opacity: .76;
-    }
-
-    .rail-zone {
-      position: relative;
-      width: 100%;
-      height: calc(630 * var(--ru));
-      touch-action: pan-y;
-      cursor: grab;
-      -webkit-user-select: none;
-      overflow: hidden;
-    }
-
-    .rail-zone.grabbing {
-      cursor: grabbing;
-    }
-
-    #railSvg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      display: block;
-    }
-
-    .rail-items {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-    }
-
-    .rg {
-      position: absolute;
-      left: 0;
-      top: 0;
-      pointer-events: auto;
-      z-index: 1;
-      will-change: transform;
-    }
-
-    .rg.hov {
-      z-index: 5;
-    }
-
-    .rg.is-hidden {
-      opacity: 0 !important;
-      pointer-events: none;
-    }
-
-    #railSec.rail-wait .rg .r-drop {
-      opacity: 0;
-      transform: translateY(calc(-42 * var(--ru)));
-      filter: blur(6px);
-    }
-
-    .r-drop {
-      position: relative;
-      will-change: transform, opacity, filter;
-    }
-
-    .r-sway {
-      transform-origin: 0 0;
-      will-change: transform;
-    }
-
-    .r-lift {
-      position: relative;
-      transform-origin: 0 0;
-      transform: none;
-      transition: transform .42s cubic-bezier(.22, 1, .36, 1);
-    }
-
-    .rg.hov .r-lift {
-      transform: translateY(calc(10 * var(--ru))) scale(1.12);
-    }
-
-    .r-face {
-      position: absolute;
-      top: 0;
-      display: block;
-      object-fit: contain;
-      pointer-events: none;
-      filter: brightness(.96);
-      transition: opacity .32s ease, filter .38s ease;
-    }
-
-    .r-face-front {
-      opacity: 0;
-    }
-
-    .rg.hov .r-face-side {
-      opacity: 0;
-    }
-
-    .rg.hov .r-face-front {
-      opacity: 1;
-    }
-
-    .rg.hov .r-face {
-      filter: brightness(1.03) drop-shadow(0 16px 26px rgba(36, 25, 20, .18));
-    }
-
-    .r-tag {
-      position: absolute;
-      left: calc(10 * var(--ru));
-      top: calc(10 * var(--ru));
-      min-width: calc(40 * var(--ru));
-      height: calc(20 * var(--ru));
-      padding: 0 calc(6 * var(--ru));
-      border-radius: calc(3 * var(--ru));
-      background: #FFFDF8;
-      border: 1px solid #24191418;
-      box-shadow: 0 calc(1.5 * var(--ru)) calc(4 * var(--ru)) rgba(36, 25, 20, .16);
-      display: grid;
-      place-items: center;
-      font-size: calc(9.5 * var(--ru));
-      font-weight: 700;
-      letter-spacing: -.01em;
-      color: var(--k);
-      white-space: nowrap;
-      pointer-events: none;
-      transform-origin: calc(4 * var(--ru)) calc(3 * var(--ru));
-    }
-
-    .r-tag::before {
-      content: "";
-      position: absolute;
-      top: calc(2.2 * var(--ru));
-      left: calc(3.2 * var(--ru));
-      width: calc(2.6 * var(--ru));
-      height: calc(2.6 * var(--ru));
-      border-radius: 50%;
-      background: var(--m);
-      opacity: .65;
-    }
-
-    .r-tag span {
-      padding-left: calc(4 * var(--ru));
-    }
-
-    .r-shadow {
-      position: absolute;
-      transform: translateX(-50%);
-      background: radial-gradient(closest-side, rgba(36, 25, 20, .15), transparent);
-      border-radius: 50%;
-      pointer-events: none;
-      transition: transform .42s cubic-bezier(.22, 1, .36, 1), opacity .42s;
-    }
-
-    .rg.hov .r-shadow {
-      transform: translateX(-50%) scale(1.14);
-      opacity: .75;
-    }
-
-    .r-hit {
-      position: absolute;
-      top: 0;
-      transform: translateX(-50%);
-      background: transparent;
-      border: 0;
-      padding: 0;
-      cursor: pointer;
-    }
-
-    .r-hit:focus-visible {
-      outline: 2px solid var(--m);
-      outline-offset: 4px;
-      border-radius: 14px;
-    }
-
-    .rail-foot {
-      padding: calc(14 * var(--ru)) var(--pad) 0;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 18px;
-    }
-
-    .rail-info-wrap {
-      position: relative;
-      min-height: 44px;
-      display: flex;
-      align-items: center;
-    }
-
-    .rail-hint {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 14px;
-      color: #241914a3;
-      transition: opacity .28s, transform .28s;
-    }
-
-    .rail-hint i {
-      width: 26px;
-      height: 1.5px;
-      background: #2419144d;
-      display: block;
-      flex: none;
-    }
-
-    .rail-cur {
-      position: absolute;
-      left: 0;
-      top: 50%;
-      transform: translateY(calc(-50% + 6px));
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .28s, transform .28s;
-    }
-
-    .rail-cur strong {
-      display: block;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--k);
-      line-height: 1.2;
-    }
-
-    .rail-cur span {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--m);
-    }
-
-    #railSec.has-hov .rail-hint {
-      opacity: 0;
-      transform: translateY(-6px);
-    }
-
-    #railSec.has-hov .rail-cur {
-      opacity: 1;
-      transform: translateY(-50%);
-    }
-
-    .rail-prog {
-      width: min(160px, 34vw);
-      height: 3px;
-      border-radius: 99px;
-      background: #2419141f;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .rail-prog i {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 58%;
-      height: 100%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--m), var(--k));
-    }
-
-    .rail-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      justify-self: end;
-    }
-
-    .rail-step {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #fffdf9;
-      color: var(--k);
-      box-shadow: inset 0 0 0 1.5px #24191424, 0 4px 12px #2419140d;
-      display: grid;
-      place-items: center;
-      font-size: 17px;
-      font-weight: 700;
-      transition: background .25s, color .25s, transform .25s;
-    }
-
-    .rail-step:hover {
-      background: var(--m);
-      color: #fff;
-      box-shadow: none;
-      transform: translateY(-1px);
-    }
-
-    .rail-shop {
-      margin-left: 4px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--k);
-      border-bottom: 1.5px solid var(--k);
-      padding-bottom: 3px;
-      white-space: nowrap;
-      transition: color .25s, border-color .25s;
-    }
-
-    .rail-shop:hover {
-      color: var(--m);
-      border-color: var(--m);
-    }
-
-    /* Quick view overlay */
-    #railQv {
-      position: fixed;
-      inset: 0;
-      z-index: 85;
-      pointer-events: none;
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity .38s ease, visibility .38s;
-      overflow: hidden;
-    }
-
-    #railQv.open {
-      pointer-events: auto;
-      opacity: 1;
-      visibility: visible;
-    }
-
-    .rqv-bg {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 18% 82%, #c8792c28, #0000 42%),
-        radial-gradient(circle at 84% 16%, #f4d9a066, #0000 40%),
-        var(--bg);
-    }
-
-    .rqv-rod {
-      position: absolute;
-      top: 0;
-      width: 2px;
-      background: linear-gradient(180deg, #24191444, var(--k));
-      transform: translateX(-50%);
-      opacity: 0;
-      transition: opacity .35s .35s;
-      pointer-events: none;
-    }
-
-    #railQv.open .rqv-rod {
-      opacity: 1;
-    }
-
-    .rqv-img {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 0;
-      height: 0;
-      transform-origin: 0 0;
-      pointer-events: none;
-      will-change: transform, opacity;
-      z-index: 2;
-    }
-
-    .rqv-face {
-      position: absolute;
-      top: 0;
-      background-repeat: no-repeat;
-      transition: opacity .25s ease;
-    }
-
-    .rqv-face.is-out {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .rqv-info {
-      position: absolute;
-      left: min(54vw, 790px);
-      top: 50%;
-      transform: translateY(-50%);
-      width: min(440px, 38vw);
-      z-index: 3;
-      background: #fffdf9eb;
-      backdrop-filter: blur(12px);
-      border-radius: 32px;
-      padding: clamp(24px, 3vw, 38px);
-      box-shadow: 0 24px 60px #24191418;
-      border: 1px solid #24191412;
-    }
-
-    .rqv-info>* {
-      opacity: 0;
-      transform: translateY(10px);
-      transition: opacity .36s ease, transform .36s ease;
-    }
-
-    #railQv.open .rqv-info>* {
-      opacity: 1;
-      transform: none;
-    }
-
-    #railQv.open .rqv-info>*:nth-child(1) {
-      transition-delay: .18s
-    }
-
-    #railQv.open .rqv-info>*:nth-child(2) {
-      transition-delay: .22s
-    }
-
-    #railQv.open .rqv-info>*:nth-child(3) {
-      transition-delay: .26s
-    }
-
-    #railQv.open .rqv-info>*:nth-child(4) {
-      transition-delay: .30s
-    }
-
-    #railQv.open .rqv-info>*:nth-child(5) {
-      transition-delay: .34s
-    }
-
-    #railQv.open .rqv-info>*:nth-child(6) {
-      transition-delay: .38s
-    }
-
-    #railQv.open .rqv-info>*:nth-child(7) {
-      transition-delay: .42s
-    }
-
-    .rqv-cnt {
-      font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      color: var(--m);
-      margin-bottom: 10px;
-    }
-
-    .rqv-name {
-      font-size: clamp(26px, 2.5vw, 36px);
-      letter-spacing: -.03em;
-      line-height: 1.05;
-      margin-bottom: 8px;
-    }
-
-    .rqv-price {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--k);
-      margin-bottom: 18px;
-    }
-
-    .rqv-slbl {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      opacity: .6;
-      margin-bottom: 10px;
-    }
-
-    .rqv-sizes {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 22px;
-    }
-
-    .rqv-sizes button {
-      min-width: 50px;
-      height: 42px;
-      padding: 0 14px;
-      border-radius: 99px;
-      border: 1.5px solid #24191426;
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--k);
-      transition: background .2s, color .2s, border-color .2s;
-    }
-
-    .rqv-sizes button.on {
-      background: var(--k);
-      color: #fff;
-      border-color: var(--k);
-    }
-
-    .rqv-add {
-      width: 100%;
-      height: 54px;
-      border-radius: 99px;
-      background: var(--m);
-      color: #fff;
-      font-weight: 700;
-      font-size: 15.5px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      transition: background .25s, transform .2s;
-    }
-
-    .rqv-add:hover {
-      background: #7d3c12;
-    }
-
-    .rqv-add.busy {
-      background: #8b7b70;
-      pointer-events: none;
-    }
-
-    .rqv-spin {
-      width: 16px;
-      height: 16px;
-      border: 2px solid #ffffff55;
-      border-top-color: #fff;
-      border-radius: 50%;
-      animation: rspin .7s linear infinite;
-    }
-
-    @keyframes rspin {
-      to {
-        transform: rotate(360deg)
-      }
-    }
-
-    .rqv-meta {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid #24191416;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-    }
-
-    .rqv-meta span {
-      opacity: .68;
-    }
-
-    .rqv-meta a {
-      font-weight: 700;
-      color: var(--m);
-      border-bottom: 1.5px solid;
-      white-space: nowrap;
-    }
-
-    .rqv-close {
-      position: fixed;
-      top: 24px;
-      right: 28px;
-      z-index: 4;
-      height: 36px;
-      padding: 0 16px;
-      border-radius: 99px;
-      background: #fffdf9;
-      color: var(--k);
-      box-shadow: 0 8px 24px #2419141a, inset 0 0 0 1.5px #24191424;
-      font-size: 13.5px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .rqv-close:hover {
-      background: var(--k);
-      color: #fff;
-      box-shadow: none;
-    }
-
-    .r-fly {
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 95;
-      pointer-events: none;
-      transform-origin: 50% 42%;
-    }
-
-    .bag-btn.pop {
-      animation: bagBounce .52s ease-out;
-    }
-
-    .bag-cnt.pop {
-      animation: badgePop .5s cubic-bezier(.3, 1.6, .5, 1);
-    }
-
-    @keyframes bagBounce {
-      0% {
-        transform: scale(1)
-      }
-
-      35% {
-        transform: scale(1.2) rotate(-6deg)
-      }
-
-      70% {
-        transform: scale(.94)
-      }
-
-      100% {
-        transform: scale(1)
-      }
-    }
-
-    @keyframes badgePop {
-      0% {
-        transform: scale(1)
-      }
-
-      45% {
-        transform: scale(1.45)
-      }
-
-      100% {
-        transform: scale(1)
-      }
-    }
-
-    @media (max-width: 820px) {
-      #railSec {
-        padding: 7vh 0 6vh;
-        --rail-top: 38;
-        --rail-sag: 30;
-        --rail-gap: 92;
-        --rail-gs: .33;
-        --rail-start: 56;
-      }
-
-      .rail-zone {
-        height: calc(375 * var(--ru));
-      }
-
-      .rail-foot {
-        grid-template-columns: 1fr auto;
-        row-gap: 12px;
-      }
-
-      .rail-prog {
-        grid-column: 1 / -1;
-        order: 3;
-        width: 100%;
-      }
-
-      .rqv-info {
-        left: 16px;
-        right: 16px;
-        bottom: 16px;
-        top: auto;
-        transform: none;
-        width: auto;
-        max-height: 48vh;
-        overflow-y: auto;
-        border-radius: 26px;
-        padding: 20px;
-      }
-
-      .rqv-close {
-        top: 16px;
-        right: 16px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-      #railSec *,
-      #railQv * {
-        transition-duration: 0s !important;
-        animation-duration: 0s !important;
-      }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/home.css">
 </head>
-
 <body id="top">
-  <div id="ld">
-    <div class="dl"></div>
-    <div class="dr"></div>
-    <div class="bl"></div>
-    <div class="lc">
-      <div class="lgo"><img alt="Asritha Fashion Mall"></div>
-      <div class="wd"><span><b>Sarees</b><b>Lehengas</b><b>Kurtas</b><b>Kids Wear</b><b>Home Essentials</b></span></div>
+  <!-- Shared Temple Gopuram Stepped Ogee Arch ClipPath -->
+  <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
+    <defs>
+      <clipPath id="gopuramArchClip" clipPathUnits="objectBoundingBox">
+        <path d="M 0.50,0.03
+                 C 0.45,0.09 0.34,0.12 0.25,0.16
+                 C 0.16,0.20 0.13,0.24 0.08,0.27
+                 C 0.03,0.30 0.015,0.34 0.015,0.38
+                 L 0.015,0.985
+                 L 0.985,0.985
+                 L 0.985,0.38
+                 C 0.985,0.34 0.97,0.30 0.92,0.27
+                 C 0.87,0.24 0.84,0.20 0.75,0.16
+                 C 0.66,0.12 0.55,0.09 0.50,0.03 Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <!-- 0. Opening Velvet/Silk Curtain Reveal (sweeps upward & outward) -->
+  <div id="curtain" class="curtain" aria-hidden="true">
+    <div class="curtain-half curtain-left">
+      <div class="curtain-gold-top"></div>
+      <div class="curtain-gold-seam"></div>
     </div>
-    <div class="ln"><i></i></div><b id="pc">0</b>
+    <div class="curtain-half curtain-right">
+      <div class="curtain-gold-top"></div>
+      <div class="curtain-gold-seam"></div>
+    </div>
+    <div class="curtain-emblem">
+      <img src="assets/img/logo-light.png" alt="Asritha Fashion Mall" class="curtain-logo-img">
+      <div class="curtain-sub">LAKSHMIPURAM MAIN ROAD · GUNTUR</div>
+    </div>
   </div>
-  <script>const LOGO = 'data:image/png;base64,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'; const LOGOL = 'data:image/png;base64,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'; document.querySelectorAll('img[alt="Asritha Fashion Mall"]').forEach(i => i.src = LOGO)</script>
-  <div class="cu"><i></i></div>
-  <div id="sb"></div>
-  <div class="fl2 ph"></div>
 
-  <nav><a href="index.html" class="nl"><img alt="Asritha Fashion Mall"></a>
-    <div class="nav-links"><a href="index.html" style="color:var(--m)">Home</a><a href="about.html">About</a><a
-        href="shop.html">Shop</a><a href="contact.html">Contact</a></div>
-    <div class="nav-acts"><a href="cart.html" class="bag-btn">Bag <span class="bag-cnt">0</span></a><button
-        class="burger" aria-label="Menu">☰</button></div>
-  </nav>
+  <!-- Floating Glass Pill Navbar -->
+  <header class="noolam-nav-wrap" id="siteHeader">
+    <nav class="noolam-nav" aria-label="Primary">
+      <a href="#top" class="nav-brand" aria-label="Asritha Fashion Mall Home">
+        <img src="assets/img/logo-light.png" alt="Asritha Fashion Mall" class="nav-logo-img">
+      </a>
 
-  <header id="hero">
-    <div class="pin">
-      <canvas id="cv"></canvas>
-      <div class="shade"></div>
-      <div class="hx a">
-        <p class="k">Lakshmipuram · Guntur</p>
-        <h1 class="sp hi">More than a mall. A <em>family tradition.</em></h1>
-        <p class="sub">Sarees, lehengas, ethnic suits, girls’ wear and home essentials — trendy, quality fashion for
-          ladies and kids, at prices Guntur loves.</p>
-        <div class="btns"><a class="btn" href="shop.html">Explore Shop</a><a class="btn g"
-            href="https://wa.me/919866755488">WhatsApp Us</a></div>
+      <div class="nav-links" id="navLinks">
+        <a href="#heroTrack" class="nav-link active" data-section="heroTrack">Home</a>
+        <a href="#try-the-look" class="nav-link" data-section="try-the-look">Try the Look</a>
+        <a href="#pick-a-silk" class="nav-link" data-section="pick-a-silk">Pick a Style</a>
+        <a href="#the-rack" class="nav-link" data-section="the-rack">The Rack</a>
+        <a href="#muse-film" class="nav-link" data-section="muse-film">Showroom</a>
+        <a href="#bridal" class="nav-link" data-section="bridal">Bridal</a>
+        <a href="#three-weaves" class="nav-link" data-section="three-weaves">Trio Bundle</a>
       </div>
-      <div class="hx b">
-        <p class="k">Now walking past</p>
-        <h2>Sarees &amp; <em>Bridal</em></h2>
+
+      <div class="nav-actions">
+        <button type="button" class="nav-icon-btn" id="openWishlistBtn" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 20.5s-7.5-4.8-9.3-9.1C1.3 8.1 3.3 4.8 6.8 4.8c2 0 3.7 1.1 5.2 2.9 1.5-1.8 3.2-2.9 5.2-2.9 3.5 0 5.5 3.3 4.1 6.6-1.8 4.3-9.3 9.1-9.3 9.1z"/></svg>
+          <span class="icon-badge" id="wishCount">0</span>
+        </button>
+        <button type="button" class="nav-icon-btn" id="openBagBtn" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="icon-badge bag-cnt" id="bagCount">0</span>
+        </button>
+        <a href="contact.html" class="nav-cta">
+          <span>Visit the Store</span>
+          <span class="cta-circle" aria-hidden="true">→</span>
+        </a>
+        <button type="button" class="nav-burger" id="mobMenuBtn" aria-label="Toggle navigation menu">☰</button>
       </div>
-      <div class="c">
-        <p class="wl">Welcome to</p>
-        <div class="lgo2"><img alt="Asritha Fashion Mall"></div>
-        <div class="tg"><span>Scroll to step inside</span><i></i></div>
-      </div>
-      <div class="pr"></div>
-    </div>
+    </nav>
   </header>
 
-  <section class="mq">
-    <div class="row">Sarees ✦ Lehengas ✦ Kurtis ✦ Kids ✦ Home ✦ Sarees ✦ Lehengas ✦</div>
-    <div class="row">Woven for your every celebration ✦ Woven for your every celebration ✦</div>
-  </section>
-
-  <section class="wrap">
-    <h2 class="sp">Why Guntur shops at <em>Asritha</em></h2>
-    <div class="wy">
-      <div class="cd fu"><b>i</b>
-        <h3>Ladies &amp; Girls</h3>
-        <p>Sarees, suits, kurtis, girls’ gowns and home — one visit, everything sorted.</p>
-      </div>
-      <div class="cd fu"><b>ii</b>
-        <h3>Quality You Trust</h3>
-        <p>Latest trends and timeless classics, carefully chosen.</p>
-      </div>
-      <div class="cd fu"><b>iii</b>
-        <h3>Budget-Friendly</h3>
-        <p>Stylish shopping that’s easy on the pocket.</p>
-      </div>
-      <div class="cd fu"><b>iv</b>
-        <h3>All Sizes</h3>
-        <p>A wide size range — including plus sizes — for a perfect fit.</p>
-      </div>
+  <!-- Mobile Navigation Overlay -->
+  <div class="mob-drawer" id="mobDrawer" aria-hidden="true">
+    <div class="mob-drawer-head">
+      <img src="assets/img/logo-light.png" alt="Asritha Fashion Mall" class="mob-logo-img">
+      <button type="button" class="mob-drawer-close" id="mobMenuClose" aria-label="Close menu">×</button>
     </div>
-  </section>
-
-  <section id="moods" class="hz">
-    <header>
-      <div>
-        <p class="k">Shop by occasion</p>
-        <h2 class="sp">Six <em>Moods.</em></h2>
-      </div><a class="btn g" href="shop.html">View all</a>
-    </header>
-    <div class="tr"></div>
-  </section>
-
-  <section id="railSec" class="rail-wait">
-    <header class="rail-head">
-      <div>
-        <p class="k">Fresh on the rack · Interactive Rail</p>
-        <h2 class="sp" style="margin-top:10px">Curated on <em>the Rail.</em></h2>
-      </div>
-      <p class="sub">Drag sideways across our curved brass rail, hover any garment to turn it toward you, and click to
-        view details or add straight to your bag.</p>
-    </header>
-
-    <div class="rail-zone" id="railZone">
-      <svg id="railSvg" aria-hidden="true"></svg>
-      <div class="rail-items" id="railItems"></div>
-    </div>
-
-    <div class="rail-foot">
-      <div class="rail-info-wrap">
-        <p class="rail-hint" id="railHint"><i></i><span>Hover a piece · click to look closer</span></p>
-        <div class="rail-cur" id="railCur" aria-live="polite">
-          <strong id="railCurName"></strong>
-          <span id="railCurPrice"></span>
-        </div>
-      </div>
-      <div class="rail-prog" aria-hidden="true"><i id="railThumb"></i></div>
-      <div class="rail-ctrl">
-        <button type="button" class="rail-step" id="railPrev" aria-label="Scroll rail left">←</button>
-        <button type="button" class="rail-step" id="railNext" aria-label="Scroll rail right">→</button>
-        <a class="rail-shop" href="shop.html">Shop the Collection ↗</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap" id="collections">
-    <p class="k">Signature collections</p>
-    <h2 class="sp" style="margin:2vh 0 8vh">Woven to be <em>Remembered</em></h2>
-    <div id="sg"></div>
-  </section>
-
-  <section class="wrap" id="arrivals"
-    style="background:#fffdf9;border-top:1px solid #2419140f;border-bottom:1px solid #2419140f">
-    <p class="k">Just landed in store</p>
-    <h2 class="sp">New <em>Arrivals</em></h2>
-    <div class="tb"><button data-c="kids" class="on">Girls &amp; Kids</button><button
-        data-c="ladies">Ladies</button><button data-c="best">Best Sellers</button></div>
-    <div class="gr" id="gr"></div>
-  </section>
-
-  <section class="wrap" id="bridal">
-    <p class="k">Muhurtham ready · for the day you’ll never forget</p>
-    <h2 class="sp" style="margin-top:2vh">The Bridal <em>Collection</em></h2>
-    <div class="bg" id="bg"></div>
-  </section>
-
-  <section class="wrap" id="spot">
-    <p class="k">Spotlight</p>
-    <h2 class="sp" style="margin:2vh 0 8vh">Trend of the <em>Day</em></h2>
-    <div id="sk"></div>
-  </section>
-  <div class="tkw">
-    <div class="tk">
-      <div id="tk"></div>
+    <div class="mob-drawer-links">
+      <a href="#heroTrack">Home</a>
+      <a href="#six-moods">Six Moods</a>
+      <a href="#try-the-look">Try the Look</a>
+      <a href="#pick-a-silk">Pick a Style</a>
+      <a href="#the-rack">The Rack</a>
+      <a href="#muse-edit">The Style Edit</a>
+      <a href="#muse-film">Showroom Film</a>
+      <a href="#muse-reels">Style Reels</a>
+      <a href="#bridal">Bridal Collection</a>
+      <a href="#three-weaves">Three Styles, One Bundle</a>
+      <a href="shop.html">Full Catalogue</a>
+      <a href="contact.html">Visit the Store</a>
     </div>
   </div>
 
-  <section class="wrap lt">
-    <div>
-      <h2 class="sp">Latest <em>Trends</em></h2>
-      <p class="fu">Fresh stock arrives every week at Asritha — from the season’s organza and tissue sarees to girls’
-        party wear and festive kurtis.</p><a class="btn" href="https://wa.me/919866755488">See what’s new on
-        WhatsApp</a>
-    </div>
-    <div class="fu"><span class="cnt" data-n="9500">0</span>
-      <p style="font-size:20px">families follow us for fresh looks daily on <a
-          href="https://www.instagram.com/asrithafashionmallguntur/"
-          style="color:var(--m);font-weight:700;border-bottom:2px solid">@asrithafashionmallguntur</a></p>
-    </div>
-  </section>
+  <main>
+    <!-- 1. Scroll-Triggered Scrubbed Showroom Hero (strictly advances on scroll & reverses on backscroll) -->
+    <section id="heroTrack" class="hero-track" data-hero-progress="0" data-hero-frame="0" data-hero-beat="0">
+      <div class="hero-sticky">
+        <canvas id="heroCanvas" class="hero-canvas" width="1280" height="720" aria-label="Asritha Fashion Mall Guntur showroom scroll journey"></canvas>
+        <img id="heroFallbackImg" class="hero-fallback" src="assets/img/hero-frames/frame_001.webp" alt="Asritha Fashion Mall Showroom on Lakshmipuram Main Road, Guntur">
+        <div class="hero-vignette" aria-hidden="true"></div>
 
-  <section class="wrap" id="visit" style="padding-top:4vh">
-    <p class="k">Visit us</p>
-    <h2 class="sp" style="margin-top:2vh">Come feel the <em>fabric</em> in person</h2>
-    <div class="vs">
+        <!-- 5 Scroll-Driven Story Beats alternating corners -->
+        <div class="hero-beats-layer" id="heroBeatsLayer">
+          <!-- Beat 1: Bottom-Left -->
+          <div class="hero-beat beat-bottom-left is-active" data-beat="0">
+            <div class="hero-pill">
+              <span class="hero-pill-dot" aria-hidden="true"></span>
+              <span>LAKSHMIPURAM MAIN ROAD · GUNTUR · FAMILY FASHION</span>
+            </div>
+            <h1 class="hero-h1">Dressed for<br>Every Moment.</h1>
+            <p class="hero-lead">Trendy, quality, budget-friendly sarees, lehengas, kurtis &amp; kids wear curated for ladies, girls, and families in Guntur.</p>
+            <div class="hero-cta-row">
+              <a href="#try-the-look" class="btn-maroon">
+                <span>Try the Look</span>
+                <span class="btn-circle-white" aria-hidden="true">↗</span>
+              </a>
+              <a href="#the-rack" class="btn-ivory">
+                <span>Browse the Rack</span>
+                <span class="btn-circle-cream" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Beat 2: Bottom-Right -->
+          <div class="hero-beat beat-bottom-right" data-beat="1">
+            <h2 class="hero-story-h2">Step inside<br>Asritha Mall.</h2>
+            <p class="hero-story-sub">Racks of fresh festive arrivals, bridal drapes, and everyday kurtis under one roof.</p>
+          </div>
+
+          <!-- Beat 3: Top-Left -->
+          <div class="hero-beat beat-top-left" data-beat="2">
+            <h2 class="hero-story-h2">Crafted zari,<br>honest prices.</h2>
+            <p class="hero-story-sub">Boutique embroidery and rich fabrics from ₹799 to ₹4,999 — zero showroom markup.</p>
+          </div>
+
+          <!-- Beat 4: Bottom-Right -->
+          <div class="hero-beat beat-bottom-right" data-beat="3">
+            <h2 class="hero-story-h2">For ladies, girls<br>&amp; little royals.</h2>
+            <p class="hero-story-sub">From wedding mandap lehengas to breathable daily cottons and kids party gowns.</p>
+          </div>
+
+          <!-- Beat 5: Top-Left -->
+          <div class="hero-beat beat-top-left" data-beat="4">
+            <h2 class="hero-story-h2">Loved across<br>Guntur every day.</h2>
+            <p class="hero-story-sub">Opp. Hollywood–Bollywood Theatres · Open daily 10:00 AM to 9:30 PM.</p>
+          </div>
+        </div>
+
+        <!-- Subtle Scroll Cue (fades out once scrolling begins) -->
+        <div class="hero-scroll-hint" id="heroScrollHint">
+          <span>Scroll to step inside</span>
+          <span class="scroll-line" aria-hidden="true"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Six Moods — The Asritha Edit -->
+    <section id="six-moods" class="sec sec-moods">
+      <div class="container">
+        <div class="moods-head">
+          <div>
+            <div class="sec-kicker"><span class="kicker-line"></span> THE ASRITHA EDIT</div>
+            <h2 class="sec-h2">Six Moods. <span class="grad-maroon-gold">Family Fashion</span></h2>
+          </div>
+          <p class="moods-aside">Trendy, quality, budget-friendly.<br>Six curated worlds of ethnic &amp; festive style<br>for ladies, girls, and little ones in Guntur.</p>
+        </div>
+        <div class="moods-grid" id="sixMoodsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. Try the Look -->
+    <section id="try-the-look" class="sec sec-try">
+      <div class="try-layout">
+        <div class="try-stage-col" id="tryStageCol" data-solo="false">
+          <div class="try-head">
+            <div class="sec-kicker"><span class="kicker-line"></span> STYLED HEAD TO TOE</div>
+            <h2 class="sec-h2">Try the <span class="txt-maroon">Look.</span></h2>
+            <p class="try-sub">Six Asritha looks, styled head to toe. Tap a look to see the pieces.</p>
+          </div>
+
+          <button type="button" class="try-back-btn" id="tryBackBtn" aria-label="Back to all looks">← Back to all looks</button>
+
+          <div class="try-carousel" id="tryCarousel" tabindex="0" aria-label="Styled Asritha looks carousel">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="try-bar">
+            <button type="button" class="round-arrow" id="tryPrevBtn" aria-label="Previous look">←</button>
+            <div class="try-progress-wrap">
+              <div class="try-progress-track"><span class="try-progress-fill" id="tryProgressFill"></span></div>
+              <span class="try-counter" id="tryCounter">6 of 6 · Rose-Gold Lehenga Saree</span>
+              <span class="try-drag-hint">• Scroll or drag</span>
+            </div>
+            <button type="button" class="round-arrow" id="tryNextBtn" aria-label="Next look">→</button>
+          </div>
+        </div>
+
+        <aside class="try-panel" aria-label="Pieces in this look">
+          <div class="try-panel-head">
+            <h3>In this look</h3>
+            <span class="try-panel-meta" id="tryPiecesMeta">6 pieces</span>
+          </div>
+          <div class="try-pieces-list" id="tryPiecesList"></div>
+          <div class="try-bundle-foot">
+            <div class="try-bundle-top">
+              <div>
+                <div class="bundle-title">Complete the look</div>
+                <div class="bundle-sub">Bundle all 6 pieces · save 10%</div>
+              </div>
+              <div class="bundle-prices">
+                <span class="bundle-old" id="tryBundleOld">₹7,600</span>
+                <span class="bundle-final" id="tryBundleFinal">₹6,840</span>
+              </div>
+            </div>
+            <div class="try-bundle-actions">
+              <button type="button" class="btn-maroon full-w" id="tryAddBundleBtn">
+                <span>Add full look to bag</span>
+                <span class="btn-circle-white" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+                </span>
+              </button>
+              <button type="button" class="circle-outline-btn" id="tryWishLookBtn" aria-label="Save full look to wishlist">♡</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4. Pick a Style -->
+    <section id="pick-a-silk" class="sec sec-pick">
+      <div class="container">
+        <div class="pick-head">
+          <h2 class="sec-h2">Pick a <span class="txt-maroon">Style</span></h2>
+          <p class="pick-hint">Tilt a card, press it, feel the silhouette. Hit <span class="hint-plus">⊕</span> to drop an Asritha outfit into your bag.</p>
+        </div>
+      </div>
+
+      <div class="pick-arc-stage" id="pickArcStage">
+        <div class="pick-arc-track" id="pickArcTrack"></div>
+        <div class="pick-nav-controls">
+          <button type="button" class="round-arrow" id="pickPrevBtn" aria-label="Previous styles">←</button>
+          <span class="pick-drag-label">Drag or scroll the arc</span>
+          <button type="button" class="round-arrow" id="pickNextBtn" aria-label="Next styles">→</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 & 6. The Rack + Blur-in-Place Rack Detail Lift-Off -->
+    <section id="the-rack" class="sec sec-rack">
+      <div class="rack-backdrop-layer" id="rackBackdropLayer">
+        <div class="container">
+          <div class="rack-head">
+            <div class="sec-kicker center"><span class="kicker-line"></span> THE COLLECTION</div>
+            <h2 class="sec-h2">Every style, <span class="grad-gold-maroon">on the rail.</span></h2>
+          </div>
+
+          <div class="rack-filters" id="rackFilters" role="tablist" aria-label="Filter collection"></div>
+        </div>
+
+        <div class="rack-rail-stage" id="rackRailStage">
+          <div class="chrome-rod" aria-hidden="true">
+            <span class="rod-cap rod-cap-l"></span>
+            <span class="rod-cap rod-cap-r"></span>
+          </div>
+          <div class="rack-hangers" id="rackHangers"></div>
+        </div>
+
+        <div class="rack-hover-readout" id="rackHoverReadout">
+          <span class="readout-name" id="rackReadoutName">Hover a hanger to see the full dress · Click to lift off</span>
+          <span class="readout-price" id="rackReadoutPrice"></span>
+        </div>
+
+        <div class="container">
+          <div class="rack-foot-notes">
+            <span id="rackCountNote">EXPLORE THE COLLECTION · 9 PIECES</span>
+            <span>ASRITHA FASHION MALL · LAKSHMIPURAM MAIN ROAD, GUNTUR</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. In-Place Blur Lift-Off Detail View -->
+      <div class="rack-detail-overlay" id="rackDetailOverlay" aria-hidden="true" role="dialog" aria-label="Garment detail">
+        <button type="button" class="rack-detail-close" id="rackDetailClose">CLOSE <span>×</span></button>
+        <button type="button" class="rack-detail-nav nav-left" id="rackDetailPrev" aria-label="Previous piece">←</button>
+        <button type="button" class="rack-detail-nav nav-right" id="rackDetailNext" aria-label="Next piece">→</button>
+
+        <div class="rack-detail-center">
+          <div class="rack-detail-visual" id="rackDetailVisual">
+            <img id="rackDetailImg" src="assets/img/rail-real/rose-pink-lehenga-front.webp" alt="">
+          </div>
+
+          <div class="rack-detail-meta">
+            <h3 class="rack-detail-name" id="rackDetailName">ASRITHA ROSE-GOLD LEHENGA SAREE</h3>
+            <div class="rack-detail-price" id="rackDetailPrice">₹4,499.00</div>
+
+            <div class="rack-view-toggle" role="group" aria-label="View angle">
+              <button type="button" class="view-pill active" id="rackViewFront" data-view="front">FRONT</button>
+              <button type="button" class="view-pill" id="rackViewBack" data-view="back">SIDE</button>
+            </div>
+
+            <div class="rack-sizes" id="rackSizes" role="radiogroup" aria-label="Select size">
+              <button type="button" class="size-chip" data-size="XS">XS</button>
+              <button type="button" class="size-chip" data-size="S">S</button>
+              <button type="button" class="size-chip" data-size="M">M</button>
+              <button type="button" class="size-chip" data-size="L">L</button>
+              <button type="button" class="size-chip" data-size="XL">XL</button>
+            </div>
+
+            <div class="rack-detail-cta-row">
+              <button type="button" class="rack-add-btn" id="rackDetailAddBtn">SELECT A SIZE</button>
+              <button type="button" class="circle-outline-btn" id="rackDetailWishBtn" aria-label="Save to wishlist">♡</button>
+            </div>
+
+            <button type="button" class="rack-avail-link" id="rackAvailLink">SEE AVAILABILITY</button>
+            <div class="rack-avail-note" id="rackAvailNote"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. The Style Edit -->
+    <section id="muse-edit" class="sec sec-muse-edit">
+      <div class="hairline-marquee">
+        <div class="hairline-track">
+          <span>Ten looks. One family mall.</span><span class="dot">•</span>
+          <span>Trendy. Quality. Budget-friendly.</span><span class="dot">•</span>
+          <span>Sarees, lehengas, kurtis &amp; kids wear.</span><span class="dot">•</span>
+          <span>Lakshmipuram Main Road, Guntur.</span><span class="dot">•</span>
+          <span>Ten looks. One family mall.</span><span class="dot">•</span>
+          <span>Trendy. Quality. Budget-friendly.</span><span class="dot">•</span>
+          <span>Sarees, lehengas, kurtis &amp; kids wear.</span><span class="dot">•</span>
+          <span>Lakshmipuram Main Road, Guntur.</span><span class="dot">•</span>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="muse-edit-head">
+          <div>
+            <div class="sec-kicker"><span class="kicker-line"></span> THE ASRITHA EDIT</div>
+            <h2 class="sec-h2">Crafted for celebration. <span class="txt-maroon">Priced for joy.</span></h2>
+            <p class="muse-edit-sub">Ten customer-favourite ethnic looks from our Guntur showroom — bridal lehengas to breezy cottons.</p>
+          </div>
+          <div class="muse-edit-actions">
+            <button type="button" class="btn-maroon-sm" id="museEditCartBtn">View cart · <span class="bag-cnt">0</span></button>
+            <a href="shop.html" class="btn-outline-sm">Full Catalogue</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="muse-edit-marquee-wrap">
+        <div class="muse-edit-track" id="museEditTrack"></div>
+      </div>
+
+      <div class="hairline-marquee">
+        <div class="hairline-track reverse">
+          <span>Fresh arrivals every week.</span><span class="dot">•</span>
+          <span>Ladies, girls &amp; kids under one roof.</span><span class="dot">•</span>
+          <span>WhatsApp styling &amp; showroom reserve.</span><span class="dot">•</span>
+          <span>Open daily 10:00 AM – 9:30 PM.</span><span class="dot">•</span>
+          <span>Fresh arrivals every week.</span><span class="dot">•</span>
+          <span>Ladies, girls &amp; kids under one roof.</span><span class="dot">•</span>
+          <span>WhatsApp styling &amp; showroom reserve.</span><span class="dot">•</span>
+          <span>Open daily 10:00 AM – 9:30 PM.</span><span class="dot">•</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. The Showroom Film -->
+    <section id="muse-film" class="sec sec-muse-film">
+      <div class="container">
+        <div class="film-head">
+          <div class="sec-kicker center"><span class="kicker-line"></span> THE SHOWROOM FILM</div>
+          <h2 class="sec-h2">Feel the <span class="grad-maroon-gold">drape</span></h2>
+        </div>
+
+        <div class="film-triptych">
+          <div class="film-col film-col-up" aria-hidden="true">
+            <div class="film-col-track" id="filmColLeft"></div>
+          </div>
+
+          <div class="film-center-col">
+            <div class="film-frame-outer">
+              <span class="bracket b-tl" aria-hidden="true"></span>
+              <span class="bracket b-tr" aria-hidden="true"></span>
+              <span class="bracket b-bl" aria-hidden="true"></span>
+              <span class="bracket b-br" aria-hidden="true"></span>
+              <div class="film-frame-inner">
+                <video id="museFilmVideo" class="film-video" src="assets/video/video_no_watermark.mp4" poster="assets/img/hero-frames/frame_010.webp" muted loop playsinline autoplay preload="metadata"></video>
+                <button type="button" class="sound-pill" id="filmSoundBtn" aria-pressed="false">
+                  <span class="sound-ico" id="filmSoundIco" aria-hidden="true">🔇</span>
+                  <span id="filmSoundLabel">SOUND OFF</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="film-cta-wrap">
+              <a href="shop.html" class="btn-maroon">
+                <span>Explore Full Collection</span>
+                <span class="btn-circle-white" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="film-col film-col-down" aria-hidden="true">
+            <div class="film-col-track" id="filmColRight"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. The Style Reels (3D Curved Concave Cylinder Arc + Fullscreen Lightbox) -->
+    <section id="muse-reels" class="sec sec-reels">
+      <div class="container">
+        <div class="reels-head">
+          <div>
+            <div class="sec-kicker"><span class="kicker-line"></span> SHOWROOM REELS</div>
+            <h2 class="sec-h2">Style, <span class="grad-gold-maroon">in motion.</span></h2>
+          </div>
+          <div class="reels-head-right">
+            <p class="reels-sub">Five official Instagram Reels straight from our Lakshmipuram Main Road showroom. Tap the centre reel to watch the embedded Instagram Reel.</p>
+            <a class="reels-ig-link" href="https://www.instagram.com/asrithafashionmallguntur/reels/" target="_blank" rel="noopener">Follow @asrithafashionmallguntur on Instagram ↗</a>
+            <div class="reels-ctrl-group">
+              <button type="button" class="round-arrow" id="reelPrevBtn" aria-label="Previous reel">‹</button>
+              <button type="button" class="round-arrow" id="reelPauseBtn" aria-label="Pause reel rotation" aria-pressed="false">❚❚</button>
+              <button type="button" class="round-arrow" id="reelNextBtn" aria-label="Next reel">›</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reels-cylinder-stage" id="reelsStage" aria-label="Draggable 3D Asritha style reels carousel">
+        <div class="reels-cylinder-track" id="reelsTrack"></div>
+      </div>
+      <div class="carousel-3d-hint">Drag or swipe horizontally to rotate in 3D</div>
+    </section>
+
+    <!-- 10. The Bridal Collection (7-Card Draggable 3D Curved Arch Rainbow Fan) -->
+    <section id="bridal" class="sec sec-bridal">
+      <div class="container">
+        <div class="bridal-head">
+          <div class="sec-kicker center"><span class="kicker-line"></span> FOR THE MUHURTHAM AND EVERY CELEBRATION AFTER</div>
+          <h2 class="sec-h2">The Bridal <span class="txt-maroon">Collection</span></h2>
+        </div>
+      </div>
+
+      <div class="bridal-stage" id="bridalStage" aria-label="Draggable 3D bridal collection carousel">
+        <div class="bridal-fan" id="bridalFan"></div>
+      </div>
+
+      <div class="bridal-caption" id="bridalCaption">
+        <h3 class="bridal-name" id="bridalName">Rose-Gold Bridal Lehenga</h3>
+        <p class="bridal-note" id="bridalNote">Heavy sequin &amp; antique zari · signature Guntur bridal pick</p>
+        <div class="bridal-price" id="bridalPrice">₹4,499</div>
+        <div class="bridal-actions">
+          <button type="button" class="round-arrow" id="bridalPrevBtn" aria-label="Previous bridal piece">←</button>
+          <button type="button" class="btn-maroon" id="bridalAddBtn">
+            <span>Add to cart</span>
+          </button>
+          <button type="button" class="circle-outline-btn" id="bridalWishBtn" aria-label="Save bridal piece">♡</button>
+          <button type="button" class="round-arrow" id="bridalNextBtn" aria-label="Next bridal piece">→</button>
+        </div>
+        <div class="carousel-3d-hint">Drag or swipe the arch in 3D</div>
+      </div>
+    </section>
+
+    <!-- 11. Three Styles, One Weave -->
+    <section id="three-weaves" class="sec sec-weave">
+      <div class="container">
+        <div class="weave-header">
+          <div class="sec-kicker center"><span class="kicker-line"></span> FAMILY TRIO BUNDLE</div>
+          <h2 class="sec-h2">Three styles, <span class="grad-maroon-gold">one bundle.</span></h2>
+          <p class="weave-sub">Pick up to three Asritha favourites below to weave your custom festive trio — bundle three and save 10%.</p>
+        </div>
+      </div>
+
+      <div class="weave-loom-stage">
+        <svg id="weaveSvg" class="weave-svg" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMid slice" aria-label="Interactive three-strand style weave"></svg>
+
+        <div class="weave-hud-left" id="weaveSlotList"></div>
+        <div class="weave-hud-right">
+          <div class="weave-total-label">TRIO VALUE <span id="weaveSaveBadge" class="weave-save-tag"></span></div>
+          <div class="weave-total-price" id="weaveTotalPrice">₹0</div>
+          <button type="button" class="btn-maroon-sm" id="weaveAddTrioBtn" disabled>Select 1–3 styles</button>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="weave-controls">
+          <div class="weave-swatches" id="weaveSwatches" role="group" aria-label="Choose fabric swatches"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 12. Heritage Asritha Rounded Footer -->
+  <footer class="noolam-footer">
+    <div class="footer-top">
       <div>
-        <dl class="fu">
-          <div>
-            <dt>Address</dt>
-            <dd>Opp. Hollywood–Bollywood Theatres, Lakshmipuram Main Road, Guntur, Andhra Pradesh 522007</dd>
-          </div>
-          <div>
-            <dt>Call / WhatsApp</dt>
-            <dd>+91 98667 55488</dd>
-          </div>
-          <div>
-            <dt>Email</dt>
-            <dd>asrithafashionmall@gmail.com</dd>
-          </div>
-        </dl>
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn"
-            href="https://www.google.com/maps/search/?api=1&query=Asritha+Fashion+Mall+Lakshmipuram+Main+Road+Guntur">Get
-            Directions</a><a class="btn g" href="contact.html">Contact &amp; Appointments</a><a class="btn g"
-            href="https://wa.me/919866755488">WhatsApp Store</a></div>
+        <div class="footer-tagline">Guntur's home for celebration.<br><span class="txt-gold">Dressed for every moment.</span></div>
       </div>
-      <div class="mp fu">
-        <iframe title="Asritha Fashion Mall Location Map"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3829.280720825502!2d80.434381!3d16.308594499999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a4a75bb200458d9%3A0xfb85c1a196e01877!2sASRITHA%20FASHION%20MALL!5e0!3m2!1sen!2sin!4v1795876518289!5m2!1sen!2sin"
-          width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
-          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="footer-wordmark-wrap">
+        <img src="assets/img/logo-light.png" alt="Asritha Fashion Mall" class="footer-logo-img">
+        <div class="footer-wordmark-sub">LAKSHMIPURAM MAIN ROAD · GUNTUR</div>
       </div>
     </div>
-  </section>
 
-  <footer>
-    <div class="top">
-      <div><img class="fl-logo" alt="Asritha Fashion Mall logo">
-        <p>Trendy, quality and budget-friendly fashion for ladies, girls &amp; kids — plus home essentials — on
-          Lakshmipuram Main Road, Guntur.</p><a class="btn" href="https://wa.me/919866755488">WhatsApp Store</a>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>SHOP</h4>
+        <a href="#six-moods">Six Moods Edit</a>
+        <a href="#try-the-look">Try the Look</a>
+        <a href="#pick-a-silk">Pick a Style</a>
+        <a href="#the-rack">The Rack</a>
+        <a href="#bridal">Bridal Collection</a>
       </div>
-      <div class="cols">
-        <div>
-          <h5>Shop</h5>
-          <ul>
-            <li><a href="shop.html">All Collections</a></li>
-            <li><a href="shop.html?cat=ladies">Sarees &amp; Lehengas</a></li>
-            <li><a href="shop.html?mood=Festive">Festive Kurtis</a></li>
-            <li><a href="shop.html?cat=kids">Girls &amp; Kids</a></li>
-            <li><a href="shop.html?mood=Wedding">Bridal Wear</a></li>
-          </ul>
-        </div>
-        <div>
-          <h5>Store</h5>
-          <ul>
-            <li>Lakshmipuram Main Road</li>
-            <li>Guntur 522007</li>
-            <li><a href="tel:+919866755488">+91 98667 55488</a></li>
-            <li><a href="https://www.instagram.com/asrithafashionmallguntur/">Instagram</a></li>
-          </ul>
-        </div>
+      <div class="footer-col">
+        <h4>EXPLORE</h4>
+        <a href="#muse-edit">The Style Edit</a>
+        <a href="#muse-film">Showroom Film</a>
+        <a href="#muse-reels">Style in Motion</a>
+        <a href="#three-weaves">Family Trio Bundle</a>
+        <a href="about.html">About Asritha Mall</a>
+      </div>
+      <div class="footer-col">
+        <h4>VISIT US</h4>
+        <a href="contact.html">Opp. Hollywood–Bollywood Theatres</a>
+        <a href="contact.html">Lakshmipuram Main Rd, Guntur 522007</a>
+        <a href="tel:+919866755488">+91 98667 55488</a>
+        <a href="https://wa.me/919866755488" target="_blank" rel="noopener">WhatsApp Styling Help</a>
+      </div>
+      <div class="footer-col">
+        <h4>STORE</h4>
+        <a href="shop.html">Full Catalogue</a>
+        <a href="cart.html">Shopping Bag</a>
+        <a href="checkout.html">Order &amp; Store Pickup</a>
+        <a href="https://instagram.com/asrithafashionmallguntur" target="_blank" rel="noopener">@asrithafashionmallguntur</a>
+      </div>
+      <div class="footer-col footer-newsletter">
+        <h4>STAY UPDATED</h4>
+        <p>First look at festive drops, bridal arrivals, and Guntur showroom exclusives.</p>
+        <form class="newsletter-form" id="newsletterForm">
+          <input type="email" id="newsletterEmail" placeholder="Your email address" aria-label="Email address" required>
+          <button type="submit">Join</button>
+        </form>
+        <div class="newsletter-msg" id="newsletterMsg" aria-live="polite"></div>
       </div>
     </div>
-    <div class="bar"><span>© 2026 Asritha Fashion Mall, Guntur</span><a href="#top">Back to top ↑</a></div>
-    <div class="big">Asritha</div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Asritha Fashion Mall · Lakshmipuram Main Road, Guntur. Open daily 10:00 AM – 9:30 PM.</span>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
   </footer>
 
-  <div id="railQv" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Garment Quick View">
-    <div class="rqv-bg" id="rqvBg"></div>
-    <div class="rqv-rod" id="rqvRod"></div>
-    <div class="rqv-img" id="rqvImg"></div>
-    <button type="button" class="rqv-close" id="rqvClose" aria-label="Close quick view">Close ✕</button>
-    <div class="rqv-info" id="rqvInfo">
-      <p class="rqv-cnt" id="rqvCnt">01 / 20</p>
-      <h3 class="rqv-name" id="rqvName"></h3>
-      <p class="rqv-price" id="rqvPrice"></p>
-      <p id="rqvFab" style="font-size:13.5px;opacity:.74;margin:-8px 0 18px;line-height:1.45"></p>
-      <p class="rqv-slbl">Select Size</p>
-      <div class="rqv-sizes" id="rqvSizes"></div>
-      <button type="button" class="rqv-add" id="rqvAdd">Add to Bag</button>
-      <div class="rqv-meta">
-        <span id="rqvSub"></span>
-        <a id="rqvShopLink" href="shop.html">View in Shop ↗</a>
-      </div>
+  <!-- Persistent Fixed Bottom Ticker -->
+  <div class="bottom-ticker" aria-label="Showroom highlights">
+    <div class="ticker-track">
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>ASRITHA FASHION MALL</b> Lakshmipuram Main Road, Guntur</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>TRY THE LOOK</b> Styled head to toe · Save 10% on full sets</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>THE RACK</b> Hover to part · click to lift off</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>BRIDAL &amp; FESTIVE</b> Lehengas, Sarees, Kurtis &amp; Kids Wear</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>OPEN DAILY</b> 10:00 AM – 9:30 PM · +91 98667 55488</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>ASRITHA FASHION MALL</b> Lakshmipuram Main Road, Guntur</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>TRY THE LOOK</b> Styled head to toe · Save 10% on full sets</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>THE RACK</b> Hover to part · click to lift off</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>BRIDAL &amp; FESTIVE</b> Lehengas, Sarees, Kurtis &amp; Kids Wear</span>
+      <span class="tk-item"><i class="tk-diamond">◆</i> <b>OPEN DAILY</b> 10:00 AM – 9:30 PM · +91 98667 55488</span>
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <!-- Fullscreen Official Instagram Reel Lightbox -->
+  <div class="reel-lightbox" id="reelLightbox" aria-hidden="true" role="dialog" aria-label="Asritha official Instagram reel player">
+    <div class="rl-top">
+      <div class="rl-brand"><img src="assets/img/logo-light.png" alt="Asritha Fashion Mall" class="rl-logo-img"></div>
+      <div class="rl-top-acts">
+        <a class="rl-ig-link" id="rlIgOpenLink" href="https://www.instagram.com/asrithafashionmallguntur/" target="_blank" rel="noopener">Open on Instagram ↗</a>
+        <button type="button" class="rl-circle-btn" id="rlCloseBtn" aria-label="Close reel">×</button>
+      </div>
+    </div>
+
+    <div class="rl-stage">
+      <button type="button" class="rl-side-card rl-prev-card" id="rlPrevCard" aria-label="Previous reel">
+        <img id="rlPrevImg" src="assets/img/asritha-reels/reel-02.webp" alt="">
+      </button>
+
+      <div class="rl-center-wrap">
+        <div class="rl-center-card">
+          <iframe id="rlIgFrame" class="rl-ig-frame" src="about:blank" title="Asritha Fashion Mall Instagram Reel" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="rl-bottom-bar">
+          <div class="rl-bottom-info">
+            <div class="rl-kicker" id="rlKicker">BRIDAL &amp; PARTY · 10K SPECIAL</div>
+            <h3 class="rl-title" id="rlTitle">Bridal &amp; Lavender Lehengas</h3>
+            <p class="rl-caption" id="rlCaption"></p>
+          </div>
+          <div class="rl-foot">
+            <span class="rl-price" id="rlPrice">₹3,899</span>
+            <button type="button" class="btn-maroon-sm" id="rlAddBagBtn">Add to bag</button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" class="rl-side-card rl-next-card" id="rlNextCard" aria-label="Next reel">
+        <img id="rlNextImg" src="assets/img/asritha-reels/reel-04.webp" alt="">
+      </button>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="side-drawer" id="bagDrawer" aria-hidden="true" aria-label="Shopping bag">
+    <div class="drawer-head">
+      <h3>Your Bag <span class="drawer-cnt" id="bagDrawerCount">(0)</span></h3>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close bag">×</button>
+    </div>
+    <div class="drawer-body" id="bagDrawerBody"></div>
+    <div class="drawer-foot">
+      <div class="drawer-subtotal">
+        <span>Subtotal</span>
+        <strong id="bagDrawerTotal">₹0</strong>
+      </div>
+      <div class="drawer-foot-acts">
+        <a href="checkout.html" class="btn-maroon full-w">Proceed to Checkout</a>
+        <a href="cart.html" class="btn-outline-sm full-w">Open Full Bag Page</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Slide-Over Wishlist Drawer -->
+  <aside class="side-drawer" id="wishlistDrawer" aria-hidden="true" aria-label="Saved wishlist">
+    <div class="drawer-head">
+      <h3>Wishlist <span class="drawer-cnt" id="wishDrawerCount">(0)</span></h3>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close wishlist">×</button>
+    </div>
+    <div class="drawer-body" id="wishDrawerBody"></div>
+  </aside>
+
+  <!-- Subtle Floating Toast -->
+  <div class="noolam-toast" id="noolamToast" role="status" aria-live="polite"></div>
+
   <script src="assets/js/store.js"></script>
-  <script>
-    const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-    const W = 'https://wa.me/919866755488';
-    $$('img[alt="Asritha Fashion Mall"]').forEach(i => i.src = LOGO); $$('.fl-logo').forEach(i => i.src = LOGOL);
-    /* IMAGES: local scraped photos from Asritha Fashion Mall */
-    const IMG = {
-      'wedding': 'assets/img/wedding.jpg',
-      'festive': 'assets/img/festive.jpg',
-      'party': 'assets/img/party.jpg',
-      'everyday': 'assets/img/everyday.jpg',
-      'little-ones': 'assets/img/little-ones.jpg',
-      'bridal': 'assets/img/designer-lehenga-sarees.jpg',
-      'designer-lehenga-sarees': 'assets/img/designer-lehenga-sarees.jpg',
-      'anarkalis-gowns': 'assets/img/anarkalis-gowns.jpg',
-      'co-ord-sets': 'assets/img/co-ord-sets.jpg',
-      'embroidered-kurta-sets': 'assets/img/embroidered-kurta-sets.jpg',
-      'little-royals': 'assets/img/little-royals.jpg',
-      'kids-lehenga-choli': 'assets/img/kids-lehenga-choli.jpg',
-      'floral-party-frock': 'assets/img/floral-party-frock.jpg',
-      'pink-tulle-party-gown': 'assets/img/pink-tulle-party-gown.jpg',
-      'girls-co-ord-set': 'assets/img/girls-co-ord-set.jpg',
-      'embroidered-dress-materials': 'assets/img/embroidered-dress-materials.jpg',
-      '3-piece-suit-sets': 'assets/img/3-piece-suit-sets.jpg',
-      'cream-thread-work-kurtis': 'assets/img/cream-thread-work-kurtis.jpg',
-      'pastel-kurta-sets': 'assets/img/pastel-kurta-sets.jpg',
-      'printed-cotton-sarees': 'assets/img/printed-cotton-sarees.jpg',
-      'sharara-sets': 'assets/img/sharara-sets.jpg',
-      'lehenga-gowns': 'assets/img/wedding.jpg',
-      'anarkali-suits': 'assets/img/anarkali-suits.jpg',
-      'salwar-suits': 'assets/img/salwar-suits.jpg',
-      'rose-gold-lehenga-saree': 'assets/img/designer-lehenga-sarees.jpg',
-      'rani-pink-kurta-set': 'assets/img/embroidered-kurta-sets.jpg',
-      'blush-pink-embroidered-suit': 'assets/img/blush-pink-embroidered-suit.jpg'
-    };
-    const P = [['#9e4f1b', '#e6c3a5'], ['#5b4632', '#c8792c'], ['#f4d9a0', '#c8792c'], ['#d49a6a', '#5b4632'], ['#5b4632', '#f4d9a0'], ['#9e4f1b', '#f4d9a0']];
-    const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-    const ph = (t, i) => `<div class="ph ${IMG[slug(t)] ? 'has' : ''}" data-l="${t}" style="--a:${P[i % 6][0]};--b:${P[i % 6][1]};${IMG[slug(t)] ? `--img:url(${IMG[slug(t)]})` : ''}"></div>`;
-    const moods = [['Wedding', 'Pattu & Bridal'], ['Festive', 'Pooja & Pandaga'], ['Party', 'Gowns & Lehengas'], ['Everyday', 'Kurtis & Cottons'], ['Little Ones', 'Girls & Kids Wear'], ['Bridal', 'Sarees & Reception']];
-    const sig = [['Ladies', 'Designer Lehenga Sarees'], ['Ladies', 'Anarkalis & Gowns'], ['Ladies', 'Co-ord Sets'], ['Ladies', 'Embroidered Kurta Sets'], ['Ladies', '3-Piece Suit Sets'], ['Kids', 'Little Royals']];
-    const arr = [['Kids Lehenga Choli', 'Girls · Festive', 'kids', 'NEW'], ['Floral Party Frock', 'Girls · Party', 'kids'], ['Pink Tulle Party Gown', 'Girls · Party', 'kids best', 'BESTSELLER'], ['Girls’ Co-ord Set', 'Girls · Casual', 'kids', 'NEW'], ['Embroidered Dress Materials', 'Ladies · Offer in store', 'ladies'], ['3-Piece Suit Sets', 'Ladies · Offer in store', 'ladies best', 'BESTSELLER'], ['Cream Thread-work Kurtis', 'Ladies · New', 'ladies', 'NEW'], ['Pastel Kurta Sets', 'Ladies · Trending', 'ladies'], ['Designer Lehenga Sarees', 'Ladies · Bridal', 'ladies best', 'BESTSELLER'], ['Anarkali Suits', 'Ladies · Party', 'ladies'], ['Sharara Sets', 'Ladies · Festive', 'ladies']];
-    const bridal = [['Printed Cotton Sarees', 'Festive Sarees'], ['Sharara Sets', 'Party Wear'], ['Lehenga & Gowns', 'Reception'], ['Designer Lehenga Sarees', 'Bridal Silk'], ['Anarkali Suits', 'Engagement'], ['Salwar Suits', 'Family Functions']];
-    const spot = [['Rose-Gold Lehenga Saree', 'Bridal & Reception', 'Heavy sequin and thread embroidery with a pre-draped dupatta — a showstopper for engagements, receptions and wedding functions.', '#fffdf9'], ['Rani Pink Kurta Set', 'Festive Wear', 'Rich rani pink with silver thread and mirror work, paired with a matching dupatta — easy elegance for poojas and family functions.', '#f4d9a0'], ['Blush Pink Embroidered Suit', 'Party Wear', 'Soft blush pink with tonal embroidery on the yoke — a graceful pick for evening functions and celebrations.', '#efe2d3']];
-    const trend = ['Embroidered Dress Materials', '3-Piece Suit Sets', 'Cream Thread-work Kurtis', 'Pastel Kurta Sets'];
-
-    $('.tr').innerHTML = moods.map((m, i) => `<a class="mc" href="shop.html?mood=${encodeURIComponent(m[0])}">${ph(m[0], i)}<div><p class="k">${m[1]}</p><h3>${m[0]}</h3></div></a>`).join('');
-    $('#sg').innerHTML = sig.map((s, i) => `<a class="rw fu" href="product.html?slug=${encodeURIComponent(slug(s[1]))}" data-i="${i}" data-t="${s[1]}"><span>${s[0]}</span><h3>${s[1]}</h3><b>↗</b></a>`).join('');
-    $('#bg').innerHTML = bridal.map((b, i) => `<a class="bc" href="product.html?slug=${encodeURIComponent(slug(b[0]))}" data-s="${[1, 2, 1.4][i % 3]}">${ph(b[0], i + 2)}<h3>${b[0]}</h3><p>${b[1]}</p></a>`).join('');
-    $('#sk').innerHTML = spot.map((s, i) => { const sl = slug(s[0]); return `<article class="sk" style="background:${s[3]}">${ph(s[0], i * 2)}<div><p class="k" style="color:var(--m)">${s[1]}</p><h3>${s[0]}</h3><p>${s[2]}</p><div style="display:flex;gap:10px;flex-wrap:wrap;padding:0"><a class="btn" href="product.html?slug=${encodeURIComponent(sl)}">View Design</a><button type="button" class="btn g js-add" data-slug="${sl}">Add to Bag</button></div></div></article>`; }).join('');
-    $('#tk').innerHTML = [...trend, 'Shop Now ↗', ...trend, 'Shop Now ↗'].map(t => `<span>${t} ✦</span>`).join('');
-    const card = (a, i) => { const sl = slug(a[0]), prod = Asritha.getProduct(sl); return `<article class="pc"><a class="pw" style="display:block;margin-top:0;border:0" href="product.html?slug=${encodeURIComponent(sl)}">${ph(a[0], i)}${a[3] ? `<b class="bd">${a[3]}</b>` : ''}</a><h4><a href="product.html?slug=${encodeURIComponent(sl)}">${a[0]}</a></h4><p>${a[1]}</p><div class="pr-row"><span class="price">${Asritha.formatINR(prod.price)}</span>${prod.oldPrice > prod.price ? `<span class="old">${Asritha.formatINR(prod.oldPrice)}</span>` : ''}</div><div class="act-row"><button type="button" class="btn sm js-add" style="background:var(--k)" data-slug="${sl}">Add to Bag</button><a class="link-a" href="product.html?slug=${encodeURIComponent(sl)}">Details</a></div></article>`; };
-    function show(c) { $('#gr').innerHTML = arr.map((a, i) => [a, i]).filter(x => x[0][2].split(' ').includes(c)).map(x => card(...x)).join(''); gsap.from('#gr .pc', { y: 70, opacity: 0, scale: .94, stagger: .08, duration: .9, ease: 'power3.out' }); ScrollTrigger.refresh() }
-    $$('.tb button').forEach(b => b.onclick = () => { $$('.tb button').forEach(x => x.classList.toggle('on', x == b)); show(b.dataset.c) });
-    Asritha.initChromeOnly('home');
-    Asritha.Cart.syncUI();
-
-    /* word-mask text splitter */
-    function sp(n) { [...n.childNodes].forEach(c => { if (c.nodeType == 3) { const f = document.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach(t => { if (!t.trim()) { f.append(t); return } const o = document.createElement('span'), i = document.createElement('span'); o.className = 'o'; i.className = 'i'; i.textContent = t; o.append(i); f.append(o) }); c.replaceWith(f) } else sp(c) }) }
-    $$('.sp').forEach(e => { sp(e); gsap.set($$('.i', e), { yPercent: 118 }); e.style.visibility = 'visible' });
-
-    history.scrollRestoration = 'manual'; scrollTo(0, 0);
-    gsap.registerPlugin(ScrollTrigger);
-    const L = new Lenis({ lerp: .085 }); L.stop(); L.on('scroll', ScrollTrigger.update); gsap.ticker.add(t => L.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
-    $$('a[href^="#"]').forEach(a => a.onclick = e => { const t = $(a.getAttribute('href')); if (t) { e.preventDefault(); L.scrollTo(t) } });
-    gsap.set('nav', { yPercent: -200 }); gsap.set('.fl2', { scale: .7 });
-
-    /* HERO: image-sequence on canvas, scrubbed by scroll */
-    const cv = $('#cv'), cx = cv.getContext('2d'), frames = []; let cw, ch, fi = 0, tgtF = 0, zm = 1, zt = 1, lastF = -1, lastZ = -1;
-    function fit() { const d = Math.min(devicePixelRatio || 1, 1.5); cw = cv.width = Math.round(innerWidth * d); ch = cv.height = Math.round(innerHeight * d); lastF = -1 }
-    addEventListener('resize', fit); fit();
-    function draw(f, z) {
-      const n = frames.length; if (!n) return; const i = Math.min(Math.floor(f), n - 1), a = f - i;
-      const one = (im, al) => { if (!im || !im.naturalWidth) return; const s = Math.max(cw / im.naturalWidth, ch / im.naturalHeight) * z, w = im.naturalWidth * s, h = im.naturalHeight * s; cx.globalAlpha = al; cx.drawImage(im, (cw - w) / 2, (ch - h) / 2, w, h) };
-      one(frames[i], 1); if (a > .03) one(frames[i + 1], a)
-    }
-    gsap.ticker.add((t, dt) => { const k = 1 - Math.exp(-dt / 100); fi += (tgtF - fi) * k; zm += (zt - zm) * k; if (Math.abs(fi - lastF) > .003 || Math.abs(zm - lastZ) > .0005) { draw(fi, zm); lastF = fi; lastZ = zm } });
-    gsap.timeline({ scrollTrigger: { trigger: '#hero', start: 'top top', end: '+=520%', pin: true, anticipatePin: 1, scrub: true, onUpdate: s => { const p = s.progress; tgtF = Math.min(p / .7, 1) * Math.max(frames.length - 1, 0); zt = 1 + Math.max(0, p - .5) * .5 } } })
-      .to('.pr', { scaleX: 1, duration: 1, ease: 'none' }, 0)
-      .to('.a', { autoAlpha: 0, y: -70, duration: .07, ease: 'power2.in' }, .08)
-      .fromTo('.b', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: .08, ease: 'power2.out' }, .2).to('.b', { autoAlpha: 0, y: -50, duration: .08, ease: 'power2.in' }, .46)
-      .fromTo('.c', { clipPath: 'circle(0% at 50% 56%)' }, { clipPath: 'circle(80% at 50% 56%)', duration: .2, ease: 'power2.inOut' }, .62)
-      .fromTo('.c .wl', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .07 }, .76)
-      .fromTo('.c .lgo2', { clipPath: 'inset(0 100% 0 0)', scale: .92 }, { clipPath: 'inset(0 0% 0 0)', scale: 1, duration: .12, ease: 'power3.out' }, .78)
-      .fromTo('.c .tg', { y: 30, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .06 }, .88)
-      .to({}, { duration: .06 }, .94);
-
-    /* scroll effects */
-    gsap.to('#sb', { scaleX: 1, ease: 'none', scrollTrigger: { scrub: .3, start: 0, end: 'max' } });
-    $$('.sp:not(.hi)').forEach(e => ScrollTrigger.create({ trigger: e, start: 'top 85%', once: true, onEnter: () => gsap.to($$('.i', e), { yPercent: 0, stagger: .07, duration: 1.2, ease: 'expo.out' }) }));
-    ScrollTrigger.batch('.fu', { start: 'top 90%', once: true, onEnter: b => gsap.fromTo(b, { y: 60, opacity: 0 }, { y: 0, opacity: 1, stagger: .12, duration: 1, ease: 'power3.out' }) });
-    $$('.mq .row').forEach((r, i) => gsap.fromTo(r, { xPercent: i ? -35 : 0 }, { xPercent: i ? 0 : -35, ease: 'none', scrollTrigger: { trigger: '.mq', start: 'top bottom', end: 'bottom top', scrub: .5 } }));
-    const tr = $('.tr'); gsap.to(tr, { x: () => -(tr.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#moods', start: 'top top', end: () => '+=' + tr.scrollWidth, pin: true, scrub: 1, invalidateOnRefresh: true } });
-    $$('.bc').forEach(e => { const s = +e.dataset.s; gsap.fromTo(e, { y: s * 70 }, { y: -s * 70, ease: 'none', scrollTrigger: { trigger: e, start: 'top bottom', end: 'bottom top', scrub: true } }) });
-    const sk = $$('.sk'); sk.slice(0, -1).forEach((e, i) => gsap.to(e, { scale: .92, rotate: -1.5, ease: 'none', scrollTrigger: { trigger: sk[i + 1], start: 'top 80%', end: 'top 12%', scrub: true } }));
-    gsap.fromTo('.big', { yPercent: 55 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: 'footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
-    $$('.cnt').forEach(e => { const o = { v: 0 }; ScrollTrigger.create({ trigger: e, start: 'top 85%', once: true, onEnter: () => gsap.to(o, { v: +e.dataset.n, duration: 2.4, ease: 'power2.out', onUpdate: () => e.textContent = Math.round(o.v).toLocaleString('en-IN') + '+' }) }) });
-
-    /* collection hover: floating arch image */
-    const f = $('.fl2'), fx = gsap.quickTo(f, 'x', { duration: .5, ease: 'power3' }), fy = gsap.quickTo(f, 'y', { duration: .5, ease: 'power3' });
-    $$('.rw').forEach(r => { r.onmouseenter = () => { const i = +r.dataset.i, t = r.dataset.t, u = IMG[slug(t)]; f.style.setProperty('--a', P[i][0]); f.style.setProperty('--b', P[i][1]); f.style.setProperty('--img', u ? `url(${u})` : ''); f.classList.toggle('has', !!u); gsap.to(f, { opacity: 1, scale: 1, duration: .4 }) }; r.onmouseleave = () => gsap.to(f, { opacity: 0, scale: .7, duration: .4 }); r.onmousemove = e => { fx(e.clientX + 40); fy(e.clientY - 160) } });
-
-    /* cursor + magnetic buttons */
-    if (matchMedia('(pointer:fine)').matches) { const c = $('.cu'), x = gsap.quickTo(c, 'x', { duration: .25 }), y = gsap.quickTo(c, 'y', { duration: .25 }); addEventListener('mousemove', e => { x(e.clientX); y(e.clientY) }); document.addEventListener('mouseover', e => c.classList.toggle('h', !!e.target.closest('a,button'))) }
-    $$('.btn').forEach(b => { b.onmousemove = e => { const r = b.getBoundingClientRect(); gsap.to(b, { x: (e.clientX - r.left - r.width / 2) * .3, y: (e.clientY - r.top - r.height / 2) * .4, duration: .4 }) }; b.onmouseleave = () => gsap.to(b, { x: 0, y: 0, duration: .7, ease: 'elastic.out(1,.4)' }) });
-
-    /* preloader -> doors open */
-    show('kids'); gsap.to('.lgo', { clipPath: 'inset(0 0% 0 0)', duration: 1.5, ease: 'expo.inOut', delay: .2 });
-    let N = 0, done = 0, wi = 0, go = 0, disp = 0; const pr = { v: 0 };
-    const fs = document.createElement('script'); fs.src = 'frames.js';
-    fs.onload = () => { N = FRAMES.length; FRAMES.forEach((s, i) => { const im = new Image(); im.onload = im.onerror = () => done++; im.src = s; frames[i] = im }) };
-    fs.onerror = () => { N = -1; const d = document.createElement('div'); d.style.cssText = 'position:fixed;z-index:200;left:50%;bottom:20px;transform:translateX(-50%);background:#fffdf9;color:#9e4f1b;padding:12px 20px;border-radius:12px;font-weight:600'; d.textContent = 'frames.js not found — keep it in the same folder as index.html'; document.body.append(d) };
-    document.head.append(fs);
-    gsap.to(pr, { v: 1, duration: 2.6, ease: 'power2.inOut' });
-    function tick(t, dt) {
-      const real = N > 0 ? done / N : (N < 0 ? 1 : 0);
-      const cap = N !== 0 ? Math.min(pr.v, real) : Math.min(0.18, pr.v * 0.22);
-      const k = 1 - Math.exp(-(dt || 16) / 220);
-      disp += (cap - disp) * k;
-      if (real >= 1 && pr.v >= 1 && disp > 0.994) disp = 1;
-      const x = Math.max(0, Math.min(1, disp));
-      $('#pc').textContent = Math.round(x * 100);
-      gsap.set('.ln i', { scaleX: x });
-      const w = Math.min(4, Math.floor(x * 5));
-      if (w != wi) { wi = w; gsap.to('.wd span', { yPercent: -20 * w, duration: .7, ease: 'expo.out' }) }
-      if (x >= 1 && real >= 1) { gsap.ticker.remove(tick); setTimeout(intro, 300) }
-    }
-    gsap.ticker.add(tick);
-    function intro() {
-      if (go++) return; fit(); draw(0, 1);
-      gsap.timeline({ onComplete: () => { $('#ld').remove(); gsap.set('#cv', { clearProps: 'transform' }) } })
-        .to('.lc,.ln,#pc,.bl', { opacity: 0, y: -24, duration: .55, ease: 'power2.in' })
-        .to('.dl', { xPercent: -101, duration: 1.6, ease: 'expo.inOut' }, .5).to('.dr', { xPercent: 101, duration: 1.6, ease: 'expo.inOut' }, .5)
-        .fromTo('#cv', { scale: 1.2 }, { scale: 1, duration: 2.4, ease: 'expo.out' }, .5)
-        .to('nav', { yPercent: 0, duration: 1.1, ease: 'expo.out' }, 1.4)
-        .to('.a .i', { yPercent: 0, stagger: .07, duration: 1.3, ease: 'expo.out' }, 1.2)
-        .from('.a .k,.a .sub,.a .btns', { y: 30, opacity: 0, stagger: .12, duration: 1, ease: 'power3.out' }, 1.5);
-      L.start(); ScrollTrigger.refresh(); setTimeout(() => ScrollTrigger.refresh(), 900)
-    }
-    setTimeout(() => { if (N == 0) intro() }, 20000);
-    addEventListener('load', () => ScrollTrigger.refresh()); document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
-
-    /* BOUTIQUE RAIL SHOWCASE */
-    (function initBoutiqueRail() {
-      const sec = $('#railSec'), zone = $('#railZone'), svg = $('#railSvg'), itemsWrap = $('#railItems');
-      const curNameEl = $('#railCurName'), curPriceEl = $('#railCurPrice'), thumbEl = $('#railThumb'), hintEl = $('#railHint');
-      const prevBtn = $('#railPrev'), nextBtn = $('#railNext');
-      const qv = $('#railQv'), qvBg = $('#rqvBg'), qvRod = $('#rqvRod'), qvImg = $('#rqvImg'), qvInfo = $('#rqvInfo');
-      const qvClose = $('#rqvClose'), qvCnt = $('#rqvCnt'), qvName = $('#rqvName'), qvPrice = $('#rqvPrice');
-      const qvFab = $('#rqvFab'), qvSub = $('#rqvSub'), qvShopLink = $('#rqvShopLink'), qvSizesEl = $('#rqvSizes'), qvAdd = $('#rqvAdd');
-      if (!sec || !zone || !svg || !itemsWrap || !qv) return;
-
-      const ADULT_SIZES = ['S', 'M', 'L', 'XL', '2XL'];
-      const CATALOG_META = [
-        {
-          id: 'lilac-cape-lehenga',
-          name: 'Lilac Sequined Cape Lehenga',
-          price: 3499,
-          oldPrice: 4499,
-          color: 'Soft Lilac',
-          sub: 'Ladies · Reception Lehenga',
-          slug: 'anarkalis-gowns',
-          sizes: ADULT_SIZES,
-          fabric: 'Hand-embellished lilac net lehenga with sheer draped cape sleeves and scalloped sequin hem.',
-          side: { img: 'assets/img/rail-real/lilac-cape-lehenga-side.webp', w: 345, h: 760, hookX: 178 },
-          front: { img: 'assets/img/rail-real/lilac-cape-lehenga-front.webp', w: 486, h: 760, hookX: 244 }
-        },
-        {
-          id: 'champagne-zari-kurta',
-          name: 'Champagne Zari Kurta Set',
-          price: 2199,
-          oldPrice: 2799,
-          color: 'Champagne Gold',
-          sub: 'Ladies · Festive Trending',
-          slug: 'pastel-kurta-sets',
-          sizes: ADULT_SIZES,
-          fabric: 'Metallic champagne gold zari kurta & palazzo set paired with a scalloped organza dupatta.',
-          side: { img: 'assets/img/rail-real/champagne-zari-kurta-side.webp', w: 220, h: 760, hookX: 109 },
-          front: { img: 'assets/img/rail-real/champagne-zari-kurta-front.webp', w: 415, h: 760, hookX: 218 }
-        },
-        {
-          id: 'rani-zari-sharara',
-          name: 'Rani Zari Sharara Set',
-          price: 2899,
-          oldPrice: 3699,
-          color: 'Rani Pink',
-          sub: 'Ladies · Festive Sharara',
-          slug: 'embroidered-kurta-sets',
-          sizes: ADULT_SIZES,
-          fabric: 'Rich rani pink georgette kurta heavily embroidered in antique zari with flared sharara & dupatta.',
-          side: { img: 'assets/img/rail-real/rani-zari-sharara-side.webp', w: 193, h: 760, hookX: 86 },
-          front: { img: 'assets/img/rail-real/rani-zari-sharara-front.webp', w: 363, h: 760, hookX: 187 }
-        },
-        {
-          id: 'rose-pink-lehenga',
-          name: 'Rose-Pink Zari Lehenga Set',
-          price: 3299,
-          oldPrice: 4199,
-          color: 'Dusty Rose',
-          sub: 'Ladies · Bridal & Festive',
-          slug: 'anarkalis-gowns',
-          sizes: ADULT_SIZES,
-          fabric: 'Hand-embroidered dusty rose silk-blend lehenga with scalloped zari hem and sheer net dupatta.',
-          side: { img: 'assets/img/rail-real/rose-pink-lehenga-side.webp', w: 279, h: 760, hookX: 147 },
-          front: { img: 'assets/img/rail-real/rose-pink-lehenga-front.webp', w: 477, h: 760, hookX: 238 }
-        }
-      ];
-
-      const readyPromises = CATALOG_META.flatMap(m => [m.side.img, m.front.img].map(src => {
-        const im = new Image();
-        im.src = src;
-        return im.decode ? im.decode().catch(() => { }) : new Promise(r => { im.onload = im.onerror = r; });
-      }));
-
-      const ORDER = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3];
-      const TAG_ANGLES = [-5, 4, -3, 6, -4, 3, -6, 4, -3, 5];
-      const SPREAD = [0, 56, 28, 11, 0];
-      const isTouch = matchMedia('(hover: none)').matches;
-      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (isTouch) hintEl.querySelector('span').textContent = 'Tap a piece · tap again to look closer';
-
-      let ru = 1, railW = 1440, railTop = 76, sag = 70, gap = 126, gs = .46, startX = 118, maxScroll = 0;
-      let target = 0, cur = 0, vel = 0, hovIdx = -1, hiddenIdx = -1, introDone = false;
-      let dragging = false, moved = false, dragStartX = 0, dragStartTarget = 0, lastMoveX = 0, lastMoveT = 0, releaseVel = 0;
-      let activeQvIdx = -1, selSize = 'M', qvToken = 0, addingBusy = false;
-      const fmtINR = n => '₹' + n.toLocaleString('en-IN');
-      const sizeFace = (el, face, scale) => {
-        el.style.width = (face.w * scale) + 'px';
-        el.style.height = (face.h * scale) + 'px';
-        el.style.left = (-(face.hookX * scale)) + 'px';
-      };
-
-      const pieces = ORDER.map((k, i) => {
-        const meta = CATALOG_META[k], priceText = fmtINR(meta.price);
-        const el = document.createElement('div');
-        el.className = 'rg';
-        el.innerHTML =
-          `<div class="r-drop"><div class="r-sway"><div class="r-lift">` +
-          `<img class="r-face r-face-side" alt="${meta.name}" decoding="async">` +
-          `<img class="r-face r-face-front" alt="${meta.name} front view" decoding="async">` +
-          `<div class="r-tag" style="transform:rotate(${TAG_ANGLES[i % 10]}deg)"><span>${priceText}</span></div>` +
-          `</div></div><div class="r-shadow"></div><button type="button" class="r-hit" aria-label="${meta.name}, ${priceText}"></button></div>`;
-        const sideEl = el.querySelector('.r-face-side');
-        const frontEl = el.querySelector('.r-face-front');
-        sideEl.src = meta.side.img;
-        frontEl.src = meta.front.img;
-        itemsWrap.appendChild(el);
-        const p = {
-          i, k, meta, el,
-          drop: el.querySelector('.r-drop'),
-          sway: el.querySelector('.r-sway'),
-          face: sideEl,
-          faceSide: sideEl,
-          faceFront: frontEl,
-          shadow: el.querySelector('.r-shadow'),
-          hit: el.querySelector('.r-hit'),
-          a: 0, av: 0, off: 0
-        };
-        p.hit.addEventListener('mouseenter', () => { if (!isTouch && !dragging && !addingBusy) setHov(i); });
-        p.hit.addEventListener('mouseleave', () => { if (!isTouch && hovIdx === i) setHov(-1); });
-        p.hit.addEventListener('click', () => {
-          if (moved) return;
-          if (isTouch && hovIdx !== i) { setHov(i); return; }
-          openQuickView(i);
-        });
-        return p;
-      });
-
-      function setHov(idx) {
-        if (hovIdx >= 0 && pieces[hovIdx]) pieces[hovIdx].el.classList.remove('hov');
-        hovIdx = idx;
-        if (idx >= 0 && pieces[idx]) {
-          pieces[idx].el.classList.add('hov');
-          curNameEl.textContent = `${pieces[idx].meta.name} · ${pieces[idx].meta.sub}`;
-          curPriceEl.textContent = fmtINR(pieces[idx].meta.price);
-          sec.classList.add('has-hov');
-        } else {
-          sec.classList.remove('has-hov');
-        }
-      }
-
-      const railY = x => {
-        const t = (x - railW * 0.5) / (railW * 0.5 || 1);
-        return (railTop + sag * (1 - t * t)) * ru;
-      };
-
-      function drawRailSvg() {
-        const w = zone.clientWidth || innerWidth, h = zone.clientHeight || 575;
-        railW = w;
-        svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-        const y0 = railY(0), ym = railY(w * 0.5), yc = 2 * ym - y0;
-        svg.innerHTML =
-          `<defs><linearGradient id="railGoldGrad" x1="0%" y1="0%" x2="0%" y2="100%">` +
-          `<stop offset="0%" stop-color="#FFF2B8"/><stop offset="45%" stop-color="#E2B44E"/><stop offset="100%" stop-color="#8B6321"/>` +
-          `</linearGradient></defs>` +
-          `<path d="M0 ${y0 + 4 * ru} Q ${w * 0.5} ${yc + 4 * ru} ${w} ${y0 + 4 * ru}" fill="none" stroke="rgba(36,25,20,.11)" stroke-width="${3.2 * ru}"/>` +
-          `<path d="M0 ${y0} Q ${w * 0.5} ${yc} ${w} ${y0}" fill="none" stroke="url(#railGoldGrad)" stroke-width="${5.4 * ru}" stroke-linecap="round"/>` +
-          `<path d="M0 ${y0 - 1.3 * ru} Q ${w * 0.5} ${yc - 1.3 * ru} ${w} ${y0 - 1.3 * ru}" fill="none" stroke="rgba(255,250,228,.88)" stroke-width="${1.2 * ru}" stroke-linecap="round"/>`;
-      }
-
-      function computeLayout() {
-        const w = zone.clientWidth || innerWidth;
-        if (!w || !innerHeight) return;
-        const cs = getComputedStyle(sec);
-        railTop = parseFloat(cs.getPropertyValue('--rail-top')) || 76;
-        sag = parseFloat(cs.getPropertyValue('--rail-sag')) || 70;
-        gap = parseFloat(cs.getPropertyValue('--rail-gap')) || 126;
-        gs = parseFloat(cs.getPropertyValue('--rail-gs')) || .68;
-        startX = parseFloat(cs.getPropertyValue('--rail-start')) || 118;
-
-        ru = w <= 820 ? Math.min(Math.max(w / 390, 0.85), 1.35) : Math.min(Math.max(w / 1440, 0.72), 1.06);
-        sec.style.setProperty('--ru', ru + 'px');
-
-        const s = gs * ru;
-        pieces.forEach(p => {
-          sizeFace(p.faceSide, p.meta.side, s);
-          sizeFace(p.faceFront, p.meta.front, s);
-          const fh = p.meta.side.h * s;
-          const sw = 118 * (gs / 0.46) * ru, sh = 16 * ru;
-          p.shadow.style.width = sw + 'px';
-          p.shadow.style.height = sh + 'px';
-          p.shadow.style.top = (fh + 4 * ru) + 'px';
-          p.hit.style.width = (gap * ru) + 'px';
-          p.hit.style.height = fh + 'px';
-        });
-
-        drawRailSvg();
-        maxScroll = Math.max(0, (2 * startX + (ORDER.length - 1) * gap) * ru - w);
-        target = Math.max(0, Math.min(maxScroll, target));
-        cur = Math.max(0, Math.min(maxScroll, cur));
-        if (activeQvIdx >= 0) positionQuickView(true);
-      }
-
-      function triggerIntro() {
-        if (introDone) return;
-        introDone = true;
-        sec.classList.remove('rail-wait');
-        if (reducedMotion) return;
-        Promise.all(readyPromises).then(() => {
-          pieces.forEach((p, i) => {
-            if (p.drop.animate) {
-              p.drop.animate([
-                { transform: `translateY(${-42 * ru}px)`, opacity: 0, filter: 'blur(6px)' },
-                { transform: 'none', opacity: 1, filter: 'blur(0px)' }
-              ], { duration: 620, delay: i * 55, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' });
-            }
-            setTimeout(() => { p.av += (i % 2 === 0 ? 1.5 : -1.5); }, i * 55 + 360);
-          });
-        });
-      }
-
-      if (window.ScrollTrigger) {
-        ScrollTrigger.create({ trigger: sec, start: 'top 82%', once: true, onEnter: triggerIntro });
-      } else if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(e => { if (e[0].isIntersecting) { triggerIntro(); io.disconnect(); } }, { threshold: 0.15 });
-        io.observe(sec);
-      } else {
-        triggerIntro();
-      }
-      setTimeout(() => {
-        const r = sec.getBoundingClientRect();
-        if (!introDone && r.top < innerHeight * 1.1) triggerIntro();
-      }, 1600);
-
-      zone.addEventListener('wheel', e => {
-        if (activeQvIdx >= 0) return;
-        const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
-        if (!horizontal) return;
-        e.preventDefault();
-        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-        target = Math.max(0, Math.min(maxScroll, target + delta * 0.9));
-      }, { passive: false });
-
-      zone.addEventListener('pointerdown', e => {
-        if (e.button !== 0 || activeQvIdx >= 0) return;
-        dragging = true;
-        moved = false;
-        dragStartX = e.clientX;
-        dragStartTarget = target;
-        lastMoveX = e.clientX;
-        lastMoveT = performance.now();
-        releaseVel = 0;
-        zone.classList.add('grabbing');
-      });
-
-      addEventListener('pointermove', e => {
-        if (!dragging) return;
-        const dx = e.clientX - dragStartX;
-        if (Math.abs(dx) > 6) {
-          moved = true;
-          if (hovIdx >= 0) setHov(-1);
-        }
-        const now = performance.now(), dt = Math.max(1, now - lastMoveT);
-        releaseVel = (e.clientX - lastMoveX) / dt;
-        lastMoveX = e.clientX;
-        lastMoveT = now;
-        target = Math.max(0, Math.min(maxScroll, dragStartTarget - dx * 1.15));
-      });
-
-      const endDrag = () => {
-        if (!dragging) return;
-        dragging = false;
-        zone.classList.remove('grabbing');
-        if (moved) target = Math.max(0, Math.min(maxScroll, target - releaseVel * 260));
-        setTimeout(() => { moved = false; }, 40);
-      };
-      addEventListener('pointerup', endDrag);
-      addEventListener('pointercancel', endDrag);
-
-      const stepRail = dir => {
-        target = Math.max(0, Math.min(maxScroll, target + dir * gap * ru * 2.2));
-      };
-      prevBtn.addEventListener('click', () => stepRail(-1));
-      nextBtn.addEventListener('click', () => stepRail(1));
-
-      /* Quick View + Fly to Bag */
-      function getQvGeometry() {
-        const w = innerWidth, h = innerHeight;
-        const f = pieces[activeQvIdx].meta.front;
-        if (w > 820) {
-          const hx = Math.min(w * 0.30, 430 * ru);
-          const hy = Math.max(54, h * 0.068);
-          const qs = Math.min(1.05 * ru, (h - hy - 28) / f.h);
-          return { hx, hy, qs };
-        }
-        const hx = w * 0.5, hy = 54;
-        const infoTop = qvInfo.getBoundingClientRect().top || h * 0.53;
-        const availH = Math.max(200, infoTop - hy - 14);
-        const qs = Math.min(0.62 * ru, availH / f.h);
-        return { hx, hy, qs };
-      }
-
-      function positionQuickView(immediate) {
-        if (activeQvIdx < 0) return null;
-        const { hx, hy, qs } = getQvGeometry();
-        const f = pieces[activeQvIdx].meta.front;
-        qvRod.style.left = hx + 'px';
-        qvRod.style.height = (hy + 4 * qs) + 'px';
-        const fEl = qvImg.querySelector('.rqv-face');
-        if (fEl) sizeFace(fEl, f, qs);
-        if (immediate) qvImg.style.transform = `translate3d(${hx}px, ${hy}px, 0) scale(1)`;
-        return { hx, hy, qs };
-      }
-
-      function renderSizes(sizes) {
-        qvSizesEl.innerHTML = sizes.map(s => `<button type="button" class="${s === selSize ? 'on' : ''}" data-sz="${s}">${s}</button>`).join('');
-      }
-      qvSizesEl.addEventListener('click', e => {
-        const b = e.target.closest('button[data-sz]');
-        if (!b || activeQvIdx < 0) return;
-        selSize = b.dataset.sz;
-        renderSizes(pieces[activeQvIdx].meta.sizes);
-      });
-
-      function openQuickView(idx) {
-        const tok = ++qvToken;
-        if (hiddenIdx >= 0 && pieces[hiddenIdx]) pieces[hiddenIdx].el.classList.remove('is-hidden');
-        activeQvIdx = idx;
-        hiddenIdx = idx;
-        addingBusy = false;
-        qvAdd.classList.remove('busy');
-        qvAdd.textContent = 'Add to Bag';
-
-        const p = pieces[idx], m = p.meta;
-        if (!m.sizes.includes(selSize)) selSize = m.sizes[1] || m.sizes[0];
-        const startRect = p.face.getBoundingClientRect();
-
-        qvCnt.textContent = `${String(idx + 1).padStart(2, '0')} / ${pieces.length}`;
-        qvName.textContent = m.name;
-        qvPrice.innerHTML = `${fmtINR(m.price)} <span style="font-size:14px;font-weight:500;opacity:.45;text-decoration:line-through;margin-left:8px">${fmtINR(m.oldPrice)}</span>`;
-        qvFab.textContent = m.fabric;
-        qvSub.textContent = m.sub;
-        qvShopLink.href = `product.html?slug=${encodeURIComponent(m.slug)}`;
-        renderSizes(m.sizes);
-
-        qvImg.innerHTML = `<img class="rqv-face" alt="${m.name}">`;
-        qvImg.firstElementChild.src = m.front.img;
-        qvImg.getAnimations && qvImg.getAnimations().forEach(a => a.cancel());
-
-        L && L.stop && L.stop();
-        qv.classList.add('open');
-        qv.setAttribute('aria-hidden', 'false');
-        p.el.classList.add('is-hidden');
-
-        const geom = positionQuickView(false);
-        const destFace = qvImg.querySelector('.rqv-face');
-        const destH = parseFloat(destFace.style.height) || 300;
-        const startScale = Math.max(0.2, startRect.height / destH);
-
-        if (reducedMotion || !qvImg.animate) {
-          if (qvToken === tok) qvImg.style.transform = `translate3d(${geom.hx}px, ${geom.hy}px, 0) scale(1)`;
-          return;
-        }
-        const sx = startRect.left + startRect.width * 0.5, sy = startRect.top;
-        qvImg.animate([
-          { transform: `translate3d(${sx}px, ${sy}px, 0) scale(${startScale})`, opacity: 0.6 },
-          { transform: `translate3d(${geom.hx}px, ${geom.hy}px, 0) scale(1)`, opacity: 1 }
-        ], { duration: 680, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }).onfinish = () => {
-          if (qvToken === tok) qvImg.style.transform = `translate3d(${geom.hx}px, ${geom.hy}px, 0) scale(1)`;
-        };
-      }
-
-      function closeQuickView(skipFlight) {
-        if (activeQvIdx < 0) return;
-        const tok = ++qvToken;
-        const idx = activeQvIdx;
-        const p = pieces[idx];
-        activeQvIdx = -1;
-        L && L.start && L.start();
-
-        const restoreRail = (withDrop) => {
-          if (hiddenIdx === idx && p) {
-            p.el.classList.remove('is-hidden');
-            hiddenIdx = -1;
-            if (withDrop && !reducedMotion && p.drop.animate) {
-              p.drop.animate([
-                { transform: `translateY(${-24 * ru}px)`, opacity: 0 },
-                { transform: 'none', opacity: 1 }
-              ], { duration: 520, delay: 180, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
-              p.av += 1.4;
-            }
-          }
-        };
-
-        qv.classList.remove('open');
-        qv.setAttribute('aria-hidden', 'true');
-
-        if (skipFlight || reducedMotion || !qvImg.animate) {
-          qvImg.innerHTML = '';
-          restoreRail(true);
-          return;
-        }
-
-        const destRect = p.face.getBoundingClientRect();
-        const curFace = qvImg.querySelector('.rqv-face') || qvImg.firstElementChild;
-        const curH = curFace ? parseFloat(curFace.style.height) : 300;
-        const endScale = Math.max(0.2, destRect.height / curH);
-        const curTx = qvImg.style.transform || 'none';
-        const dx = destRect.left + destRect.width * 0.5, dy = destRect.top;
-
-        qvImg.animate([
-          { transform: curTx, opacity: 1 },
-          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${endScale})`, opacity: 0 }
-        ], { duration: 480, easing: 'cubic-bezier(.55,0,.2,1)', fill: 'forwards' }).onfinish = () => {
-          if (qvToken === tok) qvImg.innerHTML = '';
-          restoreRail(false);
-        };
-      }
-
-      qvClose.addEventListener('click', () => closeQuickView(false));
-      qvBg.addEventListener('click', () => closeQuickView(false));
-      addEventListener('keydown', e => {
-        if (e.key === 'Escape' && activeQvIdx >= 0) closeQuickView(false);
-        if (activeQvIdx < 0 && sec.matches(':hover')) {
-          if (e.key === 'ArrowRight') stepRail(1);
-          if (e.key === 'ArrowLeft') stepRail(-1);
-        }
-      });
-
-      qvAdd.addEventListener('click', () => {
-        if (activeQvIdx < 0 || addingBusy) return;
-        addingBusy = true;
-        const idx = activeQvIdx, p = pieces[idx], m = p.meta, chosenSize = selSize;
-        const visibleFace = qvImg.querySelector('.rqv-face') || qvImg.firstElementChild;
-        const rect = visibleFace ? visibleFace.getBoundingClientRect() : null;
-
-        const addToCartNow = () => {
-          Asritha.Cart.add(m.slug, {
-            name: m.name,
-            price: m.price,
-            oldPrice: m.oldPrice,
-            img: m.front.img,
-            size: chosenSize,
-            color: m.color,
-            itemKey: `rail-${m.id}`
-          });
-          const bagBtn = $('nav .bag-btn');
-          const badge = bagBtn && bagBtn.querySelector('.bag-cnt');
-          if (bagBtn && !reducedMotion) {
-            bagBtn.classList.remove('pop'); void bagBtn.offsetWidth; bagBtn.classList.add('pop');
-            if (badge) { badge.classList.remove('pop'); void badge.offsetWidth; badge.classList.add('pop'); }
-          }
-        };
-
-        if (reducedMotion || !rect || !rect.width) {
-          addToCartNow();
-          addingBusy = false;
-          closeQuickView(true);
-          return;
-        }
-
-        qvAdd.classList.add('busy');
-        qvAdd.innerHTML = '<span class="rqv-spin"></span>Adding…';
-
-        setTimeout(() => {
-          const clone = visibleFace.cloneNode(true);
-          clone.className = 'r-fly';
-          clone.style.left = rect.left + 'px';
-          clone.style.top = rect.top + 'px';
-          clone.style.width = rect.width + 'px';
-          clone.style.height = rect.height + 'px';
-          clone.style.transform = 'none';
-          document.body.appendChild(clone);
-
-          closeQuickView(true);
-          addingBusy = false;
-
-          const bagBtn = $('nav .bag-btn') || $('.bag-btn');
-          const bagRect = bagBtn ? bagBtn.getBoundingClientRect() : { left: innerWidth - 70, top: 28, width: 80, height: 38 };
-          const bx = bagRect.left + bagRect.width * 0.5, by = bagRect.top + bagRect.height * 0.5;
-          const cx = rect.left + rect.width * 0.5, cy = rect.top + rect.height * 0.42;
-          const dx = bx - cx, dy = by - cy;
-          const endScale = Math.max(0.04, (bagRect.height * 1.45) / rect.height);
-
-          clone.animate([
-            { transform: 'translate3d(0,0,0) scale(1)', opacity: 1 },
-            { transform: `translate3d(${dx * 0.45}px, ${dy * 0.45 - 85 * ru}px, 0) scale(${(1 + endScale) * 0.42})`, opacity: .9, offset: 0.45 },
-            { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${endScale})`, opacity: 0.35 }
-          ], { duration: 820, easing: 'cubic-bezier(.55,.05,.35,1)', fill: 'forwards' }).onfinish = () => {
-            clone.remove();
-            addToCartNow();
-          };
-        }, 720);
-      });
-
-      /* Main rAF loop for inertia scroll, neighbour room, and hook pendulum sway */
-      let lastT = performance.now();
-      function loop(now) {
-        const dt = Math.min(3, Math.max(0.1, (now - lastT) / 16.667));
-        lastT = now;
-
-        const prevCur = cur;
-        cur += (target - cur) * (1 - Math.pow(1 - 0.085, dt));
-        if (Math.abs(target - cur) < 0.05) cur = target;
-        vel = (cur - prevCur) / dt;
-
-        const swayTarget = reducedMotion ? 0 : Math.max(-7, Math.min(7, -vel * 0.22));
-        const shiftUnit = (gs / 0.68) * ru;
-
-        for (let i = 0; i < pieces.length; i++) {
-          const p = pieces[i];
-          let wantOff = 0;
-          if (hovIdx >= 0 && i !== hovIdx) {
-            const d = i - hovIdx, ad = Math.abs(d);
-            if (ad < SPREAD.length) wantOff = (d > 0 ? 1 : -1) * SPREAD[ad] * shiftUnit;
-          }
-          p.off += (wantOff - p.off) * Math.min(1, 0.16 * dt);
-          if (Math.abs(wantOff - p.off) < 0.05) p.off = wantOff;
-
-          if (!reducedMotion) {
-            p.av += (swayTarget - p.a) * 0.05 * dt;
-            p.av *= Math.pow(0.88, dt);
-            p.a += p.av * dt;
-            if (Math.abs(p.a) < 0.005 && Math.abs(p.av) < 0.005 && Math.abs(swayTarget) < 0.005) { p.a = 0; p.av = 0; }
-            p.sway.style.transform = `rotate(${p.a.toFixed(3)}deg)`;
-          }
-
-          const x = (startX + i * gap) * ru - cur + p.off;
-          const y = railY(x) - 3.5 * gs * ru;
-          p.el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0)`;
-        }
-
-        const prog = maxScroll > 0 ? cur / maxScroll : 0;
-        thumbEl.style.left = (prog * 42).toFixed(2) + '%';
-        requestAnimationFrame(loop);
-      }
-
-      addEventListener('resize', computeLayout);
-      computeLayout();
-      requestAnimationFrame(loop);
-    })();
-  </script>
+  <script src="assets/js/home-logic.js"></script>
+  <script src="assets/js/home.js"></script>
 </body>
-
 </html>
